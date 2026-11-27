@@ -1,0 +1,277 @@
+import {
+  ArrowRight,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ProductThumb } from '@/components/product/ProductThumb'
+import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { products } from '@/data/products'
+import { site, waLink } from '@/data/site'
+import { usePageTitle } from '@/hooks/usePageTitle'
+import { formatNaira, priceLabel } from '@/lib/format'
+import { cartOrderMessage } from '@/lib/order'
+import { useCartStore } from '@/store/cart'
+
+function QuantityStepper({
+  quantity,
+  label,
+  onChange,
+}: {
+  quantity: number
+  label: string
+  onChange: (quantity: number) => void
+}) {
+  return (
+    <div className="inline-flex items-center rounded-full border border-ink/10 bg-white">
+      <button
+        type="button"
+        onClick={() => onChange(quantity - 1)}
+        disabled={quantity <= 1}
+        aria-label={`Decrease quantity of ${label}`}
+        className="grid size-9 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+      >
+        <Minus className="size-3.5" aria-hidden />
+      </button>
+      <span aria-live="polite" className="w-8 text-center text-sm font-semibold text-ink">
+        {quantity}
+      </span>
+      <button
+        type="button"
+        onClick={() => onChange(quantity + 1)}
+        disabled={quantity >= 99}
+        aria-label={`Increase quantity of ${label}`}
+        className="grid size-9 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+      >
+        <Plus className="size-3.5" aria-hidden />
+      </button>
+    </div>
+  )
+}
+
+export default function Cart() {
+  usePageTitle(`Cart · ${site.name}`)
+  const lines = useCartStore((state) => state.lines)
+  const setQuantity = useCartStore((state) => state.setQuantity)
+  const remove = useCartStore((state) => state.remove)
+  const clear = useCartStore((state) => state.clear)
+
+  const items = lines.flatMap((line) => {
+    const product = products.find((item) => item.id === line.productId)
+    return product ? [{ line, product }] : []
+  })
+
+  if (items.length === 0) {
+    return (
+      <section className="bg-mist">
+        <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
+          <div className="max-w-md text-center">
+            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-royal-600/10 text-royal-700">
+              <ShoppingBag className="size-7" aria-hidden />
+            </span>
+            <p className="eyebrow mt-6 justify-center">Cart</p>
+            <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold tracking-[-0.03em] text-ink">
+              Your cart is empty.
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-ink/55">
+              Browse the range and add a few favourites. We will confirm availability,
+              pack sizes and pricing with you directly.
+            </p>
+            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <ButtonLink to="/shop" size="lg">
+                Browse products
+                <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonAnchor
+                href={waLink('Hello Gezeora, I would like to place an order.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="lg"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Order on WhatsApp
+              </ButtonAnchor>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  const count = items.reduce((total, item) => total + item.line.quantity, 0)
+  const hasOnRequest = items.some((item) => item.product.price === 0)
+  const knownSubtotal = items.reduce(
+    (total, item) =>
+      total +
+      (item.product.price > 0 ? item.product.price * item.line.quantity : 0),
+    0,
+  )
+  const waHref = waLink(cartOrderMessage(lines))
+
+  return (
+    <section className="bg-mist">
+      <div className="container-x py-10 sm:py-14">
+        <nav aria-label="Breadcrumb" className="text-xs text-ink/45">
+          <ol className="flex items-center gap-2">
+            <li>
+              <Link to="/" className="transition-colors hover:text-ink">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="font-medium text-ink/70">
+              Cart
+            </li>
+          </ol>
+        </nav>
+
+        <div className="mt-6 max-w-2xl">
+          <p className="eyebrow">Your cart</p>
+          <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+            Review your order.
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-ink/60">
+            Adjust quantities, then continue to checkout or send your order straight to
+            our team on WhatsApp.
+          </p>
+        </div>
+
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1.5fr_0.9fr]">
+          <div>
+            <ul className="space-y-4">
+              {items.map(({ line, product }) => (
+                <li
+                  key={line.productId}
+                  className="flex gap-4 rounded-3xl border border-ink/5 bg-white p-4 shadow-soft sm:p-5"
+                >
+                  <Link
+                    to={`/product/${product.slug}`}
+                    className="shrink-0"
+                    aria-label={`View ${product.name}`}
+                  >
+                    <ProductThumb
+                      product={product}
+                      className="h-28 w-24 sm:h-32 sm:w-28"
+                      sizes="(min-width: 640px) 112px, 96px"
+                    />
+                  </Link>
+
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                          {product.brand} · {product.category}
+                        </p>
+                        <h2 className="mt-1 font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
+                          <Link
+                            to={`/product/${product.slug}`}
+                            className="transition-colors hover:text-royal-700"
+                          >
+                            {product.name}
+                          </Link>
+                        </h2>
+                        <p className="mt-1 text-sm font-semibold text-ink/70">
+                          {priceLabel(product.price)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => remove(product.id)}
+                        aria-label={`Remove ${product.name} from cart`}
+                        className="grid size-9 shrink-0 place-items-center rounded-full text-ink/35 transition-colors hover:bg-flame/10 hover:text-flame"
+                      >
+                        <Trash2 className="size-4" aria-hidden />
+                      </button>
+                    </div>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+                      <QuantityStepper
+                        quantity={line.quantity}
+                        label={product.name}
+                        onChange={(quantity) => setQuantity(product.id, quantity)}
+                      />
+                      <p className="text-xs text-ink/40">
+                        {product.price === 0
+                          ? 'Price confirmed on order'
+                          : product.packSize ?? 'Per pack'}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('Remove all items from your cart?')) clear()
+                }}
+                className="text-xs font-semibold text-ink/45 transition-colors hover:text-flame"
+              >
+                Clear cart
+              </button>
+              <Link
+                to="/shop"
+                className="text-sm font-semibold text-royal-700 hover:underline"
+              >
+                Continue shopping
+              </Link>
+            </div>
+          </div>
+
+          <aside className="rounded-3xl border border-ink/5 bg-white p-6 shadow-soft lg:sticky lg:top-28">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+              Order summary
+            </h2>
+            <dl className="mt-5 space-y-3 text-sm">
+              <div className="flex items-center justify-between">
+                <dt className="text-ink/55">Items</dt>
+                <dd className="font-medium text-ink">{count}</dd>
+              </div>
+              <div className="flex items-center justify-between">
+                <dt className="text-ink/55">Subtotal</dt>
+                <dd className="font-semibold text-ink">
+                  {hasOnRequest ? 'On request' : formatNaira(knownSubtotal)}
+                </dd>
+              </div>
+            </dl>
+
+            {hasOnRequest && (
+              <p className="mt-3 rounded-2xl bg-mist px-4 py-3 text-xs leading-relaxed text-ink/55">
+                Some items are priced on request. We will confirm the final total on
+                WhatsApp before your order is prepared.
+              </p>
+            )}
+
+            <div className="mt-6 space-y-3">
+              <ButtonLink to="/checkout" size="lg" className="w-full">
+                Proceed to checkout
+                <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonAnchor
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                className="w-full"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Request on WhatsApp
+              </ButtonAnchor>
+            </div>
+
+            <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/40">
+              No payment is taken online. Our team confirms availability and pricing
+              with you directly.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}

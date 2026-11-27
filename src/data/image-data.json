@@ -1,0 +1,816 @@
+{
+  "gallery/big-dad-sliced-bread-no-badge": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/gallery/big-dad-sliced-bread-no-badge-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/gallery/big-dad-sliced-bread-no-badge-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/gallery/big-dad-sliced-bread-no-badge-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/gallery/big-dad-sliced-bread-no-badge-1672.webp"
+      }
+    ]
+  },
+  "gallery/colorful-bread-crates-closeup": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/gallery/colorful-bread-crates-closeup-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/gallery/colorful-bread-crates-closeup-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/gallery/colorful-bread-crates-closeup-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/gallery/colorful-bread-crates-closeup-1672.webp"
+      }
+    ]
+  },
+  "gallery/twelve-hours-rich-tea-loaf-alt": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/gallery/twelve-hours-rich-tea-loaf-alt-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/gallery/twelve-hours-rich-tea-loaf-alt-941.webp"
+      }
+    ]
+  },
+  "hero/big-dad-bread-crate-display": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/hero/big-dad-bread-crate-display-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/hero/big-dad-bread-crate-display-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/hero/big-dad-bread-crate-display-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/hero/big-dad-bread-crate-display-1672.webp"
+      }
+    ]
+  },
+  "hero/big-dad-bread-loaf-lineup": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/hero/big-dad-bread-loaf-lineup-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/hero/big-dad-bread-loaf-lineup-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/hero/big-dad-bread-loaf-lineup-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/hero/big-dad-bread-loaf-lineup-1672.webp"
+      }
+    ]
+  },
+  "hero/big-dad-dboss-bread-display": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/hero/big-dad-dboss-bread-display-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/hero/big-dad-dboss-bread-display-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/hero/big-dad-dboss-bread-display-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/hero/big-dad-dboss-bread-display-1672.webp"
+      }
+    ]
+  },
+  "hero/bread-brand-collection-banner": {
+    "width": 2008,
+    "height": 783,
+    "variants": [
+      {
+        "w": 480,
+        "h": 187,
+        "src": "/images/opt/hero/bread-brand-collection-banner-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 374,
+        "src": "/images/opt/hero/bread-brand-collection-banner-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 624,
+        "src": "/images/opt/hero/bread-brand-collection-banner-1600.webp"
+      },
+      {
+        "w": 2008,
+        "h": 783,
+        "src": "/images/opt/hero/bread-brand-collection-banner-2008.webp"
+      }
+    ]
+  },
+  "hero/colorful-bakery-crates-display": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/hero/colorful-bakery-crates-display-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/hero/colorful-bakery-crates-display-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/hero/colorful-bakery-crates-display-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/hero/colorful-bakery-crates-display-1672.webp"
+      }
+    ]
+  },
+  "logo/gezeora-logo-primary": {
+    "width": 2172,
+    "height": 724,
+    "variants": [
+      {
+        "w": 480,
+        "h": 160,
+        "src": "/images/opt/logo/gezeora-logo-primary-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 320,
+        "src": "/images/opt/logo/gezeora-logo-primary-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 533,
+        "src": "/images/opt/logo/gezeora-logo-primary-1600.webp"
+      },
+      {
+        "w": 2172,
+        "h": 724,
+        "src": "/images/opt/logo/gezeora-logo-primary-2172.webp"
+      }
+    ]
+  },
+  "logo/gezeora-logo-swoosh": {
+    "width": 2172,
+    "height": 724,
+    "variants": [
+      {
+        "w": 480,
+        "h": 160,
+        "src": "/images/opt/logo/gezeora-logo-swoosh-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 320,
+        "src": "/images/opt/logo/gezeora-logo-swoosh-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 533,
+        "src": "/images/opt/logo/gezeora-logo-swoosh-1600.webp"
+      },
+      {
+        "w": 2172,
+        "h": 724,
+        "src": "/images/opt/logo/gezeora-logo-swoosh-2172.webp"
+      }
+    ]
+  },
+  "production/bakery-mixers-with-flour": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/bakery-mixers-with-flour-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/bakery-mixers-with-flour-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/bakery-mixers-with-flour-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/bakery-mixers-with-flour-1672.webp"
+      }
+    ]
+  },
+  "production/bakery-tray-stacks-warehouse": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/bakery-tray-stacks-warehouse-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/bakery-tray-stacks-warehouse-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/bakery-tray-stacks-warehouse-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/bakery-tray-stacks-warehouse-1672.webp"
+      }
+    ]
+  },
+  "production/baking-pans-warehouse-racks": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/baking-pans-warehouse-racks-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/baking-pans-warehouse-racks-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/baking-pans-warehouse-racks-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/baking-pans-warehouse-racks-1672.webp"
+      }
+    ]
+  },
+  "production/flour-sacks-storage": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/production/flour-sacks-storage-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/production/flour-sacks-storage-941.webp"
+      }
+    ]
+  },
+  "production/flow-wrapping-packaging-machine": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/flow-wrapping-packaging-machine-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/flow-wrapping-packaging-machine-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/flow-wrapping-packaging-machine-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/flow-wrapping-packaging-machine-1672.webp"
+      }
+    ]
+  },
+  "production/industrial-stand-mixer": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/industrial-stand-mixer-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/industrial-stand-mixer-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/industrial-stand-mixer-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/industrial-stand-mixer-1672.webp"
+      }
+    ]
+  },
+  "production/macadams-oven-open-doors": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/macadams-oven-open-doors-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/macadams-oven-open-doors-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/macadams-oven-open-doors-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/macadams-oven-open-doors-1672.webp"
+      }
+    ]
+  },
+  "production/macadams-rotary-oven": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/macadams-rotary-oven-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/macadams-rotary-oven-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/macadams-rotary-oven-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/macadams-rotary-oven-1672.webp"
+      }
+    ]
+  },
+  "production/spiral-dough-mixer": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/spiral-dough-mixer-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/spiral-dough-mixer-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/spiral-dough-mixer-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/spiral-dough-mixer-1672.webp"
+      }
+    ]
+  },
+  "production/stainless-steel-rotary-oven": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/stainless-steel-rotary-oven-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/stainless-steel-rotary-oven-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/stainless-steel-rotary-oven-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/stainless-steel-rotary-oven-1672.webp"
+      }
+    ]
+  },
+  "production/sugar-bags-storage": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/production/sugar-bags-storage-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/production/sugar-bags-storage-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/production/sugar-bags-storage-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/production/sugar-bags-storage-1672.webp"
+      }
+    ]
+  },
+  "products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape-1672.webp"
+      }
+    ]
+  },
+  "products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait-941.webp"
+      }
+    ]
+  },
+  "products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack-1672.webp"
+      }
+    ]
+  },
+  "products/big-dad/big-dad-bread-loaf-portrait": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/products/big-dad/big-dad-bread-loaf-portrait-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/products/big-dad/big-dad-bread-loaf-portrait-941.webp"
+      }
+    ]
+  },
+  "products/big-dad/big-dad-bread-pyramid-display": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/big-dad/big-dad-bread-pyramid-display-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/big-dad/big-dad-bread-pyramid-display-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/big-dad/big-dad-bread-pyramid-display-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/big-dad/big-dad-bread-pyramid-display-1672.webp"
+      }
+    ]
+  },
+  "products/big-dad/big-dad-milk-bread-landscape": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-landscape-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-landscape-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-landscape-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-landscape-1672.webp"
+      }
+    ]
+  },
+  "products/big-dad/big-dad-milk-bread-portrait": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-portrait-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/products/big-dad/big-dad-milk-bread-portrait-941.webp"
+      }
+    ]
+  },
+  "products/big-dad/big-dad-sliced-bread-loaf-landscape": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/big-dad/big-dad-sliced-bread-loaf-landscape-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/big-dad/big-dad-sliced-bread-loaf-landscape-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/big-dad/big-dad-sliced-bread-loaf-landscape-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/big-dad/big-dad-sliced-bread-loaf-landscape-1672.webp"
+      }
+    ]
+  },
+  "products/collection/big-dad-bread-package-collection": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/collection/big-dad-bread-package-collection-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/collection/big-dad-bread-package-collection-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/collection/big-dad-bread-package-collection-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/collection/big-dad-bread-package-collection-1672.webp"
+      }
+    ]
+  },
+  "products/d-boss/d-boss-family-bread-landscape": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-landscape-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-landscape-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-landscape-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-landscape-1672.webp"
+      }
+    ]
+  },
+  "products/d-boss/d-boss-family-bread-portrait": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-portrait-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/products/d-boss/d-boss-family-bread-portrait-941.webp"
+      }
+    ]
+  },
+  "products/whole-wheat/gezeora-whole-wheat-bread-landscape": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "w": 480,
+        "h": 270,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-landscape-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 540,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-landscape-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 900,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-landscape-1600.webp"
+      },
+      {
+        "w": 1672,
+        "h": 941,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-landscape-1672.webp"
+      }
+    ]
+  },
+  "products/whole-wheat/gezeora-whole-wheat-bread-portrait": {
+    "width": 941,
+    "height": 1672,
+    "variants": [
+      {
+        "w": 480,
+        "h": 853,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-portrait-480.webp"
+      },
+      {
+        "w": 941,
+        "h": 1672,
+        "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-portrait-941.webp"
+      }
+    ]
+  }
+}

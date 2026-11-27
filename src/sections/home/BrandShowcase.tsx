@@ -1,0 +1,104 @@
+import { motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ButtonLink } from '@/components/ui/Button'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { SmartImage } from '@/components/ui/SmartImage'
+import { brands } from '@/data/products'
+import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
+
+export function BrandShowcase() {
+  return (
+    <section className="section-y bg-mist">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Our brands"
+          title={
+            <>
+              Four names. <span className="text-gradient">One standard.</span>
+            </>
+          }
+          description="Big Dad, D-Boss, Gezeora and 12 Hours — a family of breads and biscuits baked with the same care in Warri."
+          action={
+            <ButtonLink to="/shop" variant="secondary">
+              View all products
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          }
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportOnce}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-10 overflow-hidden rounded-3xl border border-white/70 bg-white shadow-soft"
+        >
+          <SmartImage
+            imageKey="hero/bread-brand-collection-banner"
+            alt="Big Dad, D-Boss, Gezeora and 12 hours bread range"
+            sizes="(min-width: 1240px) 1240px, 100vw"
+            className="h-auto w-full"
+          />
+          <div className="absolute bottom-4 left-4 rounded-2xl border border-white/70 bg-white/85 px-4 py-2 backdrop-blur">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-700">
+              The full range
+            </p>
+            <p className="text-xs text-ink/55">Breads and biscuits, baked in Warri</p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {brands.map((brand, index) => (
+            <motion.div key={brand.id} variants={fadeUp} className="h-full">
+              <Link
+                to={`/shop?brand=${brand.id}`}
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-white">
+                  <SmartImage
+                    imageKey={brand.image}
+                    alt={brand.alt}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="h-full w-full object-contain p-5 transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <span className="absolute left-4 top-4 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/30">
+                    0{index + 1}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ backgroundColor: brand.accent }}
+                      aria-hidden
+                    />
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                      {brand.name}
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-royal-700">
+                    {brand.tagline}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/55">
+                    {brand.description}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-royal-700">
+                    Shop {brand.name}
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}

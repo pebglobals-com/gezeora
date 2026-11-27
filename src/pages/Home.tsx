@@ -1,6 +1,7 @@
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { Hero } from '@/sections/home/Hero'
 import { TrustStrip } from '@/sections/home/TrustStrip'
+import { VideoAd } from '@/sections/home/VideoAd'
 import { BrandShowcase } from '@/sections/home/BrandShowcase'
 import { FeaturedProducts } from '@/sections/home/FeaturedProducts'
 import { AboutTeaser } from '@/sections/home/AboutTeaser'
@@ -22,6 +23,7 @@ export default function Home() {
     <>
       <Hero />
       <TrustStrip />
+      <VideoAd />
       <BrandShowcase />
       <FeaturedProducts />
       <AboutTeaser />

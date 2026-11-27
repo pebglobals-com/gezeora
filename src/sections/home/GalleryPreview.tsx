@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Maximize2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -9,8 +9,12 @@ import { galleryImages } from '@/data/gallery'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
+const PREVIEW_COUNT = 9
+
 export function GalleryPreview() {
   const [active, setActive] = useState<number | null>(null)
+  const [showAll, setShowAll] = useState(false)
+  const visibleImages = showAll ? galleryImages : galleryImages.slice(0, PREVIEW_COUNT)
 
   return (
     <section id="gallery" className="section-y bg-white">
@@ -22,7 +26,7 @@ export function GalleryPreview() {
               A look inside <span className="text-gradient">our bakery.</span>
             </>
           }
-          description="The breads we bake, the packs we fill and the equipment behind them."
+          description={`${galleryImages.length} photos of the breads we bake, the packs we fill and the equipment behind them.`}
           action={
             <Button variant="secondary" onClick={() => setActive(0)}>
               Open gallery
@@ -38,9 +42,9 @@ export function GalleryPreview() {
           viewport={viewportOnce}
           className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
         >
-          {galleryImages.map((image, index) => {
+          {visibleImages.map((image, index) => {
             const isFeature = index === 0
-            const isWide = index === galleryImages.length - 1
+            const isWide = index === visibleImages.length - 1
 
             return (
               <motion.button
@@ -86,6 +90,19 @@ export function GalleryPreview() {
             )
           })}
         </motion.div>
+
+        {galleryImages.length > PREVIEW_COUNT && (
+          <div className="mt-8 flex justify-center">
+            <Button variant="secondary" onClick={() => setShowAll((value) => !value)}>
+              {showAll ? 'Show fewer photos' : `Show all ${galleryImages.length} photos`}
+              {showAll ? (
+                <ChevronUp className="size-4" aria-hidden />
+              ) : (
+                <ChevronDown className="size-4" aria-hidden />
+              )}
+            </Button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>

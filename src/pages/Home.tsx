@@ -1,40 +1,34 @@
-import { usePageTitle } from '@/hooks/usePageTitle'
-import { Hero } from '@/sections/home/Hero'
-import { TrustStrip } from '@/sections/home/TrustStrip'
-import { VideoAd } from '@/sections/home/VideoAd'
-import { BrandShowcase } from '@/sections/home/BrandShowcase'
-import { FeaturedProducts } from '@/sections/home/FeaturedProducts'
-import { AboutTeaser } from '@/sections/home/AboutTeaser'
-import { MissionVision } from '@/sections/home/MissionVision'
-import { CoreValues } from '@/sections/home/CoreValues'
-import { HowOrdering } from '@/sections/home/HowOrdering'
-import { WholesaleBanner } from '@/sections/home/WholesaleBanner'
-import { GalleryPreview } from '@/sections/home/GalleryPreview'
-import { RatingBlock } from '@/sections/home/RatingBlock'
-import { VisitUs } from '@/sections/home/VisitUs'
-import { FinalCTA } from '@/sections/home/FinalCTA'
+import { useSeo } from '@/hooks/useSeo'
+import { BusinessShowcase } from '@/sections/group/BusinessShowcase'
+import { EnquirySection } from '@/sections/group/EnquirySection'
+import { FeaturedVideo } from '@/sections/group/FeaturedVideo'
+import { GroupHero } from '@/sections/group/GroupHero'
+import { IntroSection } from '@/sections/group/IntroSection'
+import { OperatingCities } from '@/sections/group/OperatingCities'
+import { PillarsSection } from '@/sections/group/PillarsSection'
+import { StatsStrip } from '@/sections/group/StatsStrip'
+import { ValuesStrip } from '@/sections/group/ValuesStrip'
+import { WhySection } from '@/sections/group/WhySection'
 
 export default function Home() {
-  usePageTitle(
-    'Gezeora Commercial Enterprises Nigeria — Fresh Bread & Baked Products in Warri',
-  )
+  useSeo({
+    title: 'Gezeora Commercial Enterprises Nigeria — Six businesses, two cities',
+    description:
+      'Gezeora Commercial Enterprises Nigeria brings together six businesses in Warri and Port Harcourt, producing healthy food products and offering exceptional services.',
+  })
 
   return (
     <>
-      <Hero />
-      <TrustStrip />
-      <VideoAd />
-      <BrandShowcase />
-      <FeaturedProducts />
-      <AboutTeaser />
-      <MissionVision />
-      <CoreValues />
-      <HowOrdering />
-      <WholesaleBanner />
-      <GalleryPreview />
-      <RatingBlock />
-      <VisitUs />
-      <FinalCTA />
+      <GroupHero />
+      <IntroSection />
+      <StatsStrip />
+      <BusinessShowcase />
+      <PillarsSection />
+      <ValuesStrip />
+      <FeaturedVideo />
+      <OperatingCities />
+      <WhySection />
+      <EnquirySection />
     </>
   )
 }

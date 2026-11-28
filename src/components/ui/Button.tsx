@@ -63,6 +63,7 @@ interface ButtonLinkProps {
   className?: string
   children: ReactNode
   onClick?: MouseEventHandler<HTMLAnchorElement>
+  state?: unknown
   'aria-label'?: string
 }
 

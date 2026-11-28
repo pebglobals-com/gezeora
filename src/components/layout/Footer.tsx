@@ -1,10 +1,21 @@
-import { ArrowUp, ArrowUpRight, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowUp, ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
-import { RatingStars } from '@/components/ui/RatingStars'
-import { navLinks, site, waLink } from '@/data/site'
+import { businessFromPath, businessHref, businesses, whatsappHref } from '@/data/businesses'
+import { group, waLink } from '@/data/group'
+
+const groupLinks = [
+  { label: 'About Gezeora', to: '/about' },
+  { label: 'Our Values', to: '/values' },
+  { label: 'All Businesses', to: '/businesses' },
+  { label: 'Contact', to: '/contact' },
+]
 
 export function Footer() {
+  const { pathname } = useLocation()
+  const business = businessFromPath(pathname)
+  const businessWa = business ? whatsappHref(business) : null
+
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
@@ -13,24 +24,68 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-ink text-white/70">
       <div className="container-x py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr_1fr_0.9fr]">
-          <div>
-            <Logo />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">{site.mission}</p>
-            <div className="mt-5 flex items-center gap-3">
-              <RatingStars rating={site.contact.rating} />
-              <span className="text-sm text-white/60">
-                {site.contact.rating} / 5 · {site.contact.reviewCount} reviews
-              </span>
+        {business && (
+          <div className="mb-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-2">
+                  You are viewing
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold text-white">
+                  {business.name}
+                </h2>
+                <p className="mt-1 text-sm text-white/55">{business.tagline}</p>
+              </div>
+              <div className="grid gap-2 text-sm text-white/70">
+                {business.city && (
+                  <p className="flex items-center gap-2">
+                    <MapPin className="size-4 text-accent-2" aria-hidden />
+                    {business.city}
+                  </p>
+                )}
+                {business.phoneHref && business.phoneDisplay && (
+                  <a href={business.phoneHref} className="flex items-center gap-2 hover:text-white">
+                    <Phone className="size-4 text-accent-2" aria-hidden />
+                    {business.phoneDisplay}
+                  </a>
+                )}
+                {businessWa && (
+                  <a
+                    href={businessWa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-white"
+                  >
+                    <ArrowUpRight className="size-4 text-accent-2" aria-hidden />
+                    Chat on WhatsApp
+                  </a>
+                )}
+                {business.hours && (
+                  <p className="flex items-center gap-2">
+                    <Clock3 className="size-4 text-accent-2" aria-hidden />
+                    {business.hours}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
+        )}
 
-          <nav aria-label="Footer navigation">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.9fr]">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">{group.mission}</p>
+            <p className="mt-4 font-display text-sm font-semibold text-white/80">
+              {group.culture}
+            </p>
+          </div>
+
+          <nav aria-label="Footer group navigation">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-              Explore
+              Gezeora
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
+              {groupLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
@@ -43,50 +98,62 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <nav aria-label="Footer businesses navigation">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-              Visit
+              Our Businesses
             </h3>
-            <address className="mt-4 not-italic text-sm leading-relaxed text-white/65">
-              <p>{site.contact.address.line1}</p>
-              <p>{site.contact.address.line2}</p>
-              <p>{site.contact.address.line3}</p>
-            </address>
-            <a
-              href={site.contact.phoneHref}
-              className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
-            >
-              <Phone className="size-4 text-aqua" aria-hidden />
-              {site.contact.phoneDisplay}
-            </a>
-          </div>
+            <ul className="mt-4 grid gap-2.5">
+              {businesses.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    to={businessHref(item)}
+                    className="text-sm text-white/65 transition-colors hover:text-white"
+                  >
+                    {item.shortName}
+                    {item.status === 'coming-soon' && (
+                      <span className="ml-2 text-[10px] uppercase tracking-wide text-white/35">
+                        Coming Soon
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-              Hours &amp; Orders
+              Visit &amp; Contact
             </h3>
-            <p className="mt-4 text-sm text-white/65">{site.contact.hours}</p>
-            <div className="mt-3 space-y-2">
-              <a
-                href={waLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
-              >
-                Order on WhatsApp
-                <ArrowUpRight className="size-4 text-aqua" aria-hidden />
-              </a>
-              <a
-                href={waLink('Hello Gezeora, I would like a wholesale quote.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
-              >
-                Wholesale enquiries
-                <ArrowUpRight className="size-4 text-aqua" aria-hidden />
-              </a>
-            </div>
+            <address className="mt-4 not-italic text-sm leading-relaxed text-white/65">
+              {group.contact.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+            <a
+              href={group.contact.phoneHref}
+              className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+            >
+              <Phone className="size-4 text-aqua" aria-hidden />
+              {group.contact.phoneDisplay}
+            </a>
+            <p className="mt-2 flex items-center gap-2 text-sm text-white/65">
+              <Clock3 className="size-4 text-aqua" aria-hidden />
+              {group.contact.hours}
+            </p>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+            >
+              Chat on WhatsApp
+              <ArrowUpRight className="size-4 text-aqua" aria-hidden />
+            </a>
             <button
+              type="button"
               onClick={backToTop}
               className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-white/80 transition-colors hover:border-white/35 hover:text-white"
             >
@@ -97,11 +164,17 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-aqua" aria-hidden />
-            {site.culture}
+          <p>
+            © {new Date().getFullYear()} {group.name}. All rights reserved.
           </p>
+          <nav aria-label="Legal navigation" className="flex flex-wrap gap-4">
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              Privacy policy
+            </Link>
+            <Link to="/terms" className="transition-colors hover:text-white">
+              Terms and conditions
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

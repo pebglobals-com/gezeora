@@ -35,6 +35,8 @@ export default {
         aqua: '#22C7F2',
         sun: '#FF9500',
         flame: '#E5260F',
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'accent-2': 'rgb(var(--accent-2-rgb) / <alpha-value>)',
       },
       fontFamily: {
         display: ['"Outfit Variable"', 'Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],

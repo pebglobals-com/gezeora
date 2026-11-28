@@ -2,6 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --accent-rgb: 10 63 191;
+  --accent-2-rgb: 34 199 242;
+}
+
+[data-business='big-dad-bakery-warri'],
+[data-business='big-dad-bakery-port-harcourt'] {
+  --accent-rgb: 229 38 15;
+  --accent-2-rgb: 255 149 0;
+}
+
+[data-business='rice-wholesale-warri'],
+[data-business='rice-wholesale-port-harcourt'] {
+  --accent-rgb: 185 106 0;
+  --accent-2-rgb: 255 149 0;
+}
+
+[data-business='fishery'] {
+  --accent-rgb: 10 63 191;
+  --accent-2-rgb: 34 199 242;
+}
+
+[data-business='haulage'] {
+  --accent-rgb: 11 21 48;
+  --accent-2-rgb: 255 149 0;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

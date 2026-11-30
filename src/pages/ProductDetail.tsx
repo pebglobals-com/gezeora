@@ -14,23 +14,26 @@ import { ProductCard } from '@/components/product/ProductCard'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { brands, products } from '@/data/products'
-import { site, waLink } from '@/data/site'
-import { usePageTitle } from '@/hooks/usePageTitle'
+import { useSeo } from '@/hooks/useSeo'
 import { priceLabel } from '@/lib/format'
-import { useCartStore } from '@/store/cart'
+import { useBakeryCartStore } from '@/store/cart'
 import { useUIStore } from '@/store/ui'
 
 export default function ProductDetail() {
   const { slug } = useParams()
   const product = products.find((item) => item.slug === slug)
 
-  usePageTitle(
-    product ? `${product.name} · ${site.shortName}` : `Product not found · ${site.shortName}`,
-  )
+  useSeo({
+    title: product ? `${product.name} · ${bakery.name}` : `Product not found · ${bakery.name}`,
+    description: product
+      ? `${product.name} from ${bakery.name} in Warri. Confirm pack sizes and pricing on WhatsApp.`
+      : `Product not found at ${bakery.name}.`,
+  })
 
   const [quantity, setQuantity] = useState(1)
-  const add = useCartStore((state) => state.add)
+  const add = useBakeryCartStore((state) => state.add)
   const showToast = useUIStore((state) => state.showToast)
 
   useEffect(() => {
@@ -49,7 +52,7 @@ export default function ProductDetail() {
             <p className="mt-3 text-sm leading-relaxed text-ink/55">
               It may have been renamed or removed from the range.
             </p>
-            <ButtonLink to="/shop" className="mt-6">
+            <ButtonLink to={bakeryHref('/shop')} className="mt-6">
               <ArrowLeft className="size-4" aria-hidden />
               Back to the shop
             </ButtonLink>
@@ -82,8 +85,8 @@ export default function ProductDetail() {
     })
   }
 
-  const waHref = waLink(
-    `Hello Gezeora, I would like to order:\n- ${product.name} x${quantity}\n\nPlease confirm availability, pack sizes and pricing.`,
+  const waHref = bakeryWaLink(
+    `I would like to order:\n- ${product.name} x${quantity}\n\nPlease confirm availability, pack sizes and pricing.`,
   )
 
   return (
@@ -98,7 +101,13 @@ export default function ProductDetail() {
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to="/shop" className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+                {bakery.shortName}
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li>
+              <Link to={bakeryHref('/shop')} className="transition-colors hover:text-ink">
                 Shop
               </Link>
             </li>
@@ -168,11 +177,20 @@ export default function ProductDetail() {
               <p className="mt-1 font-display text-2xl font-semibold text-ink">
                 {priceLabel(product.price)}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-ink/45">
-                {product.price > 0
-                  ? product.packSize ?? 'Per pack'
-                  : 'Pack sizes and pricing are confirmed when you order.'}
-              </p>
+              {product.price > 0 ? (
+                <p className="mt-1 text-xs leading-relaxed text-ink/45">
+                  {product.packSize ?? 'Per pack'}
+                </p>
+              ) : (
+                <a
+                  href={bakeryWaLink(`I would like to ask about ${product.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
+                >
+                  Ask on WhatsApp
+                </a>
+              )}
             </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -201,7 +219,7 @@ export default function ProductDetail() {
               </div>
               <Button size="lg" onClick={handleAdd} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
-                Add to cart
+                {product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
               </Button>
             </div>
 
@@ -219,15 +237,15 @@ export default function ProductDetail() {
 
             <ul className="mt-7 space-y-3 border-t border-ink/5 pt-6 text-sm text-ink/60">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-royal-600" aria-hidden />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                 Pick up at our bakery in Warri
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 size-4 shrink-0 text-royal-600" aria-hidden />
+                <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                 Open Monday to Sunday, 8AM–6PM
               </li>
               <li className="flex items-start gap-2.5">
-                <MessageCircle className="mt-0.5 size-4 shrink-0 text-royal-600" aria-hidden />
+                <MessageCircle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                 Availability, pack sizes and pricing confirmed on WhatsApp
               </li>
             </ul>
@@ -238,14 +256,14 @@ export default function ProductDetail() {
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow">More from Gezeora</p>
+                <p className="eyebrow">More from {bakery.shortName}</p>
                 <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
                   You may also like
                 </h2>
               </div>
               <Link
-                to="/shop"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700 hover:underline"
+                to={bakeryHref('/shop')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
                 View all products
                 <ArrowRight className="size-4" aria-hidden />

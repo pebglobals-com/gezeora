@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { RatingStars } from '@/components/ui/RatingStars'
-import { site, waLink } from '@/data/site'
+import { bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { site } from '@/data/site'
 import { viewportOnce } from '@/lib/motion'
 
 export function RatingBlock() {
@@ -54,14 +55,14 @@ export function RatingBlock() {
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <ButtonAnchor
-                href={waLink('Hello Gezeora, I would like to share feedback about my order.')}
+                href={bakeryWaLink('Hello Gezeora, I would like to share feedback about my order.')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <MessageCircle className="size-4" aria-hidden />
                 Share your feedback
               </ButtonAnchor>
-              <ButtonLink to="/#contact" variant="secondary">
+              <ButtonLink to={bakeryHref('/contact')} variant="secondary">
                 Visit the bakery
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>

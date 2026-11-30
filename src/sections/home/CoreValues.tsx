@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
-import { Heart, Lightbulb, ShieldCheck, Sparkles, Users, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Heart, Lightbulb, ShieldCheck, Sparkles, Users, type LucideIcon } from 'lucide-react'
+import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { bakery } from '@/data/bakery'
 import { coreValues, type ValueIcon } from '@/data/site'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
@@ -38,6 +40,12 @@ export function CoreValues() {
             </>
           }
           description="Five values shape how we bake, pack and serve — every single day."
+          action={
+            <ButtonLink to="/values" state={{ fromBusiness: bakery.slug }} variant="outlineLight">
+              Read our values
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          }
         />
 
         <motion.div

@@ -54,7 +54,7 @@ export function HeroGallery() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Gezeora bakery and bread range"
+      aria-label="Big Dad Bakery bread range"
       className="relative aspect-[4/3] w-full overflow-hidden bg-royal-50"
     >
       <AnimatePresence initial={false}>

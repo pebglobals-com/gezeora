@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
-import { site, waLink } from '@/data/site'
+import { bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { site } from '@/data/site'
 import { viewportOnce } from '@/lib/motion'
 
 export function FinalCTA() {
@@ -35,12 +36,12 @@ export function FinalCTA() {
               the right products and quantities.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink to="/shop" variant="white" size="lg">
+              <ButtonLink to={bakeryHref('/shop')} variant="white" size="lg">
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               <ButtonAnchor
-                href={waLink('Hello Gezeora, I would like to place an order.')}
+                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="outlineLight"

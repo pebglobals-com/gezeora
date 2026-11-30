@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { bakeryHref } from '@/data/bakery'
 import { brands } from '@/data/products'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
@@ -20,7 +21,7 @@ export function BrandShowcase() {
           }
           description="Big Dad, D-Boss, Gezeora and 12 Hours — a family of breads and biscuits baked with the same care in Warri."
           action={
-            <ButtonLink to="/shop" variant="secondary">
+            <ButtonLink to={bakeryHref('/shop')} variant="secondary">
               View all products
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -58,7 +59,7 @@ export function BrandShowcase() {
           {brands.map((brand, index) => (
             <motion.div key={brand.id} variants={fadeUp} className="h-full">
               <Link
-                to={`/shop?brand=${brand.id}`}
+                to={bakeryHref(`/shop?brand=${brand.id}`)}
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-white">

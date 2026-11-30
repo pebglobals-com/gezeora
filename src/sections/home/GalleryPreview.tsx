@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { bakeryHref } from '@/data/bakery'
 import { galleryImages } from '@/data/gallery'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -28,10 +29,15 @@ export function GalleryPreview() {
           }
           description={`${galleryImages.length} photos of the breads we bake, the packs we fill and the equipment behind them.`}
           action={
-            <Button variant="secondary" onClick={() => setActive(0)}>
-              Open gallery
-              <Maximize2 className="size-4" aria-hidden />
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="secondary" onClick={() => setActive(0)}>
+                Open gallery
+                <Maximize2 className="size-4" aria-hidden />
+              </Button>
+              <ButtonLink to={bakeryHref('/gallery')} variant="ghost">
+                Full gallery
+              </ButtonLink>
+            </div>
           }
         />
 

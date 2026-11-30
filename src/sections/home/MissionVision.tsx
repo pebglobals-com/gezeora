@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
-import { Eye, HeartHandshake, Target, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Eye, HeartHandshake, Target, type LucideIcon } from 'lucide-react'
+import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { bakery } from '@/data/bakery'
 import { pillars, type PillarIcon } from '@/data/site'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
@@ -19,6 +21,12 @@ export function MissionVision() {
           eyebrow="Why we bake"
           title="The purpose behind the product."
           description="Mission, vision and culture — the three ideas that guide Gezeora every day."
+          action={
+            <ButtonLink to="/about" state={{ fromBusiness: bakery.slug }} variant="secondary">
+              About Gezeora
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          }
         />
 
         <motion.div

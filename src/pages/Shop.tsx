@@ -4,8 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Button } from '@/components/ui/Button'
 import { brands, products, type Category } from '@/data/products'
-import { site, waLink } from '@/data/site'
-import { usePageTitle } from '@/hooks/usePageTitle'
+import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { useSeo } from '@/hooks/useSeo'
 import { cn } from '@/lib/utils'
 
 type SortKey = 'featured' | 'name-asc' | 'name-desc'
@@ -41,8 +41,8 @@ function FilterPill({
       className={cn(
         'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
         active
-          ? 'border-royal-600 bg-royal-600 text-white'
-          : 'border-ink/10 bg-white text-ink/55 hover:border-royal-600/30 hover:text-ink',
+          ? 'border-accent bg-accent text-white'
+          : 'border-ink/10 bg-white text-ink/55 hover:border-accent/30 hover:text-ink',
       )}
     >
       {children}
@@ -51,7 +51,10 @@ function FilterPill({
 }
 
 export default function Shop() {
-  usePageTitle(`Shop · ${site.name}`)
+  useSeo({
+    title: `Shop · ${bakery.name}`,
+    description: `Browse breads and biscuits from ${bakery.name} in Warri. Add items to your enquiry list and confirm pricing on WhatsApp.`,
+  })
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query = searchParams.get('q') ?? ''
@@ -123,6 +126,12 @@ export default function Shop() {
               </Link>
             </li>
             <li aria-hidden>/</li>
+            <li>
+              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+                {bakery.shortName}
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
             <li aria-current="page" className="font-medium text-ink/70">
               Shop
             </li>
@@ -136,8 +145,8 @@ export default function Shop() {
               Breads and biscuits, baked in Warri.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink/60">
-              Browse the full Gezeora range. Add what you need, then send your order to
-              our team on WhatsApp — we will confirm availability, pack sizes and
+              Browse the full {bakery.name} range. Add what you need, then send your order
+              to our team on WhatsApp — we will confirm availability, pack sizes and
               pricing.
             </p>
           </div>
@@ -166,7 +175,7 @@ export default function Shop() {
                 onChange={(event) => setParam('q', event.target.value)}
                 placeholder="Search breads and biscuits"
                 enterKeyHint="search"
-                className="h-12 w-full rounded-full border border-ink/10 bg-mist/60 pl-11 pr-11 text-sm text-ink placeholder:text-ink/35 focus:border-royal-600/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50"
+                className="h-12 w-full rounded-full border border-ink/10 bg-mist/60 pl-11 pr-11 text-sm text-ink placeholder:text-ink/35 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50"
               />
               {query && (
                 <button
@@ -189,7 +198,7 @@ export default function Shop() {
                   id="product-sort"
                   value={sort}
                   onChange={(event) => setParam('sort', event.target.value)}
-                  className="h-12 w-full appearance-none rounded-full border border-ink/10 bg-mist/60 pl-4 pr-10 text-sm font-medium text-ink focus:border-royal-600/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50 sm:w-auto"
+                  className="h-12 w-full appearance-none rounded-full border border-ink/10 bg-mist/60 pl-4 pr-10 text-sm font-medium text-ink focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50 sm:w-auto"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -267,7 +276,7 @@ export default function Shop() {
           </div>
         ) : (
           <div className="rounded-3xl border border-ink/5 bg-white p-10 text-center shadow-soft sm:p-16">
-            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-royal-600/10 text-royal-700">
+            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-accent/10 text-accent">
               <Search className="size-6" aria-hidden />
             </span>
             <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">
@@ -279,12 +288,12 @@ export default function Shop() {
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button onClick={reset}>Clear filters</Button>
               <a
-                href={waLink(
+                href={bakeryWaLink(
                   'Hello Gezeora, I am looking for a product that is not listed on your website.',
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-royal-700 hover:underline"
+                className="text-sm font-semibold text-accent hover:underline"
               >
                 Ask us on WhatsApp
               </a>
@@ -295,10 +304,10 @@ export default function Shop() {
         <p className="mt-10 text-center text-sm text-ink/50">
           Looking for a pack size or quantity that is not listed?{' '}
           <a
-            href={waLink('Hello Gezeora, I would like to ask about a pack size or quantity.')}
+            href={bakeryWaLink('Hello Gezeora, I would like to ask about a pack size or quantity.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-royal-700 hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Message us on WhatsApp
           </a>

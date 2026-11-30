@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Phone } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { site, waLink } from '@/data/site'
+import { bakeryWaLink } from '@/data/bakery'
+import { site } from '@/data/site'
 import { viewportOnce } from '@/lib/motion'
 
 const points = [
@@ -44,7 +45,7 @@ export function WholesaleBanner() {
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <ButtonAnchor
-                  href={waLink('Hello Gezeora, I would like a wholesale quote.')}
+                  href={bakeryWaLink('Hello Gezeora, I would like a wholesale quote.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="white"

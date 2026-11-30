@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useCallback, useState, type FormEvent } from 'react'
 import {
   ArrowLeft,
   CheckCircle2,
@@ -7,14 +7,17 @@ import {
   Store,
   Truck,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ProductThumb } from '@/components/product/ProductThumb'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
+import { bakery, bakeryHref, bakeryWaLink, nextBakeryReference } from '@/data/bakery'
 import { products } from '@/data/products'
-import { site, waLink } from '@/data/site'
-import { usePageTitle } from '@/hooks/usePageTitle'
+import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
-import { useCartStore } from '@/store/cart'
+import { submitBakeryOrder } from '@/lib/orders'
+import { cardPaymentsEnabled, initializeCardPayment, verifyPayment } from '@/lib/payments'
+import { useBakeryCartStore } from '@/store/cart'
 import { cn } from '@/lib/utils'
 
 interface CheckoutForm {
@@ -22,28 +25,52 @@ interface CheckoutForm {
   phone: string
   email: string
   method: 'pickup' | 'delivery'
+  address: string
+  day: 'today' | 'tomorrow'
+  window: 'morning' | 'afternoon' | 'late'
+  wholesale: boolean
   notes: string
 }
 
-type FormErrors = Partial<Record<'name' | 'phone' | 'email', string>>
+type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address', string>>
+
+const windows: Record<CheckoutForm['window'], string> = {
+  morning: '8:00 AM – 12:00 PM',
+  afternoon: '12:00 PM – 4:00 PM',
+  late: '4:00 PM – 6:00 PM',
+}
 
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-ink/10 bg-mist/40 px-4 text-sm text-ink placeholder:text-ink/30 focus:border-royal-600/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50'
+  'mt-1.5 w-full rounded-xl border border-ink/10 bg-mist/40 px-4 text-sm text-ink placeholder:text-ink/30 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50'
 
 export default function Checkout() {
-  usePageTitle(`Checkout · ${site.name}`)
-  const lines = useCartStore((state) => state.lines)
+  useSeo({
+    title: `Checkout · ${bakery.name}`,
+    description: `Confirm your ${bakery.name} order details and send them on WhatsApp.`,
+  })
+  const navigate = useNavigate()
+  const lines = useBakeryCartStore((state) => state.lines)
+  const clear = useBakeryCartStore((state) => state.clear)
 
   const [form, setForm] = useState<CheckoutForm>({
     name: '',
     phone: '',
     email: '',
     method: 'pickup',
+    address: '',
+    day: 'today',
+    window: 'morning',
+    wholesale: false,
     notes: '',
   })
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitted, setSubmitted] = useState(false)
   const [waHref, setWaHref] = useState('')
+  const [formError, setFormError] = useState('')
+  const [payByCard, setPayByCard] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
+  const [website, setWebsite] = useState('')
+  const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
 
   const items = lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId)
@@ -58,13 +85,14 @@ export default function Checkout() {
       (item.product.price > 0 ? item.product.price * item.line.quantity : 0),
     0,
   )
+  const canPayByCard = cardPaymentsEnabled() && !hasOnRequest && knownSubtotal > 0
 
   if (items.length === 0) {
     return (
       <section className="bg-mist">
         <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
           <div className="max-w-md text-center">
-            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-royal-600/10 text-royal-700">
+            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-royal-700">
               <ShoppingBag className="size-7" aria-hidden />
             </span>
             <p className="eyebrow mt-6 justify-center">Checkout</p>
@@ -74,7 +102,7 @@ export default function Checkout() {
             <p className="mt-3 text-base leading-relaxed text-ink/55">
               Add a few favourites to your cart before heading to checkout.
             </p>
-            <ButtonLink to="/shop" size="lg" className="mt-7">
+            <ButtonLink to={bakeryHref('/shop')} size="lg" className="mt-7">
               <ArrowLeft className="size-4" aria-hidden />
               Back to the shop
             </ButtonLink>
@@ -101,22 +129,76 @@ export default function Checkout() {
     if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.'
     }
+    if (form.method === 'delivery' && form.address.trim().length < 5) {
+      nextErrors.address = 'Please enter a delivery address.'
+    }
+    if (payByCard && !form.email.trim()) {
+      nextErrors.email = 'Email is required for card payment.'
+    }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
+    if (payByCard) {
+      const reference = nextBakeryReference()
+      const paystackReference = `${reference}-${Date.now()}`
+      initializeCardPayment({
+        email: form.email.trim(),
+        amountNaira: knownSubtotal,
+        reference: paystackReference,
+        onSuccess: async (paidReference) => {
+          try {
+            const paid = await verifyPayment(paidReference)
+            if (!paid) {
+              setFormError('We could not confirm your payment. Please contact us.')
+              return
+            }
+            const result = await submitBakeryOrder({
+              customerName: form.name.trim(),
+              phone: form.phone.trim(),
+              email: form.email.trim(),
+              business: bakery.slug,
+              reference,
+              slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+              wholesale: form.wholesale,
+              notes: form.notes.trim(),
+              items: lines,
+              paid: true,
+              paymentReference: paidReference,
+              cfTurnstile: turnstileToken,
+              company_website: website,
+            })
+            if (!result.ok) throw new Error('Order failed')
+            clear()
+            navigate(bakeryHref('/order-confirmation'), {
+              state: { reference: result.reference ?? reference, paid: result.paid, card: true },
+            })
+          } catch {
+            setFormError('We could not save your order. Please contact us on WhatsApp.')
+          }
+        },
+      })
+      return
+    }
+
+    const reference = nextBakeryReference()
     const itemLines = items
       .map(({ line, product }) => `- ${product.name} x${line.quantity}`)
       .join('\n')
     const fulfilment =
-      form.method === 'pickup' ? 'Pickup at the bakery' : 'Please advise on delivery'
+      form.method === 'pickup'
+        ? 'Pickup at the bakery'
+        : `Delivery to: ${form.address.trim()}`
 
     const message = [
-      'Hello Gezeora, I would like to place an order.',
+      `Hello ${bakery.name}, I would like to place an order.`,
+      `Reference: ${reference}`,
       '',
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
       form.email.trim() ? `Email: ${form.email.trim()}` : null,
       `Fulfilment: ${fulfilment}`,
+      `Slot: ${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+      `Order type: ${form.wholesale ? 'Wholesale / bulk enquiry' : 'Regular order'}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : null,
       '',
       'Items:',
@@ -127,10 +209,26 @@ export default function Checkout() {
       .filter((line): line is string => line !== null)
       .join('\n')
 
-    const href = waLink(message)
+    const href = bakeryWaLink(message)
     setWaHref(href)
     setSubmitted(true)
     window.open(href, '_blank', 'noopener,noreferrer')
+    void submitBakeryOrder({
+      customerName: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      business: bakery.slug,
+      reference,
+      slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+      wholesale: form.wholesale,
+      notes: form.notes.trim(),
+      items: lines,
+      paid: false,
+      cfTurnstile: turnstileToken,
+      company_website: website,
+    }).catch(() => {})
+    clear()
+    navigate(bakeryHref('/order-confirmation'), { state: { reference } })
   }
 
   return (
@@ -145,7 +243,13 @@ export default function Checkout() {
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to="/cart" className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+                {bakery.shortName}
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li>
+              <Link to={bakeryHref('/cart')} className="transition-colors hover:text-ink">
                 Cart
               </Link>
             </li>
@@ -171,9 +275,9 @@ export default function Checkout() {
           {submitted ? (
             <div
               role="status"
-              className="rounded-3xl border border-royal-600/15 bg-white p-8 text-center shadow-soft sm:p-10"
+              className="rounded-3xl border border-accent/15 bg-white p-8 text-center shadow-soft sm:p-10"
             >
-              <span className="mx-auto grid size-16 place-items-center rounded-full bg-royal-600/10 text-royal-700">
+              <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-royal-700">
                 <CheckCircle2 className="size-8" aria-hidden />
               </span>
               <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">
@@ -193,7 +297,7 @@ export default function Checkout() {
                   <MessageCircle className="size-4" aria-hidden />
                   Open WhatsApp again
                 </ButtonAnchor>
-                <ButtonLink to="/shop" variant="secondary" size="lg">
+                <ButtonLink to={bakeryHref('/shop')} variant="secondary" size="lg">
                   Continue shopping
                 </ButtonLink>
               </div>
@@ -202,7 +306,7 @@ export default function Checkout() {
                 in this browser.
               </p>
               <Link
-                to="/cart"
+                to={bakeryHref('/cart')}
                 className="mt-4 inline-block text-xs font-semibold text-royal-700 hover:underline"
               >
                 Back to cart
@@ -299,8 +403,8 @@ export default function Checkout() {
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
                       form.method === 'pickup'
-                        ? 'border-royal-600 bg-royal-50/60'
-                        : 'border-ink/10 bg-white hover:border-royal-600/25',
+                        ? 'border-accent bg-accent/5/60'
+                        : 'border-ink/10 bg-white hover:border-accent/25',
                     )}
                   >
                     <input
@@ -309,11 +413,11 @@ export default function Checkout() {
                       value="pickup"
                       checked={form.method === 'pickup'}
                       onChange={() => update('method', 'pickup')}
-                      className="mt-1 accent-royal-600"
+                      className="mt-1 accent-accent"
                     />
                     <span>
                       <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                        <Store className="size-4 text-royal-600" aria-hidden />
+                        <Store className="size-4 text-accent" aria-hidden />
                         Pickup at the bakery
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-ink/50">
@@ -326,8 +430,8 @@ export default function Checkout() {
                     className={cn(
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
                       form.method === 'delivery'
-                        ? 'border-royal-600 bg-royal-50/60'
-                        : 'border-ink/10 bg-white hover:border-royal-600/25',
+                        ? 'border-accent bg-accent/5/60'
+                        : 'border-ink/10 bg-white hover:border-accent/25',
                     )}
                   >
                     <input
@@ -336,11 +440,11 @@ export default function Checkout() {
                       value="delivery"
                       checked={form.method === 'delivery'}
                       onChange={() => update('method', 'delivery')}
-                      className="mt-1 accent-royal-600"
+                      className="mt-1 accent-accent"
                     />
                     <span>
                       <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-                        <Truck className="size-4 text-royal-600" aria-hidden />
+                        <Truck className="size-4 text-accent" aria-hidden />
                         Ask about delivery
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-ink/50">
@@ -350,6 +454,101 @@ export default function Checkout() {
                   </label>
                 </div>
               </fieldset>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="slot-day" className="text-sm font-medium text-ink">
+                    When should we prepare it?
+                  </label>
+                  <select
+                    id="slot-day"
+                    value={form.day}
+                    onChange={(event) => update('day', event.target.value as CheckoutForm['day'])}
+                    className={cn(fieldClass, 'h-12')}
+                  >
+                    <option value="today">Same day</option>
+                    <option value="tomorrow">Next day</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="slot-window" className="text-sm font-medium text-ink">
+                    Time window (8AM–6PM)
+                  </label>
+                  <select
+                    id="slot-window"
+                    value={form.window}
+                    onChange={(event) => update('window', event.target.value as CheckoutForm['window'])}
+                    className={cn(fieldClass, 'h-12')}
+                  >
+                    {Object.entries(windows).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {form.method === 'delivery' && (
+                <div className="mt-4">
+                  <label htmlFor="address" className="text-sm font-medium text-ink">
+                    Delivery address
+                  </label>
+                  <input
+                    id="address"
+                    type="text"
+                    autoComplete="street-address"
+                    value={form.address}
+                    onChange={(event) => update('address', event.target.value)}
+                    aria-invalid={Boolean(errors.address)}
+                    aria-describedby={errors.address ? 'address-error' : undefined}
+                    placeholder="Street, area, city"
+                    className={cn(fieldClass, 'h-12', errors.address && 'border-flame/60')}
+                  />
+                  {errors.address && (
+                    <p id="address-error" className="mt-1.5 text-xs text-flame">
+                      {errors.address}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/10 bg-white p-4">
+                <input
+                  type="checkbox"
+                  checked={form.wholesale}
+                  onChange={(event) => update('wholesale', event.target.checked)}
+                  className="mt-1 size-4 accent-accent"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-ink">
+                    This is a wholesale or bulk order
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                    We will confirm quantities, pack options and pricing with you.
+                  </span>
+                </span>
+              </label>
+
+              {canPayByCard && (
+                <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-2xl border border-accent/20 bg-accent/[0.03] p-4">
+                  <input
+                    type="checkbox"
+                    checked={payByCard}
+                    onChange={(event) => setPayByCard(event.target.checked)}
+                    className="mt-1 size-4 accent-accent"
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">
+                      Pay by card with Paystack
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                      Card details are handled by Paystack. Your payment is verified on our server
+                      before the order is marked as paid.
+                    </span>
+                  </span>
+                </label>
+              )}
 
               <div className="mt-6">
                 <label htmlFor="notes" className="text-sm font-medium text-ink">
@@ -365,13 +564,32 @@ export default function Checkout() {
                 />
               </div>
 
+              <div className="mt-6">
+                <TurnstileWidget onToken={onToken} />
+              </div>
+              <div aria-hidden className="absolute -left-[9999px] top-0">
+                <label htmlFor="checkout-website">Website</label>
+                <input
+                  id="checkout-website"
+                  name="company_website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </div>
+              {formError && (
+                <p role="alert" className="mt-4 text-sm text-flame">
+                  {formError}
+                </p>
+              )}
               <Button type="submit" size="lg" className="mt-6 w-full">
                 <MessageCircle className="size-4" aria-hidden />
                 Send order on WhatsApp
               </Button>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-ink/40">
-                Submitting opens WhatsApp with your order details. No payment is taken on
-                this site.
+                Submitting opens WhatsApp with your order details. Price-on-request items
+                are enquiry lines only and cannot be paid for by card on this site.
               </p>
             </form>
           )}
@@ -382,7 +600,7 @@ export default function Checkout() {
                 Order summary
               </h2>
               <Link
-                to="/cart"
+                to={bakeryHref('/cart')}
                 className="text-xs font-semibold text-royal-700 hover:underline"
               >
                 Edit cart

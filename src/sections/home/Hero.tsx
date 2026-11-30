@@ -3,11 +3,12 @@ import { ArrowRight, Clock3, MessageCircle } from 'lucide-react'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { RatingStars } from '@/components/ui/RatingStars'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { site, waLink } from '@/data/site'
+import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { easeOut, fadeUp, stagger } from '@/lib/motion'
 import { HeroGallery } from './HeroGallery'
 
 export function Hero() {
+  const rating = bakery.rating
   return (
     <section className="relative overflow-hidden bg-mist">
       <div
@@ -28,7 +29,7 @@ export function Hero() {
             className="max-w-xl"
           >
             <motion.p variants={fadeUp} className="eyebrow">
-              Warri, Delta State · Bakery &amp; Food Producer
+              Warri, Delta State · Big Dad Bakery
             </motion.p>
             <motion.h1
               variants={fadeUp}
@@ -47,12 +48,12 @@ export function Hero() {
               Warri.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/shop" size="lg">
+              <ButtonLink to={bakeryHref('/shop')} size="lg">
                 Explore the range
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               <ButtonAnchor
-                href={waLink('Hello Gezeora, I would like to place an order.')}
+                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
@@ -67,10 +68,10 @@ export function Hero() {
               className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
             >
               <div className="flex items-center gap-2.5">
-                <RatingStars rating={site.contact.rating} />
+                <RatingStars rating={rating!.value} />
                 <span className="text-sm text-ink/60">
-                  <strong className="font-semibold text-ink">{site.contact.rating}</strong> from{' '}
-                  {site.contact.reviewCount} reviews
+                  <strong className="font-semibold text-ink">{rating!.value}</strong> from{' '}
+                  {rating!.reviewCount} reviews
                 </span>
               </div>
               <span aria-hidden className="hidden h-4 w-px bg-ink/10 sm:block" />

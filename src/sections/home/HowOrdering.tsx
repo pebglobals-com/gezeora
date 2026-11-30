@@ -9,7 +9,8 @@ import {
 } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { site, waLink } from '@/data/site'
+import { bakeryWaLink } from '@/data/bakery'
+import { site } from '@/data/site'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
 const steps: { title: string; body: string; icon: LucideIcon }[] = [
@@ -84,7 +85,7 @@ export function HowOrdering() {
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonAnchor
-            href={waLink('Hello Gezeora, I would like to start an order.')}
+            href={bakeryWaLink('Hello Gezeora, I would like to start an order.')}
             target="_blank"
             rel="noopener noreferrer"
             size="lg"

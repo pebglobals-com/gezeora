@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { mapsDirectionsUrl, mapsEmbedUrl, site, waLink } from '@/data/site'
+import { bakeryWaLink } from '@/data/bakery'
+import { mapsDirectionsUrl, mapsEmbedUrl, site } from '@/data/site'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
 export function VisitUs() {
@@ -92,7 +93,7 @@ export function VisitUs() {
                 The quickest way to check availability, pricing and pack sizes.
               </p>
               <ButtonAnchor
-                href={waLink('Hello Gezeora, I would like to place an order.')}
+                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="white"
@@ -113,7 +114,7 @@ export function VisitUs() {
             className="overflow-hidden rounded-3xl border border-ink/5 bg-mist shadow-soft"
           >
             <iframe
-              title="Map showing Gezeora Commercial Enterprises Nigeria in Warri"
+              title="Map showing Big Dad Bakery Warri"
               src={mapsEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

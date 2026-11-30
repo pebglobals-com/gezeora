@@ -1,0 +1,43 @@
+import { AboutTeaser } from '@/sections/home/AboutTeaser'
+import { BrandShowcase } from '@/sections/home/BrandShowcase'
+import { CoreValues } from '@/sections/home/CoreValues'
+import { FeaturedProducts } from '@/sections/home/FeaturedProducts'
+import { FinalCTA } from '@/sections/home/FinalCTA'
+import { GalleryPreview } from '@/sections/home/GalleryPreview'
+import { Hero } from '@/sections/home/Hero'
+import { HowOrdering } from '@/sections/home/HowOrdering'
+import { MissionVision } from '@/sections/home/MissionVision'
+import { RatingBlock } from '@/sections/home/RatingBlock'
+import { TrustStrip } from '@/sections/home/TrustStrip'
+import { VideoAd } from '@/sections/home/VideoAd'
+import { VisitUs } from '@/sections/home/VisitUs'
+import { WholesaleBanner } from '@/sections/home/WholesaleBanner'
+import { bakery } from '@/data/bakery'
+import { useSeo } from '@/hooks/useSeo'
+
+export default function BakeryHome() {
+  useSeo({
+    title: `${bakery.name} — Fresh bread in Warri`,
+    description:
+      'Big Dad, D-Boss, Gezeora Whole Wheat and 12 Hours breads and biscuits from Big Dad Bakery Warri. Browse the range and order on WhatsApp.',
+  })
+
+  return (
+    <>
+      <Hero />
+      <TrustStrip />
+      <VideoAd />
+      <BrandShowcase />
+      <FeaturedProducts />
+      <AboutTeaser />
+      <MissionVision />
+      <CoreValues />
+      <HowOrdering />
+      <WholesaleBanner />
+      <GalleryPreview />
+      <RatingBlock />
+      <VisitUs />
+      <FinalCTA />
+    </>
+  )
+}

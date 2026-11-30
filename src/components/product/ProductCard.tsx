@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { bakeryHref, bakeryWaLink } from '@/data/bakery'
 import type { Product } from '@/data/products'
 import { brands } from '@/data/products'
 import { priceLabel } from '@/lib/format'
-import { useCartStore } from '@/store/cart'
+import { useBakeryCartStore } from '@/store/cart'
 import { useUIStore } from '@/store/ui'
 
 export function ProductCard({ product }: { product: Product }) {
-  const add = useCartStore((state) => state.add)
+  const add = useBakeryCartStore((state) => state.add)
   const showToast = useUIStore((state) => state.showToast)
   const brand = brands.find((item) => item.name === product.brand)
 
@@ -21,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Link
-        to={`/product/${product.slug}`}
+        to={bakeryHref(`/shop/${product.slug}`)}
         aria-label={`View ${product.name}`}
         className="relative block aspect-[4/5] overflow-hidden bg-white"
       >
@@ -71,7 +72,7 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
         <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-tight text-ink">
           <Link
-            to={`/product/${product.slug}`}
+            to={bakeryHref(`/shop/${product.slug}`)}
             className="transition-colors hover:text-royal-700"
           >
             {product.name}
@@ -84,9 +85,18 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>
             <p className="text-sm font-semibold text-ink">{priceLabel(product.price)}</p>
-            <p className="mt-0.5 text-[11px] text-ink/40">
-              {product.price > 0 ? product.packSize ?? 'Per pack' : 'Call or WhatsApp to order'}
-            </p>
+            {product.price > 0 ? (
+              <p className="mt-0.5 text-[11px] text-ink/40">{product.packSize ?? 'Per pack'}</p>
+            ) : (
+              <a
+                href={bakeryWaLink(`I would like to ask about ${product.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-0.5 inline-block text-[11px] font-semibold text-accent hover:underline"
+              >
+                Ask on WhatsApp
+              </a>
+            )}
           </div>
           <button
             type="button"

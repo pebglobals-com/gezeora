@@ -9,12 +9,12 @@ import {
 import { Link } from 'react-router-dom'
 import { ProductThumb } from '@/components/product/ProductThumb'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { products } from '@/data/products'
-import { site, waLink } from '@/data/site'
-import { usePageTitle } from '@/hooks/usePageTitle'
+import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
 import { cartOrderMessage } from '@/lib/order'
-import { useCartStore } from '@/store/cart'
+import { useBakeryCartStore } from '@/store/cart'
 
 function QuantityStepper({
   quantity,
@@ -53,11 +53,14 @@ function QuantityStepper({
 }
 
 export default function Cart() {
-  usePageTitle(`Cart · ${site.name}`)
-  const lines = useCartStore((state) => state.lines)
-  const setQuantity = useCartStore((state) => state.setQuantity)
-  const remove = useCartStore((state) => state.remove)
-  const clear = useCartStore((state) => state.clear)
+  useSeo({
+    title: `Cart · ${bakery.name}`,
+    description: `Review your ${bakery.name} enquiry list before checkout.`,
+  })
+  const lines = useBakeryCartStore((state) => state.lines)
+  const setQuantity = useBakeryCartStore((state) => state.setQuantity)
+  const remove = useBakeryCartStore((state) => state.remove)
+  const clear = useBakeryCartStore((state) => state.clear)
 
   const items = lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId)
@@ -69,7 +72,7 @@ export default function Cart() {
       <section className="bg-mist">
         <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
           <div className="max-w-md text-center">
-            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-royal-600/10 text-royal-700">
+            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-accent">
               <ShoppingBag className="size-7" aria-hidden />
             </span>
             <p className="eyebrow mt-6 justify-center">Cart</p>
@@ -81,12 +84,12 @@ export default function Cart() {
               pack sizes and pricing with you directly.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink to="/shop" size="lg">
+              <ButtonLink to={bakeryHref('/shop')} size="lg">
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               <ButtonAnchor
-                href={waLink('Hello Gezeora, I would like to place an order.')}
+                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
@@ -110,7 +113,7 @@ export default function Cart() {
       (item.product.price > 0 ? item.product.price * item.line.quantity : 0),
     0,
   )
-  const waHref = waLink(cartOrderMessage(lines))
+  const waHref = bakeryWaLink(cartOrderMessage(lines))
 
   return (
     <section className="bg-mist">
@@ -120,6 +123,12 @@ export default function Cart() {
             <li>
               <Link to="/" className="transition-colors hover:text-ink">
                 Home
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li>
+              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+                {bakery.shortName}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -149,7 +158,7 @@ export default function Cart() {
                   className="flex gap-4 rounded-3xl border border-ink/5 bg-white p-4 shadow-soft sm:p-5"
                 >
                   <Link
-                    to={`/product/${product.slug}`}
+                    to={bakeryHref(`/shop/${product.slug}`)}
                     className="shrink-0"
                     aria-label={`View ${product.name}`}
                   >
@@ -168,8 +177,8 @@ export default function Cart() {
                         </p>
                         <h2 className="mt-1 font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
                           <Link
-                            to={`/product/${product.slug}`}
-                            className="transition-colors hover:text-royal-700"
+                            to={bakeryHref(`/shop/${product.slug}`)}
+                            className="transition-colors hover:text-accent"
                           >
                             {product.name}
                           </Link>
@@ -216,8 +225,8 @@ export default function Cart() {
                 Clear cart
               </button>
               <Link
-                to="/shop"
-                className="text-sm font-semibold text-royal-700 hover:underline"
+                to={bakeryHref('/shop')}
+                className="text-sm font-semibold text-accent hover:underline"
               >
                 Continue shopping
               </Link>
@@ -249,7 +258,7 @@ export default function Cart() {
             )}
 
             <div className="mt-6 space-y-3">
-              <ButtonLink to="/checkout" size="lg" className="w-full">
+              <ButtonLink to={bakeryHref('/checkout')} size="lg" className="w-full">
                 Proceed to checkout
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -266,8 +275,8 @@ export default function Cart() {
             </div>
 
             <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/40">
-              No payment is taken online. Our team confirms availability and pricing
-              with you directly.
+              Price-on-request items are enquiry lines only and cannot be paid for by
+              card. Our team confirms availability and pricing with you directly.
             </p>
           </aside>
         </div>

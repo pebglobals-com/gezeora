@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ProductCard } from '@/components/product/ProductCard'
+import { bakeryHref } from '@/data/bakery'
 import { featuredProducts } from '@/data/products'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
@@ -20,7 +21,7 @@ export function FeaturedProducts() {
           }
           description="A closer look at some of the breads and biscuits we bake in Warri."
           action={
-            <ButtonLink to="/shop" variant="secondary">
+            <ButtonLink to={bakeryHref('/shop')} variant="secondary">
               View all products
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { bakery, bakeryHref } from '@/data/bakery'
 import { fadeUp, viewportOnce } from '@/lib/motion'
 
 const stats = [
@@ -26,7 +27,7 @@ export function AboutTeaser() {
             <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-lifted">
               <SmartImage
                 imageKey="production/macadams-rotary-oven"
-                alt="Macadams rotary oven inside the Gezeora bakery"
+                alt="Rotary oven inside the bakery in Warri"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
@@ -62,9 +63,9 @@ export function AboutTeaser() {
               className="mt-5 space-y-4 text-base leading-relaxed text-ink/60"
             >
               <p>
-                Gezeora Commercial Enterprises Nigeria is a bakery and food producer
-                based in Warri, Delta State. We bake bread and biscuits under four
-                brands — Big Dad, D-Boss, Gezeora and 12 Hours.
+                {bakery.name} is part of Gezeora Commercial Enterprises Nigeria, a food
+                producer based in Warri, Delta State. We bake bread and biscuits under
+                four brands — Big Dad, D-Boss, Gezeora and 12 Hours.
               </p>
               <p>
                 Our mission is to use innovative resources in producing healthy food
@@ -94,11 +95,15 @@ export function AboutTeaser() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink to="/#values" variant="secondary">
+              <ButtonLink to="/values" state={{ fromBusiness: bakery.slug }} variant="secondary">
                 What we stand for
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonLink to="/shop" variant="ghost">
+              <ButtonLink to="/about" state={{ fromBusiness: bakery.slug }} variant="ghost">
+                About Gezeora
+                <ArrowUpRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink to={bakeryHref('/shop')} variant="ghost">
                 Explore products
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>

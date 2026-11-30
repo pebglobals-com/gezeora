@@ -15,6 +15,7 @@ import {
   type BusinessCategory,
   type BusinessCity,
 } from '@/data/businesses'
+import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -29,9 +30,8 @@ const chip =
 
 export default function BusinessesDirectory() {
   useSeo({
-    title: `Our businesses · Gezeora Commercial Enterprises Nigeria`,
-    description:
-      'Explore all six Gezeora businesses across bakery, rice wholesale, fishery and haulage in Warri and Port Harcourt.',
+    title: `Our businesses · ${group.name}`,
+    description: group.metaDescription,
   })
 
   const [sector, setSector] = useState<BusinessCategory | 'All'>('All')

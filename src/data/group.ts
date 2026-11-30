@@ -2,7 +2,17 @@ export type ValueIconName = 'shield' | 'lightbulb' | 'sparkles' | 'heart' | 'use
 
 export const group = {
   name: 'Gezeora Commercial Enterprises Nigeria',
+  legalName: 'Gezeora Commercial Enterprises Nigeria',
   shortName: 'Gezeora',
+  natureOfBusiness: 'Baking and confectioneries, trading, agricultural products and services.',
+  shortDescription:
+    'A registered Nigerian business engaged in baking and confectioneries, trading, and agricultural products and services.',
+  description:
+    'Gezeora Commercial Enterprises Nigeria is a registered Nigerian business engaged in baking and confectioneries, trading, and agricultural products and services. Guided by our mission of using innovative resources in producing healthy food products and offering exceptional services to our customers, and by our culture of Respect and Quality, we operate a group of businesses across Warri and Port Harcourt.',
+  metaDescription:
+    'Gezeora Commercial Enterprises Nigeria: baking and confectioneries, trading, and agricultural products and services in Warri and Port Harcourt.',
+  footerLine:
+    'Registered business name. Baking and confectioneries, trading, agricultural products and services.',
   mission:
     'Using innovative resources in producing healthy food products and offering exceptional services to our customers.',
   vision: 'To be a leading producer of quality food products in Nigeria.',

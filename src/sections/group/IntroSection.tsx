@@ -8,18 +8,11 @@ export function IntroSection() {
         <Reveal>
           <p className="eyebrow">Who we are</p>
           <h2 className="mt-4 text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
-            A family of businesses built around food and service.
+            A group of businesses built on respect and quality.
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="text-lg leading-relaxed text-ink/65">
-            {group.name} is a group of six businesses serving Warri and Port Harcourt. Together we
-            produce healthy food products and offer exceptional services to our customers.
-          </p>
-          <p className="mt-5 leading-relaxed text-ink/60">
-            Our work is guided by a simple culture — {group.culture} — and by the belief that
-            quality should be present in every product and every interaction.
-          </p>
+          <p className="text-lg leading-relaxed text-ink/65">{group.description}</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
               ['Six', 'businesses'],

@@ -9,7 +9,7 @@ import { VisitUs } from '@/sections/home/VisitUs'
 export default function BakeryContact() {
   useSeo({
     title: `Contact · ${bakery.name}`,
-    description: `Visit or contact ${bakery.name} at 23 Gbiaye Street, Warri. Phone and WhatsApp +234 813 809 1240. Open daily 8AM–6PM.`,
+    description: `Visit or contact ${bakery.name} at 23 Gbiaye Street, Warri. Phone and WhatsApp ${bakery.phoneDisplay}. Open daily 8AM–6PM.`,
   })
 
   return (

@@ -1,3 +1,5 @@
+import { bakery } from '@/data/bakery'
+
 export const site = {
   name: 'Gezeora Commercial Enterprises Nigeria',
   shortName: 'Gezeora',
@@ -15,9 +17,9 @@ export const site = {
       oneLine:
         '23 Gbiaye Street (Gbaiye Road, off Marine Gate), Warri 332104, Delta State, Nigeria',
     },
-    phoneDisplay: '+234 813 809 1240',
-    phoneHref: 'tel:+2348138091240',
-    whatsappNumber: '2348138091240',
+    phoneDisplay: bakery.phoneDisplay!,
+    phoneHref: bakery.phoneHref!,
+    whatsappNumber: bakery.whatsappNumber!,
     hours: 'Monday – Sunday, 8:00 AM – 6:00 PM',
     hoursShort: 'Mon–Sun, 8AM–6PM',
     rating: 4.1,

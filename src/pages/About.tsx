@@ -15,6 +15,7 @@ import {
 } from '@/data/businesses'
 import { group, pillars } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
+import { WhatWeDo } from '@/sections/group/WhatWeDo'
 
 function TreeCard({ business }: { business: Business }) {
   const live = business.status === 'live'
@@ -111,7 +112,7 @@ function FamilyTree() {
 export default function About() {
   useSeo({
     title: `About us · ${group.name}`,
-    description: `Learn about ${group.name}: our mission, vision, culture and the six businesses across Warri and Port Harcourt.`,
+    description: group.metaDescription,
   })
 
   const location = useLocation()
@@ -123,7 +124,7 @@ export default function About() {
       <PageHero
         eyebrow="About Gezeora"
         title="One company, six businesses."
-        description={`${group.name} produces healthy food products and offers exceptional services to customers in Warri and Port Harcourt.`}
+        description={`${group.shortDescription} We serve customers across Warri and Port Harcourt.`}
         crumbs={[{ label: 'About' }]}
       >
         {fromBusiness && (
@@ -142,17 +143,9 @@ export default function About() {
           <Reveal>
             <p className="eyebrow">Who we are</p>
             <h2 className="mt-4 text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
-              A Nigerian food group built around respect and quality.
+              A registered Nigerian business built around respect and quality.
             </h2>
-            <p className="mt-5 leading-relaxed text-ink/60">
-              Gezeora brings together bakery, rice wholesale, fishery and haulage under one group.
-              Our businesses are based in Warri and Port Harcourt, and each one is guided by the
-              same mission and culture.
-            </p>
-            <p className="mt-4 leading-relaxed text-ink/60">
-              We focus on producing healthy food products and offering exceptional services to the
-              people who choose us.
-            </p>
+            <p className="mt-5 leading-relaxed text-ink/60">{group.description}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="grid grid-cols-2 gap-3">
@@ -180,6 +173,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      <WhatWeDo tone="white" />
 
       <section className="section-y bg-mist">
         <div className="container-x">

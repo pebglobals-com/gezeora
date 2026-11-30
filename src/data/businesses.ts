@@ -37,6 +37,9 @@ export interface Business {
 const groupPhoneDisplay = '+234 813 809 1240'
 const groupPhoneHref = 'tel:+2348138091240'
 const groupWhatsapp = '2348138091240'
+const bakeryPhoneDisplay = '+234 806 222 2996'
+const bakeryWhatsapp = '2348062222996'
+const bakeryPhoneHref = `tel:+${bakeryWhatsapp}`
 const groupAddressLines = [
   '23 Gbiaye Street',
   '(Gbaiye Road, off Marine Gate)',
@@ -60,9 +63,9 @@ export const businesses: Business[] = [
     icon: 'bread',
     address: groupAddressLines.join(' '),
     addressLines: groupAddressLines,
-    phoneDisplay: groupPhoneDisplay,
-    phoneHref: groupPhoneHref,
-    whatsappNumber: groupWhatsapp,
+    phoneDisplay: bakeryPhoneDisplay,
+    phoneHref: bakeryPhoneHref,
+    whatsappNumber: bakeryWhatsapp,
     hours: groupHours,
     hoursShort: groupHoursShort,
     services: [

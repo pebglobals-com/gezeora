@@ -42,7 +42,7 @@ export default function Values() {
       <PageHero
         eyebrow="Our values"
         title="Respect and Quality, every day."
-        description="Five values shape the way Gezeora works, produces food products and serves customers."
+        description="Five values shape the way Gezeora works across its businesses and serves customers."
         crumbs={[{ label: 'Our values' }]}
       >
         {fromBusiness && (

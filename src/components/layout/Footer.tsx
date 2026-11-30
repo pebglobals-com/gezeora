@@ -15,6 +15,11 @@ export function Footer() {
   const { pathname } = useLocation()
   const business = businessFromPath(pathname)
   const businessWa = business ? whatsappHref(business) : null
+  const contactAddressLines = business?.addressLines ?? group.contact.addressLines
+  const contactPhoneHref = business?.phoneHref ?? group.contact.phoneHref
+  const contactPhoneDisplay = business?.phoneDisplay ?? group.contact.phoneDisplay
+  const contactHours = business?.hours ?? group.contact.hours
+  const contactWa = businessWa ?? waLink()
 
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -126,25 +131,25 @@ export function Footer() {
               Visit &amp; Contact
             </h3>
             <address className="mt-4 not-italic text-sm leading-relaxed text-white/65">
-              {group.contact.addressLines.map((line) => (
+              {contactAddressLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
             <a
-              href={group.contact.phoneHref}
+              href={contactPhoneHref}
               className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
             >
               <Phone className="size-4 text-aqua" aria-hidden />
-              {group.contact.phoneDisplay}
+              {contactPhoneDisplay}
             </a>
             <p className="mt-2 flex items-center gap-2 text-sm text-white/65">
               <Clock3 className="size-4 text-aqua" aria-hidden />
-              {group.contact.hours}
+              {contactHours}
             </p>
             <a
-              href={waLink()}
+              href={contactWa}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
@@ -164,9 +169,12 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {group.name}. All rights reserved.
-          </p>
+          <div>
+            <p>
+              © {new Date().getFullYear()} {group.name}. All rights reserved.
+            </p>
+            <p className="mt-1 text-white/30">{group.footerLine}</p>
+          </div>
           <nav aria-label="Legal navigation" className="flex flex-wrap gap-4">
             <Link to="/privacy" className="transition-colors hover:text-white">
               Privacy policy

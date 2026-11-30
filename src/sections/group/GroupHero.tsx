@@ -70,8 +70,8 @@ export function GroupHero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-ink/60 sm:text-lg"
           >
-            Gezeora Commercial Enterprises Nigeria brings six businesses together to produce
-            healthy food products and offer exceptional services to our customers.
+            {group.shortDescription} Across our six businesses, we serve customers in Warri and Port
+            Harcourt.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">

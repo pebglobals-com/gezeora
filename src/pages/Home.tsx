@@ -1,3 +1,4 @@
+import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 import { BusinessShowcase } from '@/sections/group/BusinessShowcase'
 import { EnquirySection } from '@/sections/group/EnquirySection'
@@ -8,19 +9,20 @@ import { OperatingCities } from '@/sections/group/OperatingCities'
 import { PillarsSection } from '@/sections/group/PillarsSection'
 import { StatsStrip } from '@/sections/group/StatsStrip'
 import { ValuesStrip } from '@/sections/group/ValuesStrip'
+import { WhatWeDo } from '@/sections/group/WhatWeDo'
 import { WhySection } from '@/sections/group/WhySection'
 
 export default function Home() {
   useSeo({
     title: 'Gezeora Commercial Enterprises Nigeria — Six businesses, two cities',
-    description:
-      'Gezeora Commercial Enterprises Nigeria brings together six businesses in Warri and Port Harcourt, producing healthy food products and offering exceptional services.',
+    description: group.metaDescription,
   })
 
   return (
     <>
       <GroupHero />
       <IntroSection />
+      <WhatWeDo />
       <StatsStrip />
       <BusinessShowcase />
       <PillarsSection />

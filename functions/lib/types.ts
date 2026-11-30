@@ -1,0 +1,26 @@
+export interface Env {
+  DB: D1Database
+  TURNSTILE_SECRET_KEY?: string
+  RESEND_API_KEY?: string
+  NOTIFICATION_EMAIL?: string
+  PAYSTACK_SECRET_KEY?: string
+}
+
+export interface Context {
+  request: Request
+  env: Env
+}
+
+export function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  })
+}
+
+export function fail(message: string, status = 400): Response {
+  return json({ ok: false, error: message }, status)
+}

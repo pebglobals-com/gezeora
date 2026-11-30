@@ -6,9 +6,11 @@
   "description": "Gezeora Commercial Enterprises Nigeria — premium bakery website and online ordering.",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/generate-image-manifest.mjs",
+    "prebuild": "node scripts/generate-image-manifest.mjs && node scripts/check-text.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "check:content": "node scripts/check-content.mjs",
+    "check:text": "node scripts/check-text.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

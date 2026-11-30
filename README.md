@@ -1,94 +1,71 @@
 # Gezeora Commercial Enterprises Nigeria
 
-A premium marketing website for Gezeora Commercial Enterprises Nigeria, a bakery and food producer in Warri, Delta State. Phase 1 delivered the Home page and global layout; Phase 2 adds a filterable shop, product detail pages, a persistent cart and a checkout that hands the order off to WhatsApp. Online payment is planned for a later phase.
+Production website for the Gezeora group: a group shell plus two live businesses — Big Dad Bakery Warri and Gezeora Rice Wholesale Warri — and elegant Coming Soon pages for the other four businesses.
 
 ## Stack
 
-- Vite + React 19 + TypeScript
-- Tailwind CSS 3.4 with brand tokens in `tailwind.config.js`
-- Framer Motion for motion (respects `prefers-reduced-motion`)
-- React Router 7
-- Zustand with `localStorage` persistence for the cart
-- Self-hosted variable fonts: Outfit (display) and Inter (body)
-- `lucide-react` icons
-- Sharp-based image pipeline producing responsive WebP variants
+- Vite + React 19 + TypeScript, React Router 7, Framer Motion, Tailwind CSS 3.4
+- Zustand for branch-scoped carts and quote baskets (`localStorage`)
+- Cloudflare Pages Functions with D1, Resend, Paystack and Turnstile
+- Self-hosted Outfit/Inter fonts; responsive WebP images generated from the curated source set
 
-## Getting started
+## Run locally
 
 ```bash
 npm install
-npm run optimize-images
+cp .env.example .env
 npm run dev
 ```
 
-The dev server runs at `http://localhost:5173`.
+Dev server: `http://127.0.0.1:5173`
 
-### Scripts
-
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Type-check (`tsc --noEmit`) and build to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run optimize-images` | Regenerate WebP variants, `src/data/image-data.json`, favicons and the OG image |
-
-## Project structure
-
-```
-src/
-  components/
-    brand/        Logo
-    layout/       Announcement bar, navbar, footer, WhatsApp button, loader, scroll manager
-    product/      Product card and thumbnail
-    ui/           Button, Container, SectionHeading, Badge, SmartImage, RatingStars, Toast, Lightbox
-  data/           Site, products, gallery and generated image data
-  hooks/          usePageTitle
-  lib/            cn, motion variants, currency formatting, order messages
-  pages/          Home, Shop, ProductDetail, Cart, Checkout, NotFound
-  sections/home/  Hero through FinalCTA
-  store/          Cart and UI (toast) stores
-public/
-  images/         Curated image set, optimized variants, favicons, OG image
-  _redirects      SPA fallback for Cloudflare Pages
-scripts/
-  optimize-images.mjs
-  start-dev.mjs   Detached dev server used during development
+```bash
+npm run build          # text scan + type-check + production build
+npm run preview        # preview dist/
+npm run check:content  # report unconfirmed/null/priced-on-request content
+npm run check:text     # fail on banned public-facing strings
+npm run optimize-images
 ```
 
-## Editing content
+## Where to edit content
 
-- **Business details**: `src/data/site.ts` (name, address, phone, hours, rating, navigation).
-- **Products and brands**: `src/data/products.ts`. Prices of `0` render as "Price on request"; `packSize: null` renders a fallback note.
+- **All six businesses**: `src/data/businesses.ts`. Unknown values stay `null`; the UI hides them or uses an honest fallback. Add real photos for a business in `public/images/<business-slug>/`; the next build picks them up through `src/data/business-photos.json` with no code changes.
+- **Group facts** (mission, vision, culture, values, contact): `src/data/group.ts`.
+- **Bakery products**: `src/data/products.ts`. `price: 0` renders "Price on request" and becomes an enquiry line only; card payment is blocked for such items.
+- **Rice products**: `src/data/rice-products.ts`. Only entries with `confirmed: true` are published. The file is intentionally empty until real, verified products exist.
 - **Gallery**: `src/data/gallery.ts` and `public/images/MANIFEST.md`.
-- **Images**: add files under `public/images/`, update `scripts/optimize-images.mjs` if new folders are introduced, then run `npm run optimize-images`. Components reference images by key (path without extension) through `SmartImage`, which reads `src/data/image-data.json`.
+- **Legal pages**: `src/pages/Privacy.tsx` and `src/pages/Terms.tsx`. **Have both reviewed by a lawyer before launch.**
 
-## Order flow
+## Order and enquiry flows
 
-1. Browse and filter the shop, then open a product for details.
-2. Add items to the cart (persisted in `localStorage`).
-3. Review quantities in the cart, then continue to checkout.
-4. Checkout validates the customer details and opens WhatsApp with the full order message. The team confirms availability, pack sizes and pricing before the order is prepared.
+- Bakery: cart key `cart:big-dad-bakery-warri`; references `BDW-YYYY-NNNN`; same-day or next-day slots, 8AM–6PM, wholesale/bulk option. Checkout stores the order via `/api/orders` and opens a branch-named WhatsApp message. When Paystack is configured and every item has a confirmed price, inline card payment is verified server-side, including the amount, before the order is marked paid.
+- Rice wholesale: multi-step quote form with a per-branch basket (`quote:rice-wholesale-warri`), references `RWW-YYYY-NNNN`, posts to `/api/orders`, and falls back to WhatsApp if the API is unavailable.
+- Group contact: `src/lib/contact.ts` posts to `/api/contact` by default, with a WhatsApp fallback.
+- If any API is unavailable, forms fall back to WhatsApp so no enquiry is lost.
 
-No payment is taken online yet, so no card details are collected.
+## Cloudflare setup
 
-## Current placeholders
+1. Create the D1 database and apply `db/schema.sql` (see `docs/DEPLOY.md`).
+2. Set secrets in Cloudflare: `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NOTIFICATION_EMAIL`, `PAYSTACK_SECRET_KEY`. Public site keys go in `.env` as `VITE_TURNSTILE_SITE_KEY` and `VITE_PAYSTACK_PUBLIC_KEY`.
+3. Connect the Git repository to a Cloudflare Pages project with build command `npm run build` and output `dist`.
+4. Add the custom domain and check `wrangler.toml` D1 binding ID.
+5. Test the WhatsApp fallback with all keys absent, then test Paystack in test mode.
 
-- Product prices and pack sizes are not yet confirmed. Four products have no photo yet (Big Dad Lite, D-Boss Premium, D-Boss Special, D-Boss Extra Soft) and use a branded fallback tile.
-- No premises or team photos exist in the source set, so none are shown.
-- Payment integration (for example Paystack) is planned for a later phase; `VITE_PAYSTACK_PUBLIC_KEY` is reserved in `.env.example`.
+Full instructions: `docs/DEPLOY.md`.
 
-## Deployment
+## Security and SEO
 
-The site is a static SPA. For Cloudflare Pages:
+- `public/_headers` sets CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and HSTS.
+- Turnstile plus honeypot fields and basic rate limiting protect every form.
+- JSON-LD is generated from `businesses.ts`; `functions/sitemap.xml.ts` and `functions/robots.txt.ts` are generated at request time from the same data.
+- Cloudflare Web Analytics is off by default and only loads when `VITE_CF_ANALYTICS_TOKEN` is set.
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- `public/_redirects` provides the SPA fallback.
+## Launch checklist
 
-## Accessibility and performance
-
-- Semantic landmarks, skip link, keyboard-operable lightbox, focus-visible styles.
-- WCAG AA color contrast on brand surfaces.
-- Responsive WebP images with `srcSet`, explicit dimensions and lazy loading below the fold.
-- Fonts self-hosted with `font-display: swap`.
-- Motion reduced automatically for users who prefer it.
+- [ ] Confirm all product prices and pack sizes, or leave them as enquiries
+- [ ] Confirm the rice range via `rice-products.ts`
+- [ ] Supply Port Harcourt, fishery and haulage contact details when ready
+- [ ] Add real business photos to their `public/images/<slug>/` folders
+- [ ] Set and verify D1, Resend, Turnstile and Paystack credentials
+- [ ] Lawyer review of Privacy and Terms
+- [ ] Run `npm run build`, `npm run check:content` and a mobile accessibility pass

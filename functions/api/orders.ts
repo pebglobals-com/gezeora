@@ -1,0 +1,212 @@
+import { products } from '../../src/data/products'
+import { getEmailProvider } from '../lib/email'
+import { clientIp, rateLimited } from '../lib/rate-limit'
+import { verifyTurnstile } from '../lib/turnstile'
+import { email as validEmail, phone as validPhone, quantity as validQuantity, reference as makeReference, text as validText } from '../lib/validate'
+import { fail, json, type Context } from '../lib/types'
+
+const productPrices = new Map(products.map((product) => [product.id, product.price]))
+
+interface ItemLine {
+  productId: string
+  quantity: number
+}
+
+function parseItems(value: unknown): ItemLine[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 40) return null
+  const items: ItemLine[] = []
+  for (const raw of value) {
+    if (!raw || typeof raw !== 'object') return null
+    const entry = raw as Record<string, unknown>
+    const productId = validText(entry.productId, 100)
+    const quantity = validQuantity(entry.quantity)
+    if (!productId || quantity === null) return null
+    items.push({ productId, quantity })
+  }
+  return items
+}
+
+interface PaymentVerification {
+  paid: boolean
+  amount: number | null
+  currency: string | null
+}
+
+async function verifyPayment(paymentReference: string, secret?: string): Promise<PaymentVerification> {
+  if (!secret) return { paid: false, amount: null, currency: null }
+  try {
+    const response = await fetch(
+      `https://api.paystack.co/transaction/verify/${encodeURIComponent(paymentReference)}`,
+      { headers: { Authorization: `Bearer ${secret}` } },
+    )
+    if (!response.ok) return { paid: false, amount: null, currency: null }
+    const result = (await response.json()) as {
+      status?: boolean
+      data?: { status?: string; amount?: number; currency?: string }
+    }
+    return {
+      paid: result.status === true && result.data?.status === 'success',
+      amount: result.data?.amount ?? null,
+      currency: result.data?.currency ?? null,
+    }
+  } catch {
+    return { paid: false, amount: null, currency: null }
+  }
+}
+
+export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
+  if (rateLimited(clientIp(request), 10)) {
+    return fail('Too many requests. Please try again shortly or use WhatsApp.', 429)
+  }
+
+  const raw = await request.text()
+  if (raw.length > 20_000) return fail('Request too large.', 413)
+
+  let body: Record<string, unknown>
+  try {
+    body = JSON.parse(raw) as Record<string, unknown>
+  } catch {
+    return fail('Invalid request.')
+  }
+
+  if (typeof body.company_website === 'string' && body.company_website.trim() !== '') {
+    return json({ ok: true, reference: null })
+  }
+
+  const token = (body.cfTurnstile as string) ?? (body['cf-turnstile-response'] as string)
+  if (!(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, clientIp(request)))) {
+    return fail('Verification failed. Please reload the page and try again.', 403)
+  }
+
+  const type = body.type
+  if (type !== 'bakery-order' && type !== 'rice-quote') {
+    return fail('Unknown request type.')
+  }
+
+  const slug = validText(body.business, 80)
+  if (!slug) return fail('Business is required.')
+
+  const customerName = validText(
+    type === 'bakery-order' ? body.customerName : body.contactName,
+    120,
+  )
+  const customerPhone = validPhone(body.phone)
+  const customerEmail = validEmail(body.email)
+  if (!customerName || !customerPhone) return fail('Name and phone number are required.')
+
+  let prefix = 'GEZ'
+  let subject = 'New enquiry'
+  let notification = ''
+  let confirmedPaid = false
+
+  if (type === 'bakery-order') {
+    const items = parseItems(body.items)
+    if (!items) return fail('Order items are invalid.')
+    prefix = slug === 'big-dad-bakery-warri' ? 'BDW' : 'BDX'
+    const paid = body.paid === true
+    const paymentReference = validText(body.paymentReference, 100)
+    const knownPrices = items.every((item) => productPrices.has(item.productId))
+    const expectedAmount = items.reduce(
+      (total, item) => total + (productPrices.get(item.productId) ?? 0) * item.quantity,
+      0,
+    )
+    const payment = paid && paymentReference
+      ? await verifyPayment(paymentReference, env.PAYSTACK_SECRET_KEY)
+      : null
+    confirmedPaid = Boolean(
+      payment?.paid &&
+      knownPrices &&
+      expectedAmount > 0 &&
+      payment.amount === expectedAmount * 100 &&
+      payment.currency === 'NGN',
+    )
+    subject = confirmedPaid ? 'Paid bakery order received' : 'Bakery order received'
+    notification = [
+      `Reference: {ref}`,
+      `Client reference: ${validText(body.reference, 40) ?? 'Not provided'}`,
+      `Business: ${slug}`,
+      `Name: ${customerName}`,
+      `Phone: ${customerPhone}`,
+      customerEmail ? `Email: ${customerEmail}` : null,
+      `Slot: ${validText(body.slot, 120) ?? 'Not provided'}`,
+      `Wholesale: ${body.wholesale === true ? 'Yes' : 'No'}`,
+      `Payment: ${
+        confirmedPaid
+          ? `Verified (${paymentReference})`
+          : paid
+            ? 'Not verified'
+            : 'Awaiting confirmation'
+      }`,
+      `Expected amount: ${expectedAmount > 0 ? `NGN ${expectedAmount}` : 'Price on request'}`,
+      '',
+      `Items: ${items.map((item) => `${item.productId} x${item.quantity}`).join(', ')}`,
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n')
+  } else {
+    const lines = parseItems(body.lines)
+    const requirements = validText(body.requirements, 2000)
+    if (!lines && !requirements) return fail('Requirements are required.')
+    prefix = slug === 'rice-wholesale-warri' ? 'RWW' : 'RPH'
+    subject = 'Rice quote request received'
+    notification = [
+      `Reference: {ref}`,
+      `Client reference: ${validText(body.reference, 40) ?? 'Not provided'}`,
+      `Business: ${slug}`,
+      `Business name: ${validText(body.businessName, 120) ?? 'Not provided'}`,
+      `Contact: ${customerName}`,
+      `Phone: ${customerPhone}`,
+      customerEmail ? `Email: ${customerEmail}` : null,
+      `Fulfilment: ${validText(body.method, 40) ?? 'Not provided'}`,
+      validText(body.deliveryLocation, 200)
+        ? `Delivery location: ${validText(body.deliveryLocation, 200)}`
+        : null,
+      '',
+      `Requirements: ${requirements ?? 'See selected products'}`,
+      lines ? `Products: ${lines.map((line) => `${line.productId} x${line.quantity}`).join(', ')}` : '',
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n')
+  }
+
+  const countResult = await env.DB.prepare(
+    'SELECT COUNT(*) AS total FROM orders WHERE reference LIKE ?',
+  )
+    .bind(`${prefix}-${new Date().getFullYear()}-%`)
+    .all()
+  const total = Number((countResult.results?.[0] as { total?: number } | undefined)?.total ?? 0)
+  const reference = makeReference(prefix, total + 1)
+
+  await env.DB.prepare(
+    'INSERT INTO orders (reference, type, business, customer_name, phone, email, data, paid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  )
+    .bind(
+      reference,
+      type,
+      slug,
+      customerName,
+      customerPhone,
+      customerEmail,
+      JSON.stringify(body),
+      confirmedPaid ? 1 : 0,
+      new Date().toISOString(),
+    )
+    .run()
+
+  let notified = false
+  const provider = getEmailProvider(env.RESEND_API_KEY)
+  if (provider && env.NOTIFICATION_EMAIL) {
+    try {
+      await provider.send({
+        to: env.NOTIFICATION_EMAIL,
+        subject: `${subject} ${reference}`,
+        text: notification.replace('{ref}', reference),
+      })
+      notified = true
+    } catch {
+      notified = false
+    }
+  }
+
+  return json({ ok: true, reference, notified, paid: confirmedPaid })
+}

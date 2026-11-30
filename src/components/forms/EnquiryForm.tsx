@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react'
+import { useCallback, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { businesses } from '@/data/businesses'
 import { group, waLink } from '@/data/group'
 import { submitContact, type ContactPayload } from '@/lib/contact'
@@ -20,6 +21,10 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [result, setResult] = useState('')
+  const [fallbackUrl, setFallbackUrl] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
+  const [website, setWebsite] = useState('')
+  const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
 
   const set = (field: Field, value: string) => {
     setValues((current) => ({ ...current, [field]: value }))
@@ -44,8 +49,13 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
     if (!validate()) return
     setStatus('sending')
     try {
-      const outcome = await submitContact(values)
+      const outcome = await submitContact({
+        ...values,
+        cfTurnstile: turnstileToken,
+        company_website: website,
+      })
       if (outcome.status === 'whatsapp') {
+        setFallbackUrl(outcome.url)
         window.open(outcome.url, '_blank', 'noopener,noreferrer')
         setResult('Your enquiry is ready in WhatsApp. Please send the message to complete it.')
       } else {
@@ -80,7 +90,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
             </span>
             <p className="mt-4 font-display text-lg font-semibold text-ink">{result}</p>
             <a
-              href={waLink('Hello Gezeora, I would like to send an enquiry.')}
+              href={fallbackUrl || waLink('Hello Gezeora, I would like to send an enquiry.')}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
@@ -93,6 +103,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
               onClick={() => {
                 setStatus('idle')
                 setResult('')
+                setFallbackUrl('')
               }}
               className="mt-5 block text-sm font-semibold text-ink/60 hover:text-ink"
             >
@@ -222,13 +233,14 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
                 name="company_website"
                 tabIndex={-1}
                 autoComplete="off"
-                value={(values as ContactPayload & { company_website?: string }).company_website ?? ''}
-                onChange={() => undefined}
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
               />
             </div>
 
             <div className="sm:col-span-2">
-              <Button type="submit" size="lg" disabled={status === 'sending'} className="w-full sm:w-auto">
+              <TurnstileWidget onToken={onToken} />
+              <Button type="submit" size="lg" disabled={status === 'sending'} className="mt-4 w-full sm:w-auto">
                 {status === 'sending' ? 'Sending...' : 'Send enquiry'}
                 {status !== 'sending' && <ArrowRight className="size-4" aria-hidden />}
               </Button>

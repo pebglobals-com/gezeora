@@ -21,24 +21,16 @@
     />
     <meta property="og:image" content="/images/og/gezeora-home.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Gezeora Commercial Enterprises Nigeria",
-        "description": "Using innovative resources in producing healthy food products and offering exceptional services to our customers.",
-        "url": "/",
-        "logo": "/images/logo/gezeora-logo-primary.png",
-        "telephone": "+2348138091240",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "23 Gbiaye Street (Gbaiye Road, off Marine Gate)",
-          "addressLocality": "Warri",
-          "addressRegion": "Delta State",
-          "postalCode": "332104",
-          "addressCountry": "NG"
-        }
-      }
+    <script>
+      (function () {
+        var token = '%VITE_CF_ANALYTICS_TOKEN%';
+        if (!token || token.charAt(0) === '%') return;
+        var beacon = document.createElement('script');
+        beacon.defer = true;
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+        document.head.appendChild(beacon);
+      })();
     </script>
   </head>
   <body>

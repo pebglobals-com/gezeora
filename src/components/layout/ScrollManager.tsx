@@ -12,7 +12,9 @@ export function ScrollManager() {
       const tryScroll = () => {
         const element = document.getElementById(hash.slice(1))
         if (!element) return false
-        const top = element.getBoundingClientRect().top + window.scrollY - 88
+        const header = document.querySelector<HTMLElement>('header')
+        const offset = header?.getBoundingClientRect().height ?? 80
+        const top = element.getBoundingClientRect().top + window.scrollY - offset
         window.scrollTo({ top, behavior })
         return true
       }

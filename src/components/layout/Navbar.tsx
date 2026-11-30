@@ -11,7 +11,6 @@ import {
   businesses,
   type BusinessCategory,
 } from '@/data/businesses'
-import { group } from '@/data/group'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { easeOut, fadeUp, stagger } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -437,20 +436,11 @@ export function Navbar() {
                 </li>
               </ul>
 
-              <div className="mt-6 space-y-3">
+              <div className="mt-6">
                 <ButtonLink to="/contact" size="lg" className="w-full" onClick={closeMobile}>
                   Contact Us
                   <ArrowRight className="size-4" aria-hidden />
                 </ButtonLink>
-                <div className="rounded-2xl border border-ink/5 bg-white p-4 text-sm shadow-soft">
-                  <a
-                    href={group.contact.phoneHref}
-                    className="font-semibold text-ink hover:text-accent"
-                  >
-                    {group.contact.phoneDisplay}
-                  </a>
-                  <p className="mt-1 text-ink/55">{group.contact.hoursShort}</p>
-                </div>
               </div>
             </nav>
           </motion.div>

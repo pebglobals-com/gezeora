@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { bakery, bakeryHref, bakeryWaLink, lastBakeryReference } from '@/data/bakery'
-import { site } from '@/data/site'
+import { formatPhone, telHref } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
 
@@ -17,6 +17,9 @@ export default function OrderConfirmation() {
   const location = useLocation()
   const state = location.state as { reference?: string; paid?: boolean; card?: boolean } | null
   const reference = state?.reference ?? lastBakeryReference()
+  const wa = bakeryWaLink('I am sending my order now.')
+  const phoneHref = telHref(bakery)
+  const phone = formatPhone(bakery.contact.phone)
   const paid = state?.paid === true
   const cardPending = state?.card === true && !paid
 
@@ -71,28 +74,32 @@ export default function OrderConfirmation() {
           )}
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonAnchor
-              href={bakeryWaLink('Hello, I am sending my order now.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="lg"
-            >
-              <MessageCircle className="size-4" aria-hidden />
-              Open WhatsApp
-            </ButtonAnchor>
+            {wa && (
+              <ButtonAnchor
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="lg"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Open WhatsApp
+              </ButtonAnchor>
+            )}
             <ButtonLink to={bakeryHref('/shop')} variant="secondary" size="lg">
               Continue shopping
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
 
-          <p className="mt-6 text-xs text-ink/50">
-            Need help? Call{' '}
-            <a href={site.contact.phoneHref} className="font-semibold text-accent hover:underline">
-              <Phone className="mr-1 inline size-3.5" aria-hidden />
-              {site.contact.phoneDisplay}
-            </a>
-          </p>
+          {phoneHref && phone && (
+            <p className="mt-6 text-xs text-ink/50">
+              Need help? Call{' '}
+              <a href={phoneHref} className="font-semibold text-accent hover:underline">
+                <Phone className="mr-1 inline size-3.5" aria-hidden />
+                {phone}
+              </a>
+            </p>
+          )}
           <Link
             to={bakeryHref('/cart')}
             className="mt-4 inline-block text-sm font-semibold text-accent hover:underline"

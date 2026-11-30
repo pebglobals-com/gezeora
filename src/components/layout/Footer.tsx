@@ -1,25 +1,33 @@
 import { ArrowUp, ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
-import { businessFromPath, businessHref, businesses, whatsappHref } from '@/data/businesses'
-import { group, waLink } from '@/data/group'
+import {
+  addressLines,
+  businessFromPath,
+  businessHref,
+  businesses,
+  formatPhone,
+  telHref,
+  waHref,
+} from '@/data/businesses'
+import { group } from '@/data/group'
 
 const groupLinks = [
   { label: 'About Gezeora', to: '/about' },
   { label: 'Our Values', to: '/values' },
   { label: 'All Businesses', to: '/businesses' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Privacy policy', to: '/privacy' },
+  { label: 'Terms and conditions', to: '/terms' },
 ]
 
 export function Footer() {
   const { pathname } = useLocation()
   const business = businessFromPath(pathname)
-  const businessWa = business ? whatsappHref(business) : null
-  const contactAddressLines = business?.addressLines ?? group.contact.addressLines
-  const contactPhoneHref = business?.phoneHref ?? group.contact.phoneHref
-  const contactPhoneDisplay = business?.phoneDisplay ?? group.contact.phoneDisplay
-  const contactHours = business?.hours ?? group.contact.hours
-  const contactWa = businessWa ?? waLink()
+  const phoneHref = business ? telHref(business) : null
+  const phone = business ? formatPhone(business.contact.phone) : null
+  const wa = business ? waHref(business) : null
+  const lines = business ? addressLines(business) : []
 
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -48,15 +56,21 @@ export function Footer() {
                     {business.city}
                   </p>
                 )}
-                {business.phoneHref && business.phoneDisplay && (
-                  <a href={business.phoneHref} className="flex items-center gap-2 hover:text-white">
+                {lines.length > 0 && (
+                  <p className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-accent-2" aria-hidden />
+                    {lines.join(', ')}
+                  </p>
+                )}
+                {phoneHref && phone && (
+                  <a href={phoneHref} className="flex items-center gap-2 hover:text-white">
                     <Phone className="size-4 text-accent-2" aria-hidden />
-                    {business.phoneDisplay}
+                    {phone}
                   </a>
                 )}
-                {businessWa && (
+                {wa && (
                   <a
-                    href={businessWa}
+                    href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-white"
@@ -65,10 +79,10 @@ export function Footer() {
                     Chat on WhatsApp
                   </a>
                 )}
-                {business.hours && (
+                {business.contact.hours && (
                   <p className="flex items-center gap-2">
                     <Clock3 className="size-4 text-accent-2" aria-hidden />
-                    {business.hours}
+                    {business.contact.hours}
                   </p>
                 )}
               </div>
@@ -85,7 +99,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer group navigation">
+          <nav aria-label="Footer navigation">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
               Gezeora
             </h3>
@@ -128,35 +142,18 @@ export function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
-              Visit &amp; Contact
+              Contact
             </h3>
-            <address className="mt-4 not-italic text-sm leading-relaxed text-white/65">
-              {contactAddressLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </address>
-            <a
-              href={contactPhoneHref}
-              className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
-            >
-              <Phone className="size-4 text-aqua" aria-hidden />
-              {contactPhoneDisplay}
-            </a>
-            <p className="mt-2 flex items-center gap-2 text-sm text-white/65">
-              <Clock3 className="size-4 text-aqua" aria-hidden />
-              {contactHours}
+            <p className="mt-4 text-sm leading-relaxed text-white/60">
+              Find contact details for every Gezeora business or send a general enquiry.
             </p>
-            <a
-              href={contactWa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+            <Link
+              to="/contact"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition-colors hover:border-white/50"
             >
-              Chat on WhatsApp
-              <ArrowUpRight className="size-4 text-aqua" aria-hidden />
-            </a>
+              Contact
+              <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
             <button
               type="button"
               onClick={backToTop}

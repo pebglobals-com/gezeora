@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 
-const sections = [
+const sections: { title: string; body: ReactNode }[] = [
   {
     title: 'Using this website',
     body: 'You may browse this website, contact us, request a quote and place an order. Please give accurate contact and delivery details so we can respond and fulfil your request.',
@@ -30,7 +32,12 @@ const sections = [
   },
   {
     title: 'Contact',
-    body: `Questions about these terms can be sent to ${group.contact.phoneDisplay} or through our contact page.`,
+    body: (
+      <>
+        Questions about these terms can be sent through our{' '}
+        <Link to="/contact" className="font-semibold text-accent hover:underline">contact page</Link>.
+      </>
+    ),
   },
 ]
 

@@ -1,5 +1,4 @@
-import { getBusiness } from '@/data/businesses'
-import { group } from '@/data/group'
+import { getBusiness, waHref } from '@/data/businesses'
 
 export const BAKERY_SLUG = 'big-dad-bakery-warri'
 export const bakery = getBusiness(BAKERY_SLUG)!
@@ -12,12 +11,11 @@ export function bakeryHref(path = ''): string {
   return `/businesses/${BAKERY_SLUG}${path}`
 }
 
-export function bakeryWaLink(message?: string): string {
-  const base = `https://wa.me/${bakery.whatsappNumber ?? group.contact.whatsappNumber}`
-  if (!message) return base
+export function bakeryWaLink(message?: string): string | null {
+  if (!message) return waHref(bakery)
   let text = message.replace(/^Hello Gezeora,?/i, `Hello ${bakery.name},`)
   if (!text.startsWith('Hello')) text = `Hello ${bakery.name},\n\n${text}`
-  return `${base}?text=${encodeURIComponent(text)}`
+  return waHref(bakery, text)
 }
 
 export function nextBakeryReference(): string {

@@ -7,6 +7,7 @@ import { site } from '@/data/site'
 import { viewportOnce } from '@/lib/motion'
 
 export function RatingBlock() {
+  const wa = bakeryWaLink('I would like to share feedback about my order.')
   return (
     <section className="section-y bg-mist">
       <div className="container-x">
@@ -29,16 +30,16 @@ export function RatingBlock() {
           <div className="relative grid gap-10 lg:grid-cols-[auto_1fr_auto] lg:items-center">
             <div className="text-center lg:text-left">
               <p className="font-display text-7xl font-semibold leading-none tracking-tight text-ink">
-                {site.contact.rating}
+                {site.rating}
                 <span className="text-2xl text-ink/40">/5</span>
               </p>
               <RatingStars
-                rating={site.contact.rating}
+                rating={site.rating}
                 starClassName="size-5"
                 className="mt-3 justify-center lg:justify-start"
               />
               <p className="mt-2 text-sm text-ink/50">
-                Based on {site.contact.reviewCount} public reviews
+                Based on {site.reviewCount} public reviews
               </p>
             </div>
 
@@ -54,14 +55,16 @@ export function RatingBlock() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <ButtonAnchor
-                href={bakeryWaLink('Hello Gezeora, I would like to share feedback about my order.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Share your feedback
-              </ButtonAnchor>
+              {wa && (
+                <ButtonAnchor
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Share your feedback
+                </ButtonAnchor>
+              )}
               <ButtonLink to={bakeryHref('/contact')} variant="secondary">
                 Visit the bakery
                 <ArrowRight className="size-4" aria-hidden />

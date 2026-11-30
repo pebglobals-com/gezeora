@@ -1,11 +1,11 @@
 import { useCallback, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, MessageCircle, Minus, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import type { Business } from '@/data/businesses'
 import { riceProducts } from '@/data/rice-products'
-import { lastRiceReference, nextRiceReference, riceWaLink } from '@/data/rice'
+import { lastRiceReference, nextRiceReference } from '@/data/rice'
 import { submitRiceQuote, type QuoteResult } from '@/lib/orders'
 import { easeOut } from '@/lib/motion'
 import { useRiceQuoteStore } from '@/store/quote'
@@ -97,26 +97,15 @@ export function QuoteForm({ business }: { business: Business }) {
       setResult(outcome)
       setStatus('done')
       clear()
-      if (outcome.status === 'whatsapp' && outcome.url) {
-        window.open(outcome.url, '_blank', 'noopener,noreferrer')
-      }
     } catch {
       const reference =
         lastRiceReference(business) ?? nextRiceReference(business)
-      setResult({
-        status: 'whatsapp',
-        reference,
-        url: riceWaLink(business, `My quote request is ${reference}.`),
-      })
+      setResult({ status: 'error', reference })
       setStatus('done')
     }
   }
 
   if (status === 'done' && result) {
-    const fallbackUrl = riceWaLink(
-      business,
-      `I am following up on my quote request ${result.reference}.`,
-    )
     return (
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -134,7 +123,7 @@ export function QuoteForm({ business }: { business: Business }) {
         <p className="mx-auto mt-3 max-w-lg leading-relaxed text-ink/60">
           {result.status === 'sent'
             ? 'We have received your request and will send the current rice range and prices.'
-            : 'Your request is prepared in WhatsApp. Please send the message there so we can reply with the current range and prices.'}
+            : 'We could not send your request right now. Please try again.'}
         </p>
         <div className="mx-auto mt-7 max-w-sm rounded-2xl bg-mist/70 p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/45">
@@ -144,15 +133,6 @@ export function QuoteForm({ business }: { business: Business }) {
             {result.reference}
           </p>
         </div>
-        <a
-          href={fallbackUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white transition-colors hover:brightness-110"
-        >
-          <MessageCircle className="size-4" aria-hidden />
-          Send quote request via WhatsApp
-        </a>
       </motion.div>
     )
   }

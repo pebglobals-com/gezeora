@@ -9,6 +9,7 @@ import { HeroGallery } from './HeroGallery'
 
 export function Hero() {
   const rating = bakery.rating
+  const orderHref = bakeryWaLink('I would like to place an order.')
   return (
     <section className="relative overflow-hidden bg-mist">
       <div
@@ -52,16 +53,18 @@ export function Hero() {
                 Explore the range
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonAnchor
-                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                size="lg"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Order on WhatsApp
-              </ButtonAnchor>
+              {orderHref && (
+                <ButtonAnchor
+                  href={orderHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  size="lg"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Order on WhatsApp
+                </ButtonAnchor>
+              )}
             </motion.div>
             <motion.div
               variants={fadeUp}

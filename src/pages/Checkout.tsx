@@ -65,7 +65,7 @@ export default function Checkout() {
   })
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitted, setSubmitted] = useState(false)
-  const [waHref, setWaHref] = useState('')
+  const [waHref, setWaHref] = useState<string | null>(null)
   const [formError, setFormError] = useState('')
   const [payByCard, setPayByCard] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
@@ -212,7 +212,7 @@ export default function Checkout() {
     const href = bakeryWaLink(message)
     setWaHref(href)
     setSubmitted(true)
-    window.open(href, '_blank', 'noopener,noreferrer')
+    if (href) window.open(href, '_blank', 'noopener,noreferrer')
     void submitBakeryOrder({
       customerName: form.name.trim(),
       phone: form.phone.trim(),
@@ -284,26 +284,28 @@ export default function Checkout() {
                 Your order message is ready.
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/55">
-                We opened WhatsApp with your details and items. Send the message and our
-                team will confirm availability, pack sizes and pricing.
+                {waHref
+                  ? 'We opened WhatsApp with your details and items. Send the message and our team will confirm availability, pack sizes and pricing.'
+                  : 'Your order has been recorded. We will confirm availability, pack sizes and pricing with you.'}
               </p>
               <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-                <ButtonAnchor
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="lg"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  Open WhatsApp again
-                </ButtonAnchor>
+                {waHref && (
+                  <ButtonAnchor
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="lg"
+                  >
+                    <MessageCircle className="size-4" aria-hidden />
+                    Open WhatsApp again
+                  </ButtonAnchor>
+                )}
                 <ButtonLink to={bakeryHref('/shop')} variant="secondary" size="lg">
                   Continue shopping
                 </ButtonLink>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-ink/40">
-                If WhatsApp did not open, use the button above. Your cart is still saved
-                in this browser.
+                Your cart is still saved in this browser.
               </p>
               <Link
                 to={bakeryHref('/cart')}

@@ -3,20 +3,32 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
-import { businesses } from '@/data/businesses'
-import { group, waLink } from '@/data/group'
+import { businesses, getBusiness } from '@/data/businesses'
 import { submitContact, type ContactPayload } from '@/lib/contact'
 import { easeOut } from '@/lib/motion'
 
 type Field = keyof ContactPayload
 type Errors = Partial<Record<Field, string>>
 
-const empty: ContactPayload = { name: '', phone: '', email: '', business: '', message: '' }
-
 const inputClass =
   'mt-1.5 h-12 w-full rounded-xl border border-ink/10 bg-white px-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15'
 
-export function EnquiryForm({ compact = false }: { compact?: boolean }) {
+export function EnquiryForm({
+  compact = false,
+  businessSlug,
+}: {
+  compact?: boolean
+  businessSlug?: string
+}) {
+  const preset = businessSlug ? getBusiness(businessSlug) : undefined
+  const empty: ContactPayload = {
+    name: '',
+    phone: '',
+    email: '',
+    business: preset?.name ?? '',
+    businessSlug: preset?.slug ?? '',
+    message: '',
+  }
   const [values, setValues] = useState<ContactPayload>(empty)
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
@@ -40,6 +52,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
     if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
       next.email = 'Enter a valid email address.'
     if (!values.message.trim()) next.message = 'Please tell us what you need.'
+    if (!values.businessSlug) next.businessSlug = 'Please choose a business.'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -58,6 +71,8 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         setFallbackUrl(outcome.url)
         window.open(outcome.url, '_blank', 'noopener,noreferrer')
         setResult('Your enquiry is ready in WhatsApp. Please send the message to complete it.')
+      } else if (outcome.status === 'error') {
+        setResult('We could not send your enquiry right now. Please try again.')
       } else {
         setResult('Thank you. We have received your enquiry and will be in touch.')
       }
@@ -89,15 +104,17 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
               )}
             </span>
             <p className="mt-4 font-display text-lg font-semibold text-ink">{result}</p>
-            <a
-              href={fallbackUrl || waLink('Hello Gezeora, I would like to send an enquiry.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-            >
-              Chat with us on WhatsApp
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
+            {fallbackUrl && (
+              <a
+                href={fallbackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+              >
+                Chat with us on WhatsApp
+                <ArrowRight className="size-4" aria-hidden />
+              </a>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -186,24 +203,41 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
               )}
             </div>
 
-            <div>
-              <label htmlFor="enquiry-business" className="text-xs font-semibold text-ink/70">
-                Which business?
-              </label>
-              <select
-                id="enquiry-business"
-                value={values.business}
-                onChange={(event) => set('business', event.target.value)}
-                className={`${inputClass} pr-3`}
-              >
-                <option value="">General enquiry</option>
-                {businesses.map((business) => (
-                  <option key={business.slug} value={business.name}>
-                    {business.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {!preset && (
+              <div>
+                <label htmlFor="enquiry-business" className="text-xs font-semibold text-ink/70">
+                  Which business? <span className="text-flame">*</span>
+                </label>
+                <select
+                  id="enquiry-business"
+                  value={values.businessSlug}
+                  onChange={(event) => {
+                    const selected = getBusiness(event.target.value)
+                    setValues((current) => ({
+                      ...current,
+                      businessSlug: event.target.value,
+                      business: selected?.name ?? '',
+                    }))
+                    setErrors((current) => ({ ...current, businessSlug: undefined }))
+                  }}
+                  aria-invalid={Boolean(errors.businessSlug)}
+                  aria-describedby={errors.businessSlug ? 'enquiry-business-error' : undefined}
+                  className={`${inputClass} pr-3`}
+                >
+                  <option value="">Select a business</option>
+                  {businesses.map((business) => (
+                    <option key={business.slug} value={business.slug}>
+                      {business.name}
+                    </option>
+                  ))}
+                </select>
+                {errors.businessSlug && (
+                  <p id="enquiry-business-error" className="mt-1 text-xs text-flame">
+                    {errors.businessSlug}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div className="sm:col-span-2">
               <label htmlFor="enquiry-message" className="text-xs font-semibold text-ink/70">
@@ -245,8 +279,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
                 {status !== 'sending' && <ArrowRight className="size-4" aria-hidden />}
               </Button>
               <p className="mt-3 text-xs leading-relaxed text-ink/50">
-                Prefer WhatsApp? Call or message {group.contact.phoneDisplay}. We never ask for card
-                details here.
+                We never ask for card details in this form.
               </p>
             </div>
           </motion.form>

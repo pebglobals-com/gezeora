@@ -1,6 +1,6 @@
 import type { Business } from '@/data/businesses'
 import { riceProducts } from '@/data/rice-products'
-import { nextRiceReference, riceWaLink } from '@/data/rice'
+import { nextRiceReference } from '@/data/rice'
 import type { QuoteLine } from '@/store/quote'
 
 export interface RiceQuotePayload {
@@ -18,9 +18,8 @@ export interface RiceQuotePayload {
 }
 
 export type QuoteResult = {
-  status: 'sent' | 'whatsapp'
+  status: 'sent' | 'error'
   reference: string
-  url?: string
 }
 
 export interface BakeryOrderPayload {
@@ -104,7 +103,6 @@ export async function submitRiceQuote(
   payload: RiceQuotePayload,
 ): Promise<QuoteResult> {
   const reference = nextRiceReference(business)
-  const message = riceQuoteMessage(business, payload, reference)
 
   if (endpoint) {
     try {
@@ -123,9 +121,9 @@ export async function submitRiceQuote(
       if (result.ok !== true) throw new Error('Request failed')
       return { status: 'sent', reference }
     } catch {
-      return { status: 'whatsapp', reference, url: riceWaLink(business, message) }
+      return { status: 'error', reference }
     }
   }
 
-  return { status: 'whatsapp', reference, url: riceWaLink(business, message) }
+  return { status: 'error', reference }
 }

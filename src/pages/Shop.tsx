@@ -55,6 +55,10 @@ export default function Shop() {
     title: `Shop · ${bakery.name}`,
     description: `Browse breads and biscuits from ${bakery.name} in Warri. Add items to your enquiry list and confirm pricing on WhatsApp.`,
   })
+  const missingProductHref = bakeryWaLink(
+    'I am looking for a product that is not listed on your website.',
+  )
+  const packSizeHref = bakeryWaLink('I would like to ask about a pack size or quantity.')
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query = searchParams.get('q') ?? ''
@@ -287,30 +291,32 @@ export default function Shop() {
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button onClick={reset}>Clear filters</Button>
-              <a
-                href={bakeryWaLink(
-                  'Hello Gezeora, I am looking for a product that is not listed on your website.',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-accent hover:underline"
-              >
-                Ask us on WhatsApp
-              </a>
+              {missingProductHref && (
+                <a
+                  href={missingProductHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-accent hover:underline"
+                >
+                  Ask us on WhatsApp
+                </a>
+              )}
             </div>
           </div>
         )}
 
         <p className="mt-10 text-center text-sm text-ink/50">
           Looking for a pack size or quantity that is not listed?{' '}
-          <a
-            href={bakeryWaLink('Hello Gezeora, I would like to ask about a pack size or quantity.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-accent hover:underline"
-          >
-            Message us on WhatsApp
-          </a>
+          {packSizeHref && (
+            <a
+              href={packSizeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-accent hover:underline"
+            >
+              Message us on WhatsApp
+            </a>
+          )}
           .
         </p>
       </div>

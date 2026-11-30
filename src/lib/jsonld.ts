@@ -1,11 +1,11 @@
-import { businesses, type Business } from '@/data/businesses'
+import { addressLines, businesses, formatPhone, type Business } from '@/data/businesses'
 import { group } from '@/data/group'
 
 function address(business: Business) {
-  if (!business.addressLines) return undefined
+  if (!business.contact.address) return undefined
   return {
     '@type': 'PostalAddress',
-    streetAddress: business.addressLines.join(' '),
+    streetAddress: addressLines(business).join(' '),
     addressLocality: business.city ?? 'Warri',
     addressRegion: 'Delta State',
     postalCode: '332104',
@@ -14,14 +14,16 @@ function address(business: Business) {
 }
 
 function baseBusiness(business: Business) {
+  const phone = formatPhone(business.contact.phone)
   return {
     '@type': business.category === 'Bakery' ? 'Bakery' : 'LocalBusiness',
     name: business.name,
     description: business.description,
     url: `/businesses/${business.slug}`,
-    ...(business.phoneDisplay ? { telephone: business.phoneDisplay.replace(/\s/g, '') } : {}),
+    ...(phone ? { telephone: phone.replace(/\s/g, '') } : {}),
+    ...(business.contact.email ? { email: business.contact.email } : {}),
     ...(address(business) ? { address: address(business) } : {}),
-    ...(business.hours
+    ...(business.contact.hours
       ? {
           openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification',
@@ -60,15 +62,6 @@ export function organizationJsonLd() {
     description: group.natureOfBusiness,
     url: '/',
     logo: '/images/logo/gezeora-logo-primary.png',
-    telephone: group.contact.phoneDisplay.replace(/\s/g, ''),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: group.contact.addressLines.join(' '),
-      addressLocality: 'Warri',
-      addressRegion: 'Delta State',
-      postalCode: '332104',
-      addressCountry: 'NG',
-    },
     subOrganization: businesses.map((business) => ({
       '@type': 'Organization',
       name: business.name,

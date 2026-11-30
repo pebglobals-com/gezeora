@@ -1,8 +1,8 @@
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { QuoteForm } from '@/components/rice/QuoteForm'
 import { PageHero } from '@/components/ui/PageHero'
 import type { Business } from '@/data/businesses'
-import { riceHref, riceWaLink } from '@/data/rice'
+import { riceHref } from '@/data/rice'
 import { useSeo } from '@/hooks/useSeo'
 
 export function RequestQuote({ business }: { business: Business }) {
@@ -31,19 +31,18 @@ export function RequestQuote({ business }: { business: Business }) {
           <aside className="space-y-4">
             <div className="rounded-[1.75rem] border border-ink/5 bg-white p-6 shadow-soft">
               <h2 className="font-display text-lg font-semibold text-ink">
-                Prefer to talk it through?
+                Prefer to send a message?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink/60">
-                Call or message the group line and ask for {business.shortName}.
+                Use the form to tell us what you need. We will reply with the current range, prices
+                and available quantities.
               </p>
               <a
-                href={riceWaLink(business, 'I would like to enquire about wholesale rice.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] motion-reduce:hover:scale-100"
+                href={riceHref(business, '/contact')}
+                className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
               >
-                <MessageCircle className="size-4" aria-hidden />
-                Chat on WhatsApp
+                See contact details
+                <ArrowRight className="size-4" aria-hidden />
               </a>
             </div>
 

@@ -4,14 +4,24 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { BusinessIconMark } from '@/components/ui/BusinessIcon'
 import { DesignedVisual } from '@/components/ui/DesignedVisual'
 import { Reveal } from '@/components/ui/Reveal'
-import { businessHref, whatsappHref, type Business } from '@/data/businesses'
+import {
+  addressLines,
+  businessHref,
+  formatPhone,
+  telHref,
+  waHref,
+  type Business,
+} from '@/data/businesses'
 
 export function BusinessLanding({ business }: { business: Business }) {
   const isBakery = business.category === 'Bakery'
   const message = isBakery
     ? `Hello ${business.name}, I would like to place an order.`
     : `Hello ${business.name}, I would like to request a quote.`
-  const cta = whatsappHref(business, message)
+  const cta = waHref(business, message)
+  const phoneHref = telHref(business)
+  const phone = formatPhone(business.contact.phone)
+  const lines = addressLines(business)
   const ctaLabel = isBakery ? 'Order on WhatsApp' : 'Request a Quote on WhatsApp'
 
   return (
@@ -89,32 +99,32 @@ export function BusinessLanding({ business }: { business: Business }) {
             <div className="rounded-[1.75rem] border border-ink/5 bg-mist/60 p-6">
               <h2 className="font-display text-xl font-semibold text-ink">Business details</h2>
               <div className="mt-5 space-y-4 text-sm text-ink/70">
-                {business.city && (
+                {(business.city || lines.length > 0) && (
                   <p className="flex items-start gap-3">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                     <span>
                       {business.city}
-                      {business.addressLines && (
+                      {lines.length > 0 && (
                         <>
                           <br />
-                          {business.addressLines.join(', ')}
+                          {lines.join(', ')}
                         </>
                       )}
                     </span>
                   </p>
                 )}
-                {business.phoneHref && business.phoneDisplay && (
+                {phoneHref && phone && (
                   <p className="flex items-center gap-3">
                     <Phone className="size-4 shrink-0 text-accent" aria-hidden />
-                    <a href={business.phoneHref} className="hover:text-accent">
-                      {business.phoneDisplay}
+                    <a href={phoneHref} className="hover:text-accent">
+                      {phone}
                     </a>
                   </p>
                 )}
-                {business.hours && (
+                {business.contact.hours && (
                   <p className="flex items-center gap-3">
                     <Clock3 className="size-4 shrink-0 text-accent" aria-hidden />
-                    {business.hours}
+                    {business.contact.hours}
                   </p>
                 )}
                 {cta && (

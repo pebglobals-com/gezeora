@@ -66,6 +66,7 @@ export default function Cart() {
     const product = products.find((item) => item.id === line.productId)
     return product ? [{ line, product }] : []
   })
+  const emptyWa = bakeryWaLink('I would like to place an order.')
 
   if (items.length === 0) {
     return (
@@ -88,16 +89,18 @@ export default function Cart() {
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonAnchor
-                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                size="lg"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Order on WhatsApp
-              </ButtonAnchor>
+              {emptyWa && (
+                <ButtonAnchor
+                  href={emptyWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  size="lg"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Order on WhatsApp
+                </ButtonAnchor>
+              )}
             </div>
           </div>
         </div>
@@ -262,16 +265,18 @@ export default function Cart() {
                 Proceed to checkout
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonAnchor
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                className="w-full"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Request on WhatsApp
-              </ButtonAnchor>
+              {waHref && (
+                <ButtonAnchor
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  className="w-full"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Request on WhatsApp
+                </ButtonAnchor>
+              )}
             </div>
 
             <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/40">

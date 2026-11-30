@@ -1,9 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, MapPin, MessageCircle } from 'lucide-react'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { businesses } from '@/data/businesses'
-import { group, waLink } from '@/data/group'
+import { group } from '@/data/group'
 import { easeOut, fadeUp, stagger } from '@/lib/motion'
 
 const collage = [
@@ -99,14 +99,10 @@ export function GroupHero() {
               <MapPin className="size-4 text-accent" aria-hidden />
               Warri and Port Harcourt
             </span>
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-accent hover:underline"
-            >
-              {group.contact.phoneDisplay}
-            </a>
+            <ButtonLink to="/contact" variant="ghost" size="sm">
+              Contact details
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
           </motion.div>
         </motion.div>
 
@@ -150,17 +146,6 @@ export function GroupHero() {
             <p className="mt-1 font-display text-lg font-semibold text-ink">{group.culture}</p>
           </motion.div>
 
-          <ButtonAnchor
-            href={waLink('Hello Gezeora, I would like to speak with the group.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="secondary"
-            size="sm"
-            className="absolute -right-2 bottom-4 hidden shadow-lifted lg:inline-flex"
-          >
-            <MessageCircle className="size-4" aria-hidden />
-            Talk to us
-          </ButtonAnchor>
         </motion.div>
       </div>
     </section>

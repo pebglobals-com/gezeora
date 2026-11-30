@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 
-const sections = [
+const sections: { title: string; body: ReactNode }[] = [
   {
     title: 'What this policy covers',
     body: 'This policy explains what personal information Gezeora Commercial Enterprises Nigeria ("Gezeora", "we") collects when you use this website, place an order, request a quote or contact us.',
@@ -30,7 +32,11 @@ const sections = [
   },
   {
     title: 'Contact',
-    body: `For privacy questions, call or message ${group.contact.phoneDisplay}, or use the enquiry form on our contact page.`,
+    body: (
+      <>
+        For privacy questions, use the <Link to="/contact" className="font-semibold text-accent hover:underline">contact page</Link>.
+      </>
+    ),
   },
 ]
 

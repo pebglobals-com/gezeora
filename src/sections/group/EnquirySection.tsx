@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
+import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
-import { group, waLink } from '@/data/group'
 
 export function EnquirySection() {
   return (
@@ -19,31 +19,11 @@ export function EnquirySection() {
               us a message and we will point you in the right direction.
             </p>
 
-            <div className="mt-8 space-y-3 rounded-2xl border border-ink/5 bg-white p-5 shadow-soft">
-              <a
-                href={waLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink hover:text-accent"
-              >
-                <MessageCircle className="size-4 text-[#25D366]" aria-hidden />
-                {group.contact.phoneDisplay}
-              </a>
-              <p className="text-sm text-ink/55">{group.contact.hours}</p>
-              <p className="text-sm leading-relaxed text-ink/55">
-                {group.contact.addressLines.join(', ')}
-              </p>
-            </div>
-
-            <a
-              href={waLink('Hello Gezeora, I would like to send an enquiry.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-accent/20 px-5 text-sm font-semibold text-accent transition-colors hover:bg-accent/5"
-            >
-              Or message us on WhatsApp
+            <ButtonLink to="/contact" size="lg" className="mt-8">
+              <MessageCircle className="size-4" aria-hidden />
+              Find contact details
               <ArrowRight className="size-4" aria-hidden />
-            </a>
+            </ButtonLink>
           </Reveal>
 
           <Reveal delay={0.1}>

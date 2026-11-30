@@ -88,6 +88,7 @@ export default function ProductDetail() {
   const waHref = bakeryWaLink(
     `I would like to order:\n- ${product.name} x${quantity}\n\nPlease confirm availability, pack sizes and pricing.`,
   )
+  const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
 
   return (
     <section className="bg-mist">
@@ -182,14 +183,16 @@ export default function ProductDetail() {
                   {product.packSize ?? 'Per pack'}
                 </p>
               ) : (
-                <a
-                  href={bakeryWaLink(`I would like to ask about ${product.name}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
-                >
-                  Ask on WhatsApp
-                </a>
+                askHref && (
+                  <a
+                    href={askHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
+                  >
+                    Ask on WhatsApp
+                  </a>
+                )
               )}
             </div>
 
@@ -223,17 +226,19 @@ export default function ProductDetail() {
               </Button>
             </div>
 
-            <ButtonAnchor
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="lg"
-              className="mt-3 w-full"
-            >
-              <MessageCircle className="size-4" aria-hidden />
+            {waHref && (
+              <ButtonAnchor
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                size="lg"
+                className="mt-3 w-full"
+              >
+                <MessageCircle className="size-4" aria-hidden />
               Order this on WhatsApp
             </ButtonAnchor>
+            )}
 
             <ul className="mt-7 space-y-3 border-t border-ink/5 pt-6 text-sm text-ink/60">
               <li className="flex items-start gap-2.5">

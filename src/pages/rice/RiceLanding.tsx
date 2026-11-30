@@ -6,8 +6,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import type { Business } from '@/data/businesses'
-import { group } from '@/data/group'
-import { riceHref, riceWaLink } from '@/data/rice'
+import { riceHref } from '@/data/rice'
 import { confirmedRiceProducts } from '@/data/rice-products'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -77,15 +76,6 @@ export function RiceLanding({ business }: { business: Business }) {
                   See our range
                 </ButtonLink>
               </div>
-              <a
-                href={riceWaLink(business, 'I would like to enquire about wholesale rice.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Or ask us on WhatsApp
-              </a>
             </Reveal>
 
             <Reveal delay={0.1}>
@@ -225,8 +215,8 @@ export function RiceLanding({ business }: { business: Business }) {
               Need a quote for rice in Warri?
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-white/60">
-              Call or message {group.contact.phoneDisplay}, or use the quote form to tell us what
-              you need.
+              Use the quote form to tell us what you need, or see this business&apos;s contact page
+              for details we have published.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

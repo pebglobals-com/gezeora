@@ -2,12 +2,22 @@ import { MapPin, ArrowUpRight, Building2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { businesses, businessHref, type BusinessCity } from '@/data/businesses'
-import { group, mapsDirectionsUrl, mapsEmbedUrl } from '@/data/group'
+import {
+  addressLines,
+  businesses,
+  businessHref,
+  mapDirectionsHref,
+  mapEmbedSrc,
+  type BusinessCity,
+} from '@/data/businesses'
+import { bakery } from '@/data/bakery'
 
 function CityCard({ city }: { city: BusinessCity }) {
   const list = businesses.filter((business) => business.city === city)
   const hasAddress = city === 'Warri'
+  const lines = hasAddress ? addressLines(bakery) : []
+  const directions = hasAddress ? mapDirectionsHref(bakery) : null
+  const embed = hasAddress ? mapEmbedSrc(bakery) : null
 
   return (
     <article className="overflow-hidden rounded-[1.75rem] border border-ink/5 bg-white shadow-card">
@@ -42,22 +52,27 @@ function CityCard({ city }: { city: BusinessCity }) {
 
         {hasAddress ? (
           <div className="mt-6 rounded-2xl bg-mist/70 p-4">
-            <address className="not-italic text-sm leading-relaxed text-ink/60">
-              {group.contact.addressLines.map((line) => (
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">
+              Big Dad Bakery Warri&apos;s location
+            </p>
+            <address className="mt-1 not-italic text-sm leading-relaxed text-ink/60">
+              {lines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
-            <a
-              href={mapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-            >
-              Get directions
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
+            {directions && (
+              <a
+                href={directions}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+              >
+                Get directions
+                <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            )}
           </div>
         ) : (
           <div className="mt-6 rounded-2xl border border-dashed border-ink/15 bg-mist/50 p-4 text-sm text-ink/60">
@@ -69,10 +84,10 @@ function CityCard({ city }: { city: BusinessCity }) {
         )}
       </div>
 
-      {hasAddress && (
+      {embed && (
         <iframe
-          src={mapsEmbedUrl}
-          title={`Map showing our address in ${city}`}
+          src={embed}
+          title={`Map showing Big Dad Bakery Warri in ${city}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="h-64 w-full border-0 grayscale-[0.2]"

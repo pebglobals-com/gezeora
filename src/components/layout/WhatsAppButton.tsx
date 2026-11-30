@@ -1,14 +1,12 @@
 import { useLocation } from 'react-router-dom'
-import { businessFromPath, whatsappHref } from '@/data/businesses'
-import { waLink } from '@/data/group'
+import { businessFromPath, waHref } from '@/data/businesses'
 
 export function WhatsAppButton() {
   const { pathname } = useLocation()
   const business = businessFromPath(pathname)
-  const href = (business && whatsappHref(business)) || waLink()
-  const label = business
-    ? `Chat with ${business.shortName} on WhatsApp`
-    : 'Chat with Gezeora on WhatsApp'
+  const href = business ? waHref(business) : null
+  if (!business || !href) return null
+  const label = `Chat with ${business.shortName} on WhatsApp`
 
   return (
     <a

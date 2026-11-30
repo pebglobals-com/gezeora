@@ -6,7 +6,7 @@ import { fail, json, type Context } from '../lib/types'
 
 export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
   if (rateLimited(clientIp(request), 8)) {
-    return fail('Too many requests. Please try again shortly or use WhatsApp.', 429)
+    return fail('Too many requests. Please try again shortly.', 429)
   }
 
   const raw = await request.text()

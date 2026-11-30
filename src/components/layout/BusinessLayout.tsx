@@ -11,7 +11,7 @@ import { bakeryHref } from '@/data/bakery'
 import {
   businessFromPath,
   businessHref,
-  whatsappHref,
+  waHref,
 } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useBakeryCartCount } from '@/store/cart'
@@ -49,7 +49,7 @@ export function BusinessLayout() {
   const ctaHref =
     isBakery || isRice
       ? null
-      : whatsappHref(business, `Hello ${business.name}, I would like to request a quote.`)
+      : waHref(business, `Hello ${business.name}, I would like to request a quote.`)
   const ctaLabel = isBakery ? 'Order Now' : 'Request a Quote'
 
   return (

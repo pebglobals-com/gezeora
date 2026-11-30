@@ -13,6 +13,7 @@ export function ProductCard({ product }: { product: Product }) {
   const add = useBakeryCartStore((state) => state.add)
   const showToast = useUIStore((state) => state.showToast)
   const brand = brands.find((item) => item.name === product.brand)
+  const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
 
   const handleAdd = () => {
     add(product.id)
@@ -88,14 +89,16 @@ export function ProductCard({ product }: { product: Product }) {
             {product.price > 0 ? (
               <p className="mt-0.5 text-[11px] text-ink/40">{product.packSize ?? 'Per pack'}</p>
             ) : (
-              <a
-                href={bakeryWaLink(`I would like to ask about ${product.name}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-0.5 inline-block text-[11px] font-semibold text-accent hover:underline"
-              >
-                Ask on WhatsApp
-              </a>
+              askHref && (
+                <a
+                  href={askHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-block text-[11px] font-semibold text-accent hover:underline"
+                >
+                  Ask on WhatsApp
+                </a>
+              )
             )}
           </div>
           <button

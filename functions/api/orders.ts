@@ -56,7 +56,7 @@ async function verifyPayment(paymentReference: string, secret?: string): Promise
 
 export const onRequestPost = async ({ request, env }: Context): Promise<Response> => {
   if (rateLimited(clientIp(request), 10)) {
-    return fail('Too many requests. Please try again shortly or use WhatsApp.', 429)
+    return fail('Too many requests. Please try again shortly.', 429)
   }
 
   const raw = await request.text()

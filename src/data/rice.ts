@@ -1,5 +1,4 @@
-import { getBusiness, type Business } from '@/data/businesses'
-import { group } from '@/data/group'
+import { getBusiness, waHref, type Business } from '@/data/businesses'
 
 export const RICE_SLUG = 'rice-wholesale-warri'
 export const riceBusiness = getBusiness(RICE_SLUG)!
@@ -13,13 +12,11 @@ export function riceHref(business: Business, path = ''): string {
   return `/businesses/${business.slug}${path}`
 }
 
-export function riceWaLink(business: Business, message?: string): string {
-  const base = `https://wa.me/${business.whatsappNumber ?? group.contact.whatsappNumber}`
-  if (!message) return base
-  const text = message.startsWith('Hello')
-    ? message
-    : `Hello ${business.name},\n\n${message}`
-  return `${base}?text=${encodeURIComponent(text)}`
+export function riceWaLink(business: Business, message?: string): string | null {
+  const text = message && !message.startsWith('Hello')
+    ? `Hello ${business.name},\n\n${message}`
+    : message
+  return waHref(business, text)
 }
 
 export function riceReferencePrefix(business: Business): string {

@@ -17,20 +17,6 @@ export const group = {
     'Using innovative resources in producing healthy food products and offering exceptional services to our customers.',
   vision: 'To be a leading producer of quality food products in Nigeria.',
   culture: 'Respect and Quality.',
-  contact: {
-    addressLines: [
-      '23 Gbiaye Street',
-      '(Gbaiye Road, off Marine Gate)',
-      'Warri 332104, Delta State, Nigeria',
-    ],
-    addressOneLine:
-      '23 Gbiaye Street (Gbaiye Road, off Marine Gate), Warri 332104, Delta State, Nigeria',
-    phoneDisplay: '+234 813 809 1240',
-    phoneHref: 'tel:+2348138091240',
-    whatsappNumber: '2348138091240',
-    hours: 'Monday – Sunday, 8:00 AM – 6:00 PM',
-    hoursShort: 'Mon–Sun, 8AM–6PM',
-  },
 } as const
 
 export const values: {
@@ -103,16 +89,3 @@ export const whyGezeora = [
     icon: 'users' as const,
   },
 ]
-
-export function waLink(message?: string, number = group.contact.whatsappNumber): string {
-  const base = `https://wa.me/${number}`
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base
-}
-
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
-  group.contact.addressOneLine,
-)}&output=embed`
-
-export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  group.contact.addressOneLine,
-)}`

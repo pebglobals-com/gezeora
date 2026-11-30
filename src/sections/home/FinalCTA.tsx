@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
-import { bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { site } from '@/data/site'
+import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { formatPhone, telHref } from '@/data/businesses'
 import { viewportOnce } from '@/lib/motion'
 
 export function FinalCTA() {
+  const orderHref = bakeryWaLink('I would like to place an order.')
+  const phoneHref = telHref(bakery)
+  const phone = formatPhone(bakery.contact.phone)
   return (
     <section className="section-y bg-mist">
       <div className="container-x">
@@ -40,24 +43,28 @@ export function FinalCTA() {
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              <ButtonAnchor
-                href={bakeryWaLink('Hello Gezeora, I would like to place an order.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlineLight"
-                size="lg"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Order on WhatsApp
-              </ButtonAnchor>
+              {orderHref && (
+                <ButtonAnchor
+                  href={orderHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outlineLight"
+                  size="lg"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Order on WhatsApp
+                </ButtonAnchor>
+              )}
             </div>
-            <a
-              href={site.contact.phoneHref}
-              className="mt-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
-            >
-              <Phone className="size-4" aria-hidden />
-              {site.contact.phoneDisplay}
-            </a>
+            {phoneHref && phone && (
+              <a
+                href={phoneHref}
+                className="mt-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+              >
+                <Phone className="size-4" aria-hidden />
+                {phone}
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

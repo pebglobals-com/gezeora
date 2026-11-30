@@ -1,11 +1,11 @@
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { BusinessIconMark } from '@/components/ui/BusinessIcon'
+import { BusinessContactDetails } from '@/components/business/BusinessContactDetails'
 import { DesignedVisual } from '@/components/ui/DesignedVisual'
 import { businessFromPath, getBusiness } from '@/data/businesses'
-import { group, waLink } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 
 export default function ComingSoon() {
@@ -52,16 +52,14 @@ export default function ComingSoon() {
                   <ArrowLeft className="size-4" aria-hidden />
                   All businesses
                 </ButtonLink>
-                <ButtonAnchor
-                  href={waLink('Hello Gezeora, I would like to ask about a business that is coming soon.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <ButtonLink
+                  to={`/businesses/${business.slug}/contact`}
                   variant="secondary"
                   size="lg"
                 >
-                  Ask us a question
+                  Contact details
                   <ArrowRight className="size-4" aria-hidden />
-                </ButtonAnchor>
+                </ButtonLink>
               </div>
             </div>
 
@@ -92,7 +90,7 @@ export default function ComingSoon() {
       </section>
 
       <section className="section-y bg-white">
-        <div className="container-x grid gap-6 sm:grid-cols-3">
+        <div className="container-x grid gap-6 sm:grid-cols-2">
           {[
             {
               title: 'Part of Gezeora',
@@ -102,16 +100,15 @@ export default function ComingSoon() {
               title: 'Details when ready',
               body: 'We will publish real contact details and services here when they are available.',
             },
-            {
-              title: 'Talk to the group',
-              body: `In the meantime, reach the group on ${group.contact.phoneDisplay}.`,
-            },
           ].map((item) => (
             <div key={item.title} className="rounded-2xl border border-ink/5 bg-mist/60 p-6">
               <h2 className="font-display text-lg font-semibold text-ink">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink/60">{item.body}</p>
             </div>
           ))}
+        </div>
+        <div className="container-x mt-8 max-w-2xl">
+          <BusinessContactDetails business={business} />
         </div>
       </section>
 

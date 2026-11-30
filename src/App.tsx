@@ -45,6 +45,7 @@ const RiceContactPage = lazy(() =>
 const BusinessLanding = lazy(() =>
   import('@/pages/BusinessLanding').then((module) => ({ default: module.BusinessLanding })),
 )
+const BusinessContact = lazy(() => import('@/pages/BusinessContact'))
 
 function BusinessLandingRoute() {
   const { slug } = useParams()
@@ -133,6 +134,7 @@ export default function App() {
                 <Route path="request-quote" element={<RequestQuote business={riceBusiness} />} />
                 <Route path="contact" element={<RiceContactPage business={riceBusiness} />} />
               </Route>
+              <Route path="businesses/:slug/contact" element={<BusinessContact />} />
               <Route path="businesses/:slug" element={<BusinessLandingRoute />} />
             </Route>
           </Routes>

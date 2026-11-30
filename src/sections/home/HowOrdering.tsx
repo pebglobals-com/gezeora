@@ -9,8 +9,8 @@ import {
 } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { bakeryWaLink } from '@/data/bakery'
-import { site } from '@/data/site'
+import { bakery, bakeryWaLink } from '@/data/bakery'
+import { formatPhone, telHref } from '@/data/businesses'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
 const steps: { title: string; body: string; icon: LucideIcon }[] = [
@@ -37,6 +37,9 @@ const steps: { title: string; body: string; icon: LucideIcon }[] = [
 ]
 
 export function HowOrdering() {
+  const orderHref = bakeryWaLink('I would like to start an order.')
+  const phoneHref = telHref(bakery)
+  const phone = formatPhone(bakery.contact.phone)
   return (
     <section className="section-y bg-white">
       <div className="container-x">
@@ -84,22 +87,26 @@ export function HowOrdering() {
         </motion.ol>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonAnchor
-            href={bakeryWaLink('Hello Gezeora, I would like to start an order.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="lg"
-          >
-            <MessageCircle className="size-4" aria-hidden />
-            Start an order on WhatsApp
-          </ButtonAnchor>
-          <a
-            href={site.contact.phoneHref}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-ink/60 transition-colors hover:text-ink"
-          >
-            <Phone className="size-4 text-royal-600" aria-hidden />
-            Or call {site.contact.phoneDisplay}
-          </a>
+          {orderHref && (
+            <ButtonAnchor
+              href={orderHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Start an order on WhatsApp
+            </ButtonAnchor>
+          )}
+          {phoneHref && phone && (
+            <a
+              href={phoneHref}
+              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-ink/60 transition-colors hover:text-ink"
+            >
+              <Phone className="size-4 text-royal-600" aria-hidden />
+              Or call {phone}
+            </a>
+          )}
         </div>
       </div>
     </section>

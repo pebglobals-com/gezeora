@@ -9,36 +9,9 @@ export const site = {
     'Using innovative resources in producing healthy food products and offering exceptional services to our customers.',
   vision: 'To be a leading producer of quality food products in Nigeria.',
   culture: 'Respect and Quality.',
-  contact: {
-    address: {
-      line1: '23 Gbiaye Street',
-      line2: '(Gbaiye Road, off Marine Gate)',
-      line3: 'Warri 332104, Delta State, Nigeria',
-      oneLine:
-        '23 Gbiaye Street (Gbaiye Road, off Marine Gate), Warri 332104, Delta State, Nigeria',
-    },
-    phoneDisplay: bakery.phoneDisplay!,
-    phoneHref: bakery.phoneHref!,
-    whatsappNumber: bakery.whatsappNumber!,
-    hours: 'Monday – Sunday, 8:00 AM – 6:00 PM',
-    hoursShort: 'Mon–Sun, 8AM–6PM',
-    rating: 4.1,
-    reviewCount: 13,
-  },
+  rating: bakery.rating?.value ?? 4.1,
+  reviewCount: bakery.rating?.reviewCount ?? 13,
 } as const
-
-export function waLink(message?: string) {
-  const base = `https://wa.me/${site.contact.whatsappNumber}`
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base
-}
-
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
-  site.contact.address.oneLine,
-)}&output=embed`
-
-export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  site.contact.address.oneLine,
-)}`
 
 export const navLinks = [
   { label: 'Home', to: '/' },

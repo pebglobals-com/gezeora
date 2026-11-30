@@ -1,23 +1,29 @@
-import { waLink } from '@/data/group'
+import { getBusiness, waHref } from '@/data/businesses'
 
 export interface ContactPayload {
   name: string
   phone: string
   email: string
   business: string
+  businessSlug?: string
   message: string
   cfTurnstile?: string
   company_website?: string
 }
 
-export type ContactResult = { status: 'sent' } | { status: 'whatsapp'; url: string }
+export type ContactResult =
+  | { status: 'sent' }
+  | { status: 'whatsapp'; url: string }
+  | { status: 'error' }
 
 const endpoint =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ?? '/api/contact'
 
 function whatsappResult(payload: ContactPayload): ContactResult {
+  const business = getBusiness(payload.businessSlug)
+  if (!business) return { status: 'error' }
   const lines = [
-    'Hello Gezeora, I have an enquiry.',
+    `Hello ${business.name}, I have an enquiry.`,
     `Name: ${payload.name}`,
     `Phone: ${payload.phone}`,
     payload.email ? `Email: ${payload.email}` : null,
@@ -25,8 +31,8 @@ function whatsappResult(payload: ContactPayload): ContactResult {
     '',
     payload.message,
   ].filter((line): line is string => line !== null)
-
-  return { status: 'whatsapp', url: waLink(lines.join('\n')) }
+  const url = waHref(business, lines.join('\n'))
+  return url ? { status: 'whatsapp', url } : { status: 'error' }
 }
 
 export async function submitContact(payload: ContactPayload): Promise<ContactResult> {

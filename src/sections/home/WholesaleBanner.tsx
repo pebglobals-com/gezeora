@@ -2,8 +2,8 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Phone } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { bakeryWaLink } from '@/data/bakery'
-import { site } from '@/data/site'
+import { bakery, bakeryWaLink } from '@/data/bakery'
+import { formatPhone, telHref } from '@/data/businesses'
 import { viewportOnce } from '@/lib/motion'
 
 const points = [
@@ -13,6 +13,9 @@ const points = [
 ]
 
 export function WholesaleBanner() {
+  const quoteHref = bakeryWaLink('I would like a wholesale quote.')
+  const phoneHref = telHref(bakery)
+  const phone = formatPhone(bakery.contact.phone)
   return (
     <section className="section-y bg-mist">
       <div className="container-x">
@@ -44,24 +47,24 @@ export function WholesaleBanner() {
                 breads and biscuits.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <ButtonAnchor
-                  href={bakeryWaLink('Hello Gezeora, I would like a wholesale quote.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="white"
-                  size="lg"
-                >
-                  Request a quote
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </ButtonAnchor>
-                <ButtonAnchor
-                  href={site.contact.phoneHref}
-                  variant="outlineLight"
-                  size="lg"
-                >
-                  <Phone className="size-4" aria-hidden />
-                  Call {site.contact.phoneDisplay}
-                </ButtonAnchor>
+                {quoteHref && (
+                  <ButtonAnchor
+                    href={quoteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="white"
+                    size="lg"
+                  >
+                    Request a quote
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </ButtonAnchor>
+                )}
+                {phoneHref && phone && (
+                  <ButtonAnchor href={phoneHref} variant="outlineLight" size="lg">
+                    <Phone className="size-4" aria-hidden />
+                    Call {phone}
+                  </ButtonAnchor>
+                )}
               </div>
             </div>
 

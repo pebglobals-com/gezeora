@@ -1,5 +1,6 @@
 export type BusinessStatus = 'live' | 'coming-soon'
 export type BusinessCategory = 'Bakery' | 'Rice Wholesale' | 'Fishery' | 'Haulage'
+export type BusinessPillar = 'baking' | 'trading' | 'agriculture' | 'services'
 export type BusinessCity = 'Warri' | 'Port Harcourt'
 export type BusinessIcon = 'bread' | 'rice' | 'fish' | 'truck'
 
@@ -18,6 +19,7 @@ export interface Business {
   tagline: string
   description: string
   category: BusinessCategory
+  pillar: BusinessPillar
   accent: { primary: string; secondary: string; soft: string }
   icon: BusinessIcon
   address: string | null
@@ -59,6 +61,7 @@ export const businesses: Business[] = [
     description:
       'Our Warri bakery produces Big Dad, D-Boss, Gezeora Whole Wheat and 12 Hours Rich Tea products, with online ordering and delivery slots.',
     category: 'Bakery',
+    pillar: 'baking',
     accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },
     icon: 'bread',
     address: groupAddressLines.join(' '),
@@ -96,6 +99,7 @@ export const businesses: Business[] = [
     tagline: 'Bringing the Big Dad range to Port Harcourt.',
     description: 'A future Big Dad Bakery location serving Port Harcourt.',
     category: 'Bakery',
+    pillar: 'baking',
     accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },
     icon: 'bread',
     address: null,
@@ -121,6 +125,7 @@ export const businesses: Business[] = [
     description:
       'Rice wholesale in Warri with a quote-and-enquiry service for customers who need volume, clear communication and reliable collection or delivery.',
     category: 'Rice Wholesale',
+    pillar: 'trading',
     accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
     icon: 'rice',
     address: null,
@@ -149,6 +154,7 @@ export const businesses: Business[] = [
     tagline: 'Rice wholesale for Port Harcourt, coming soon.',
     description: 'A future Gezeora rice wholesale location serving Port Harcourt.',
     category: 'Rice Wholesale',
+    pillar: 'trading',
     accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
     icon: 'rice',
     address: null,
@@ -173,6 +179,7 @@ export const businesses: Business[] = [
     tagline: 'A future part of the Gezeora family.',
     description: 'A planned Gezeora fishery business. Details will be published when available.',
     category: 'Fishery',
+    pillar: 'agriculture',
     accent: { primary: '#0A3FBF', secondary: '#22C7F2', soft: '#E9F9FF' },
     icon: 'fish',
     address: null,
@@ -197,6 +204,7 @@ export const businesses: Business[] = [
     tagline: 'A future part of the Gezeora family.',
     description: 'A planned Gezeora haulage and logistics business. Details will be published when available.',
     category: 'Haulage',
+    pillar: 'services',
     accent: { primary: '#0B1530', secondary: '#FF9500', soft: '#EEF1F7' },
     icon: 'truck',
     address: null,

@@ -2,35 +2,35 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Sprout, Store, Truck, Wheat, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { businessHref, businesses } from '@/data/businesses'
+import { businessHref, businesses, type BusinessPillar } from '@/data/businesses'
 import { group } from '@/data/group'
 import { easeOut, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-const pillars: { title: string; body: string; icon: LucideIcon; slugs: string[] }[] = [
+const pillars: { id: BusinessPillar; title: string; body: string; icon: LucideIcon }[] = [
   {
+    id: 'baking',
     title: 'Baking and Confectioneries',
     body: 'Bread and baked products under the Big Dad, D-Boss and Gezeora brands.',
     icon: Wheat,
-    slugs: ['big-dad-bakery-warri', 'big-dad-bakery-port-harcourt'],
   },
   {
+    id: 'trading',
     title: 'Trading',
     body: 'Wholesale trading, including our rice wholesale businesses in Warri and Port Harcourt.',
     icon: Store,
-    slugs: ['rice-wholesale-warri', 'rice-wholesale-port-harcourt'],
   },
   {
+    id: 'agriculture',
     title: 'Agricultural Products',
-    body: 'Agricultural products, including rice and our fishery.',
+    body: 'Agricultural products, including our fishery.',
     icon: Sprout,
-    slugs: ['rice-wholesale-warri', 'rice-wholesale-port-harcourt', 'fishery'],
   },
   {
+    id: 'services',
     title: 'Services',
     body: 'Haulage and related services.',
     icon: Truck,
-    slugs: ['haulage'],
   },
 ]
 
@@ -47,9 +47,7 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {pillars.map((pillar, index) => {
             const Icon = pillar.icon
-            const related = pillar.slugs.flatMap((slug) =>
-              businesses.filter((business) => business.slug === slug),
-            )
+            const related = businesses.filter((business) => business.pillar === pillar.id)
 
             return (
               <motion.article

@@ -5,4 +5,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "gezeora"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "2e8c0a2c-cdb1-4f9b-a011-b899470351a6"

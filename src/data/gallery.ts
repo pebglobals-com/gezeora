@@ -51,9 +51,9 @@ export const galleryImages: GalleryImage[] = [
     caption: 'Packaged bread trays',
   },
   {
-    image: 'products/big-dad/big-dad-bread-loaf-portrait',
-    alt: 'Big Dad bread loaf in branded packaging',
-    caption: 'Big Dad loaf',
+    image: 'products/big-dad/big-dad-bread-pyramid-display',
+    alt: 'Unsliced Big Dad bread loaves in branded packaging',
+    caption: 'Big Dad loaves',
   },
   {
     image: 'products/big-dad/big-dad-bread-pyramid-display',

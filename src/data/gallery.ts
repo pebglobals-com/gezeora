@@ -12,7 +12,7 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     image: 'products/collection/big-dad-bread-package-collection',
-    alt: 'Assortment of Big Dad, D-Boss and 12 hours bread packs',
+    alt: 'Assortment of Gezeora bakery bread packs',
     caption: 'The full range',
   },
   {

@@ -36,10 +36,10 @@ export function FeaturedVideo() {
           <motion.div variants={fadeUp}>
             <p className="eyebrow eyebrow-light">Featured business</p>
             <h2 className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-              Big Dad Bakery Warri.
+              Gezeora Commercial Enterprise Bakery Warri.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
-              See the Big Dad, D-Boss, Gezeora and 12 Hours favourites in our 30-second advert.
+              See the Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad favourites in our 30-second advert.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink

@@ -53,7 +53,7 @@ function CityCard({ city }: { city: BusinessCity }) {
         {hasAddress ? (
           <div className="mt-6 rounded-2xl bg-mist/70 p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">
-              Big Dad Bakery Warri&apos;s location
+              Gezeora Commercial Enterprise Bakery Warri&apos;s location
             </p>
             <address className="mt-1 not-italic text-sm leading-relaxed text-ink/60">
               {lines.map((line) => (
@@ -87,7 +87,7 @@ function CityCard({ city }: { city: BusinessCity }) {
       {embed && (
         <iframe
           src={embed}
-          title={`Map showing Big Dad Bakery Warri in ${city}`}
+          title={`Map showing Gezeora Commercial Enterprise Bakery Warri in ${city}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="h-64 w-full border-0 grayscale-[0.2]"

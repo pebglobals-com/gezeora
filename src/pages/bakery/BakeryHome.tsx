@@ -19,7 +19,7 @@ export default function BakeryHome() {
   useSeo({
     title: `${bakery.name} — Fresh bread in Warri`,
     description:
-      'Big Dad, D-Boss, Gezeora Whole Wheat and 12 Hours breads from Big Dad Bakery Warri. Choose your size and order on WhatsApp.',
+      'Big Dad, D-Boss, Gezeora Whole Wheat, 12 Hours Rich Tea Bread and Rich Dad breads from Gezeora Commercial Enterprise Bakery Warri. Choose your size and order on WhatsApp.',
   })
 
   return (

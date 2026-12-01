@@ -1,6 +1,6 @@
 # Gezeora Commercial Enterprises Nigeria
 
-Production website for the Gezeora group: a group shell plus two live businesses — Big Dad Bakery Warri and Gezeora Rice Wholesale Warri — and elegant Coming Soon pages for the other four businesses.
+Production website for the Gezeora group: a group shell plus two live businesses — Gezeora Commercial Enterprise Bakery Warri and Gezeora Commercial Enterprise Rice Sales Depot Warri — and Coming Soon pages for the other four businesses.
 
 ## Stack
 

@@ -1,8 +1,30 @@
-export type BrandName = 'Big Dad' | 'D-Boss' | 'Gezeora' | '12 Hours'
+export type BrandName = 'Big Dad' | 'D-Boss' | 'Gezeora' | '12 Hours' | 'Rich Dad'
 export type Category = 'Bread'
-export type BreadSize = 'Small' | 'Medium' | 'Large' | 'Jumbo'
+export type BreadSizeName = 'Small' | 'Medium' | 'Large' | 'Jumbo'
 
-export const BREAD_SIZES: BreadSize[] = ['Small', 'Medium', 'Large', 'Jumbo']
+export interface BreadSizeOption {
+  id: string
+  name: BreadSizeName
+  label: string
+}
+
+export const BREAD_SIZES = {
+  JUMBO_FAMILY: { id: 'jumbo-family', name: 'Jumbo', label: 'Jumbo (Family Size)' },
+  LARGE: { id: 'large', name: 'Large', label: 'Large' },
+  MEDIUM_SHORT_LARGE: {
+    id: 'medium-short-large',
+    name: 'Medium',
+    label: 'Medium (Short Large)',
+  },
+  SMALL_CUBE: { id: 'small-cube', name: 'Small', label: 'Small (Cube)' },
+  LARGE_SLIM_SLICED: {
+    id: 'large-slim-sliced',
+    name: 'Large',
+    label: 'Large (Slim and Sliced)',
+  },
+  LARGE_SLICED: { id: 'large-sliced', name: 'Large', label: 'Large (Sliced)' },
+  LARGE_UNSLICED: { id: 'large-unsliced', name: 'Large', label: 'Large (Unsliced)' },
+} satisfies Record<string, BreadSizeOption>
 
 export interface Product {
   id: string
@@ -15,7 +37,7 @@ export interface Product {
   badges?: string[]
   price: number
   packSize: string | null
-  sizes: BreadSize[]
+  sizes: BreadSizeOption[]
   featured?: boolean
 }
 
@@ -24,7 +46,7 @@ export interface Brand {
   name: BrandName
   tagline: string
   description: string
-  image: string
+  image?: string
   alt: string
   accent: string
 }
@@ -33,8 +55,8 @@ export const brands: Brand[] = [
   {
     id: 'big-dad',
     name: 'Big Dad',
-    tagline: 'Premium everyday bread',
-    description: 'Soft, dependable loaves for breakfast, lunch and everything in between.',
+    tagline: 'Unsliced everyday bread',
+    description: 'Big Dad loaves in jumbo, large, medium and small cuts.',
     image: 'products/big-dad/big-dad-bread-loaf-portrait',
     alt: 'Big Dad bread loaf in branded packaging',
     accent: '#E5260F',
@@ -42,8 +64,8 @@ export const brands: Brand[] = [
   {
     id: 'd-boss',
     name: 'D-Boss',
-    tagline: 'Bold flavour, family size',
-    description: 'Generous bread made for sharing around the family table.',
+    tagline: 'Family and sliced loaves',
+    description: 'Family-size and sliced bread made for sharing.',
     image: 'products/d-boss/d-boss-family-bread-portrait',
     alt: 'D-Boss Family Bread pack',
     accent: '#FF9500',
@@ -52,7 +74,7 @@ export const brands: Brand[] = [
     id: 'gezeora',
     name: 'Gezeora',
     tagline: '100% whole wheat',
-    description: 'Wholesome whole wheat bread, baked with 100% pure wheat.',
+    description: 'Whole wheat bread baked with 100% pure wheat.',
     image: 'products/whole-wheat/gezeora-whole-wheat-bread-portrait',
     alt: 'Gezeora Whole Wheat Bread pack',
     accent: '#0A3FBF',
@@ -60,39 +82,41 @@ export const brands: Brand[] = [
   {
     id: '12-hours',
     name: '12 Hours',
-    tagline: 'Everyday bread',
-    description: 'Everyday bread from the 12 Hours range, baked in Warri.',
+    tagline: 'Rich Tea bread',
+    description: 'Rich Tea bread in family and sliced loaves.',
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
-    alt: '12 Hours bread pack',
+    alt: '12 Hours Rich Tea bread pack',
     accent: '#22C7F2',
+  },
+  {
+    id: 'rich-dad',
+    name: 'Rich Dad',
+    tagline: 'Speciality breads',
+    description: 'Special, coconut, fruit and potato breads baked in Warri.',
+    alt: 'Rich Dad speciality bread',
+    accent: '#7A3E00',
   },
 ]
 
 export const products: Product[] = [
   {
-    id: 'big-dad-premium-bread',
-    slug: 'big-dad-premium-bread',
-    name: 'Big Dad Premium Bread',
+    id: 'big-dad-bread',
+    slug: 'big-dad-bread',
+    name: 'Big Dad Bread',
     brand: 'Big Dad',
     category: 'Bread',
-    description: 'A soft, golden premium loaf for breakfast, sandwiches and everyday meals.',
+    description: 'All Big Dad loaves are unsliced. Choose jumbo, large, medium or small.',
     image: 'products/big-dad/big-dad-bread-loaf-portrait',
     badges: ['Bromate Free', 'Saccharine Free'],
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
+    sizes: [
+      BREAD_SIZES.JUMBO_FAMILY,
+      BREAD_SIZES.LARGE,
+      BREAD_SIZES.MEDIUM_SHORT_LARGE,
+      BREAD_SIZES.SMALL_CUBE,
+    ],
     featured: true,
-  },
-  {
-    id: 'big-dad-lite-bread',
-    slug: 'big-dad-lite-bread',
-    name: 'Big Dad Lite Bread',
-    brand: 'Big Dad',
-    category: 'Bread',
-    description: 'A lighter everyday loaf, baked for the whole family.',
-    price: 0,
-    packSize: null,
-    sizes: [...BREAD_SIZES],
   },
   {
     id: 'big-dad-milk-bread',
@@ -100,84 +124,95 @@ export const products: Product[] = [
     name: 'Big Dad Milk Bread',
     brand: 'Big Dad',
     category: 'Bread',
-    description: 'Soft milk bread with a rich, tender crumb.',
+    description: 'Slim and sliced milk bread with a soft, rich crumb.',
     image: 'products/big-dad/big-dad-milk-bread-portrait',
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
+    sizes: [BREAD_SIZES.LARGE_SLIM_SLICED],
   },
   {
-    id: 'd-boss-premium-bread',
-    slug: 'd-boss-premium-bread',
-    name: 'D-Boss Premium Bread',
+    id: 'd-boss-bread',
+    slug: 'd-boss-bread',
+    name: 'D-Boss Bread',
     brand: 'D-Boss',
     category: 'Bread',
-    description: 'Bold, satisfying bread for everyday meals.',
-    price: 0,
-    packSize: null,
-    sizes: [...BREAD_SIZES],
-  },
-  {
-    id: 'd-boss-special-bread',
-    slug: 'd-boss-special-bread',
-    name: 'D-Boss Special Bread',
-    brand: 'D-Boss',
-    category: 'Bread',
-    description: 'A special loaf for family tables and gatherings.',
-    price: 0,
-    packSize: null,
-    sizes: [...BREAD_SIZES],
-  },
-  {
-    id: 'd-boss-family-bread',
-    slug: 'd-boss-family-bread',
-    name: 'D-Boss Family Bread',
-    brand: 'D-Boss',
-    category: 'Bread',
-    description: 'The family-size loaf made for sharing.',
+    description: 'Family-size and sliced loaves for everyday meals.',
     image: 'products/d-boss/d-boss-family-bread-portrait',
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
+    sizes: [BREAD_SIZES.JUMBO_FAMILY, BREAD_SIZES.LARGE_SLICED],
     featured: true,
   },
   {
-    id: 'd-boss-extra-soft-bread',
-    slug: 'd-boss-extra-soft-bread',
-    name: 'D-Boss Extra Soft Bread',
-    brand: 'D-Boss',
+    id: '12-hours-rich-tea-bread',
+    slug: '12-hours-rich-tea-bread',
+    name: '12 Hours Rich Tea Bread',
+    brand: '12 Hours',
     category: 'Bread',
-    description: 'Extra soft slices, made for sandwiches and toast.',
+    description: 'Rich Tea bread in family-size and sliced loaves.',
+    image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
+    sizes: [BREAD_SIZES.JUMBO_FAMILY, BREAD_SIZES.LARGE_SLICED],
+    featured: true,
   },
   {
     id: 'gezeora-whole-wheat-bread',
     slug: 'gezeora-whole-wheat-bread',
-    name: 'Gezeora Whole Wheat Bread',
+    name: 'Whole Wheat Bread',
     brand: 'Gezeora',
     category: 'Bread',
-    description: 'Wholesome whole wheat bread baked with 100% pure wheat.',
+    description: 'Sliced whole wheat bread baked with 100% pure wheat.',
     image: 'products/whole-wheat/gezeora-whole-wheat-bread-portrait',
     badges: ['100% Pure Wheat'],
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
+    sizes: [BREAD_SIZES.LARGE_SLICED],
     featured: true,
   },
   {
-    id: '12-hours-bread',
-    slug: '12-hours-bread',
-    name: '12 Hours Bread',
-    brand: '12 Hours',
+    id: 'rich-dad-special',
+    slug: 'rich-dad-special',
+    name: 'Rich Dad Special',
+    brand: 'Rich Dad',
     category: 'Bread',
-    description: 'Everyday bread from the 12 Hours range, baked in Warri.',
-    image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
+    description: 'Large sliced special bread.',
     price: 0,
     packSize: null,
-    sizes: [...BREAD_SIZES],
-    featured: true,
+    sizes: [BREAD_SIZES.LARGE_SLICED],
+  },
+  {
+    id: 'rich-dad-coconut',
+    slug: 'rich-dad-coconut',
+    name: 'Rich Dad Coconut',
+    brand: 'Rich Dad',
+    category: 'Bread',
+    description: 'Large unsliced coconut bread.',
+    price: 0,
+    packSize: null,
+    sizes: [BREAD_SIZES.LARGE_UNSLICED],
+  },
+  {
+    id: 'rich-dad-fruit',
+    slug: 'rich-dad-fruit',
+    name: 'Rich Dad Fruit',
+    brand: 'Rich Dad',
+    category: 'Bread',
+    description: 'Large unsliced fruit bread.',
+    price: 0,
+    packSize: null,
+    sizes: [BREAD_SIZES.LARGE_UNSLICED],
+  },
+  {
+    id: 'rich-dad-potato',
+    slug: 'rich-dad-potato',
+    name: 'Rich Dad Potato',
+    brand: 'Rich Dad',
+    category: 'Bread',
+    description: 'Large unsliced potato bread.',
+    price: 0,
+    packSize: null,
+    sizes: [BREAD_SIZES.LARGE_UNSLICED],
   },
 ]
 

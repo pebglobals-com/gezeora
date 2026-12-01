@@ -22,7 +22,7 @@ const keyAlt: Record<string, string> = {
   'hero/big-dad-dboss-bread-display': 'Display of Big Dad and D-Boss bread packs',
   'hero/big-dad-bread-crate-display': 'Red crate filled with Big Dad bread',
   'products/collection/big-dad-bread-package-collection':
-    'Assortment of Big Dad, D-Boss and 12 hours bread packs',
+    'Assortment of Gezeora bakery bread packs',
   'production/bakery-mixers-with-flour': 'Industrial mixers filled with flour',
 }
 

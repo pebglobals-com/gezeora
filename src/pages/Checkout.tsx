@@ -76,6 +76,11 @@ export default function Checkout() {
     const product = products.find((item) => item.id === line.productId)
     return product ? [{ line, product }] : []
   })
+  const orderItems = lines.map((line) => ({
+    productId: line.productId,
+    quantity: line.quantity,
+    size: line.size?.label,
+  }))
 
   const count = items.reduce((total, item) => total + item.line.quantity, 0)
   const hasOnRequest = items.some((item) => item.product.price === 0)
@@ -161,7 +166,7 @@ export default function Checkout() {
               slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
               wholesale: form.wholesale,
               notes: form.notes.trim(),
-              items: lines,
+              items: orderItems,
               paid: true,
               paymentReference: paidReference,
               cfTurnstile: turnstileToken,
@@ -183,7 +188,7 @@ export default function Checkout() {
     const reference = nextBakeryReference()
     const itemLines = items
       .map(({ line, product }) => {
-        const size = line.size ? ` (${line.size})` : ' (size to be confirmed)'
+        const size = line.size ? ` (${line.size.label})` : ' (size to be confirmed)'
         return `- ${product.name}${size} x${line.quantity}`
       })
       .join('\n')
@@ -225,7 +230,7 @@ export default function Checkout() {
       slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
       wholesale: form.wholesale,
       notes: form.notes.trim(),
-      items: lines,
+      items: orderItems,
       paid: false,
       cfTurnstile: turnstileToken,
       company_website: website,

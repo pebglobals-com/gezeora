@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { BREAD_SIZES, brands, products, type BreadSize } from '@/data/products'
+import { brands, products, type BreadSizeOption } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { priceLabel } from '@/lib/format'
 import { useBakeryCartStore } from '@/store/cart'
@@ -28,12 +28,12 @@ export default function ProductDetail() {
   useSeo({
     title: product ? `${product.name} · ${bakery.name}` : `Product not found · ${bakery.name}`,
     description: product
-      ? `${product.name} from ${bakery.name} in Warri. Confirm pack sizes and pricing on WhatsApp.`
+      ? `${product.name} from ${bakery.name} in Warri. Choose a size and confirm pricing on WhatsApp.`
       : `Product not found at ${bakery.name}.`,
   })
 
   const [quantity, setQuantity] = useState(1)
-  const [size, setSize] = useState<BreadSize | undefined>()
+  const [size, setSize] = useState<BreadSizeOption | undefined>()
   const add = useBakeryCartStore((state) => state.add)
   const showToast = useUIStore((state) => state.showToast)
 
@@ -87,13 +87,13 @@ export default function ProductDetail() {
     add(product.id, quantity, size)
     showToast({
       title: 'Added to cart',
-      description: `${quantity} × ${product.name} (${size})`,
+      description: `${quantity} × ${product.name} (${size.label})`,
     })
   }
 
   const waHref = size
     ? bakeryWaLink(
-        `I would like to order:\n- ${product.name} (${size}) x${quantity}\n\nPlease confirm availability and pricing.`,
+        `I would like to order:\n- ${product.name} (${size.label}) x${quantity}\n\nPlease confirm availability and pricing.`,
       )
     : null
   const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
@@ -216,13 +216,13 @@ export default function ProductDetail() {
               <div
                 role="radiogroup"
                 aria-label="Bread size"
-                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"
               >
-                {BREAD_SIZES.map((option) => {
-                  const active = size === option
+                {product.sizes.map((option) => {
+                  const active = size?.id === option.id
                   return (
                     <button
-                      key={option}
+                      key={option.id}
                       type="button"
                       role="radio"
                       aria-checked={active}
@@ -233,7 +233,7 @@ export default function ProductDetail() {
                           : 'border-ink/10 bg-white text-ink/60 hover:border-accent/40 hover:text-ink'
                       }`}
                     >
-                      {option}
+                      {option.label}
                     </button>
                   )
                 })}

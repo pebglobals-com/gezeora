@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 const slides = [
   {
     image: 'hero/big-dad-dboss-bread-display',
-    alt: 'Stack of Big Dad, D-Boss, Gezeora and 12 Hours bread packs',
+    alt: 'Stack of Gezeora bakery bread packs',
   },
   {
     image: 'hero/big-dad-bread-crate-display',
@@ -54,7 +54,7 @@ export function HeroGallery() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Big Dad Bakery bread range"
+      aria-label="Gezeora bakery bread range"
       className="relative aspect-[4/3] w-full overflow-hidden bg-royal-50"
     >
       <AnimatePresence initial={false}>

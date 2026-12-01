@@ -190,7 +190,7 @@ export default function Cart() {
                           {priceLabel(product.price)}
                         </p>
                         <p className="mt-1 text-xs font-semibold text-accent">
-                          {line.size ?? 'Size to be confirmed'}
+                          {line.size?.label ?? 'Size to be confirmed'}
                         </p>
                       </div>
                       <button

@@ -21,7 +21,7 @@ function parseItems(value: unknown): ItemLine[] | null {
     const entry = raw as Record<string, unknown>
     const productId = validText(entry.productId, 100)
     const quantity = validQuantity(entry.quantity)
-    const size = validText(entry.size, 20)
+    const size = validText(entry.size, 60)
     if (!productId || quantity === null) return null
     items.push({ productId, quantity, ...(size ? { size } : {}) })
   }

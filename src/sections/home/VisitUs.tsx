@@ -138,7 +138,7 @@ export function VisitUs() {
               className="overflow-hidden rounded-3xl border border-ink/5 bg-mist shadow-soft"
             >
               <iframe
-                title="Map showing Big Dad Bakery Warri"
+                  title={`Map showing ${bakery.name}`}
                 src={embed}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

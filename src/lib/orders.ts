@@ -1,7 +1,6 @@
 import type { Business } from '@/data/businesses'
 import { riceProducts } from '@/data/rice-products'
 import { nextRiceReference } from '@/data/rice'
-import type { CartLine } from '@/store/cart'
 import type { QuoteLine } from '@/store/quote'
 
 export interface RiceQuotePayload {
@@ -23,6 +22,12 @@ export type QuoteResult = {
   reference: string
 }
 
+export interface OrderItemPayload {
+  productId: string
+  quantity: number
+  size?: string
+}
+
 export interface BakeryOrderPayload {
   customerName: string
   phone: string
@@ -32,7 +37,7 @@ export interface BakeryOrderPayload {
   slot: string
   wholesale: boolean
   notes: string
-  items: CartLine[]
+  items: OrderItemPayload[]
   paid?: boolean
   paymentReference?: string
   cfTurnstile?: string

@@ -1,26 +1,26 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { bakeryCartKey } from '@/data/bakery'
-import type { BreadSize } from '@/data/products'
+import type { BreadSizeOption } from '@/data/products'
 
 export interface CartLine {
   productId: string
   quantity: number
-  size?: BreadSize
+  size?: BreadSizeOption
 }
 
 interface CartState {
   lines: CartLine[]
-  add: (productId: string, quantity?: number, size?: BreadSize) => void
-  remove: (productId: string, size?: BreadSize) => void
-  setQuantity: (productId: string, quantity: number, size?: BreadSize) => void
+  add: (productId: string, quantity?: number, size?: BreadSizeOption) => void
+  remove: (productId: string, size?: BreadSizeOption) => void
+  setQuantity: (productId: string, quantity: number, size?: BreadSizeOption) => void
   clear: () => void
 }
 
 const MAX_QUANTITY = 99
 
-function matches(line: CartLine, productId: string, size?: BreadSize) {
-  return line.productId === productId && line.size === size
+function matches(line: CartLine, productId: string, size?: BreadSizeOption) {
+  return line.productId === productId && line.size?.id === size?.id
 }
 
 function createBakeryCartStore() {

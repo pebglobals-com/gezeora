@@ -16,10 +16,10 @@ export function BrandShowcase() {
           eyebrow="Our brands"
           title={
             <>
-              Four names. <span className="text-gradient">One standard.</span>
+              Five names. <span className="text-gradient">One standard.</span>
             </>
           }
-          description="Big Dad, D-Boss, Gezeora and 12 Hours — a family of breads baked with the same care in Warri."
+          description="Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad — a family of breads baked with the same care in Warri."
           action={
             <ButtonLink to={bakeryHref('/shop')} variant="secondary">
               View all products
@@ -37,7 +37,7 @@ export function BrandShowcase() {
         >
           <SmartImage
             imageKey="hero/bread-brand-collection-banner"
-            alt="Big Dad, D-Boss, Gezeora and 12 Hours bread range"
+            alt="Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad bread range"
             sizes="(min-width: 1240px) 1240px, 100vw"
             className="h-auto w-full"
           />
@@ -54,7 +54,7 @@ export function BrandShowcase() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
         >
           {brands.map((brand, index) => (
             <motion.div key={brand.id} variants={fadeUp} className="h-full">
@@ -63,12 +63,24 @@ export function BrandShowcase() {
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-white">
-                  <SmartImage
-                    imageKey={brand.image}
-                    alt={brand.alt}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="h-full w-full object-contain p-5 transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
+                  {brand.image ? (
+                    <SmartImage
+                      imageKey={brand.image}
+                      alt={brand.alt}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="h-full w-full object-contain p-5 transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                      <span
+                        className="grid size-16 place-items-center rounded-2xl font-display text-2xl font-bold text-white"
+                        style={{ backgroundColor: brand.accent }}
+                      >
+                        {brand.name.charAt(0)}
+                      </span>
+                      <span className="mt-4 text-xs text-ink/45">Brand photos coming soon</span>
+                    </span>
+                  )}
                   <span className="absolute left-4 top-4 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/30">
                     0{index + 1}
                   </span>

@@ -39,7 +39,7 @@ export function BusinessShowcase() {
         <SectionHeading
           eyebrow="Our businesses"
           title="Six businesses. One Gezeora family."
-          description="Explore what we do across bakery, rice wholesale, fishery and haulage."
+          description="Explore what we do across bakery, rice sales, fishery and haulage."
           action={
             <ButtonLink to="/businesses" variant="secondary">
               Full directory

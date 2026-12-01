@@ -11,13 +11,13 @@ const pillars: { id: BusinessPillar; title: string; body: string; icon: LucideIc
   {
     id: 'baking',
     title: 'Baking and Confectioneries',
-    body: 'Bread and baked products under the Big Dad, D-Boss and Gezeora brands.',
+    body: 'Bread and baked products under the Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad brands.',
     icon: Wheat,
   },
   {
     id: 'trading',
     title: 'Trading',
-    body: 'Wholesale trading, including our rice wholesale businesses in Warri and Port Harcourt.',
+    body: 'Wholesale trading, including our rice sales depots in Warri and Port Harcourt.',
     icon: Store,
   },
   {

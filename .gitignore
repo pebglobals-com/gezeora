@@ -7,3 +7,4 @@ install.log
 .dev.vars
 .wrangler/
 *.tsbuildinfo
+SESSION.md

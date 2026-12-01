@@ -7,7 +7,7 @@ import { formatPhone, telHref } from '@/data/businesses'
 import { viewportOnce } from '@/lib/motion'
 
 const points = [
-  'Bread and biscuit ranges',
+  'Bread ranges',
   'Retail and trade quantities',
   'Pack options for your business',
 ]
@@ -44,7 +44,7 @@ export function WholesaleBanner() {
               </h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-white/60">
                 Ask us about bulk quantities, pack options and trade pricing for our
-                breads and biscuits.
+                breads.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 {quoteHref && (

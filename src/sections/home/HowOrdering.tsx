@@ -16,7 +16,7 @@ import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 const steps: { title: string; body: string; icon: LucideIcon }[] = [
   {
     title: 'Browse the range',
-    body: 'Explore our breads and biscuits, or ask us for the current product list.',
+    body: 'Explore our breads, or ask us for the current product list.',
     icon: ShoppingBag,
   },
   {

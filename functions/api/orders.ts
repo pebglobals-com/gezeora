@@ -10,6 +10,7 @@ const productPrices = new Map(products.map((product) => [product.id, product.pri
 interface ItemLine {
   productId: string
   quantity: number
+  size?: string
 }
 
 function parseItems(value: unknown): ItemLine[] | null {
@@ -20,8 +21,9 @@ function parseItems(value: unknown): ItemLine[] | null {
     const entry = raw as Record<string, unknown>
     const productId = validText(entry.productId, 100)
     const quantity = validQuantity(entry.quantity)
+    const size = validText(entry.size, 20)
     if (!productId || quantity === null) return null
-    items.push({ productId, quantity })
+    items.push({ productId, quantity, ...(size ? { size } : {}) })
   }
   return items
 }
@@ -139,7 +141,13 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       }`,
       `Expected amount: ${expectedAmount > 0 ? `NGN ${expectedAmount}` : 'Price on request'}`,
       '',
-      `Items: ${items.map((item) => `${item.productId} x${item.quantity}`).join(', ')}`,
+      `Items: ${items
+        .map((item) => {
+          const name = products.find((product) => product.id === item.productId)?.name ?? item.productId
+          const size = item.size ? ` (${item.size})` : ' (size to be confirmed)'
+          return `${name}${size} x${item.quantity}`
+        })
+        .join(', ')}`,
     ]
       .filter((line): line is string => line !== null)
       .join('\n')

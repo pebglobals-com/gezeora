@@ -8,10 +8,12 @@ export function cartOrderMessage(
 ) {
   const items = lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId)
-    return product ? [`- ${product.name} x${line.quantity}`] : []
+    if (!product) return []
+    const size = line.size ? ` (${line.size})` : ' (size to be confirmed)'
+    return [`- ${product.name}${size} x${line.quantity}`]
   })
 
   return `${intro}\n\nItems:\n${items.join(
     '\n',
-  )}\n\nPlease confirm availability, pack sizes and pricing.`
+  )}\n\nPlease confirm availability and pricing.`
 }

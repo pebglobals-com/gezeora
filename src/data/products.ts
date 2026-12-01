@@ -1,5 +1,8 @@
 export type BrandName = 'Big Dad' | 'D-Boss' | 'Gezeora' | '12 Hours'
-export type Category = 'Bread' | 'Biscuits'
+export type Category = 'Bread'
+export type BreadSize = 'Small' | 'Medium' | 'Large' | 'Jumbo'
+
+export const BREAD_SIZES: BreadSize[] = ['Small', 'Medium', 'Large', 'Jumbo']
 
 export interface Product {
   id: string
@@ -12,6 +15,7 @@ export interface Product {
   badges?: string[]
   price: number
   packSize: string | null
+  sizes: BreadSize[]
   featured?: boolean
 }
 
@@ -56,10 +60,10 @@ export const brands: Brand[] = [
   {
     id: '12-hours',
     name: '12 Hours',
-    tagline: 'Tea-time favourites',
-    description: 'Six To Six Rich Tea biscuits for slow mornings and shared breaks.',
+    tagline: 'Everyday bread',
+    description: 'Everyday bread from the 12 Hours range, baked in Warri.',
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
-    alt: '12 hours Six To Six Rich Tea pack',
+    alt: '12 Hours bread pack',
     accent: '#22C7F2',
   },
 ]
@@ -76,6 +80,7 @@ export const products: Product[] = [
     badges: ['Bromate Free', 'Saccharine Free'],
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
     featured: true,
   },
   {
@@ -87,6 +92,7 @@ export const products: Product[] = [
     description: 'A lighter everyday loaf, baked for the whole family.',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
   },
   {
     id: 'big-dad-milk-bread',
@@ -98,6 +104,7 @@ export const products: Product[] = [
     image: 'products/big-dad/big-dad-milk-bread-portrait',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
   },
   {
     id: 'd-boss-premium-bread',
@@ -108,6 +115,7 @@ export const products: Product[] = [
     description: 'Bold, satisfying bread for everyday meals.',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
   },
   {
     id: 'd-boss-special-bread',
@@ -118,6 +126,7 @@ export const products: Product[] = [
     description: 'A special loaf for family tables and gatherings.',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
   },
   {
     id: 'd-boss-family-bread',
@@ -129,6 +138,7 @@ export const products: Product[] = [
     image: 'products/d-boss/d-boss-family-bread-portrait',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
     featured: true,
   },
   {
@@ -140,6 +150,7 @@ export const products: Product[] = [
     description: 'Extra soft slices, made for sandwiches and toast.',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
   },
   {
     id: 'gezeora-whole-wheat-bread',
@@ -152,22 +163,24 @@ export const products: Product[] = [
     badges: ['100% Pure Wheat'],
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
     featured: true,
   },
   {
-    id: 'twelve-hours-rich-tea',
-    slug: 'twelve-hours-rich-tea',
-    name: '12 Hours Six To Six Rich Tea',
+    id: '12-hours-bread',
+    slug: '12-hours-bread',
+    name: '12 Hours Bread',
     brand: '12 Hours',
-    category: 'Biscuits',
-    description: 'Crisp, golden Rich Tea biscuits — a tea-time classic in the Six To Six pack.',
+    category: 'Bread',
+    description: 'Everyday bread from the 12 Hours range, baked in Warri.',
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
     price: 0,
     packSize: null,
+    sizes: [...BREAD_SIZES],
     featured: true,
   },
 ]
 
 export const featuredProducts = products.filter((product) => product.featured)
 
-export const categories: Category[] = ['Bread', 'Biscuits']
+export const categories: Category[] = ['Bread']

@@ -33,13 +33,13 @@ the source set contains no storefront/building photos and no photos of people.
 | products/d-boss/d-boss-family-bread-portrait.png | D-Boss Family Bread Loaf.png | D-Boss Family Bread orange/purple pack, portrait | D-Boss Family Bread pack | Product card | OK |
 | products/d-boss/d-boss-family-bread-landscape.png | D-Boss Family Bread Packaging Mockup.png | D-Boss Family Bread pack, landscape | D-Boss Family Bread pack | Product card, banner | OK |
 
-## Products — 12 hours Rich Tea
+## Products — 12 Hours
 
 | New path | Original file | Description | Suggested alt text | Suggested use | Quality |
 |---|---|---|---|---|---|
-| products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait.png | Vibrant Six to Six Bread Loaf.png | 12 hours "Six To Six" Rich Tea pack, portrait | 12 hours Rich Tea bread loaf | Product card | OK |
-| products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape.png | Twelve Hours Rich Tea Bread Package.png | 12 hours Rich Tea pack, landscape, milk splash artwork | 12 hours Rich Tea bread pack | Product card, banner | OK |
-| products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack.png | Stacked 12 Hours Bread Loaves.png | Two stacked 12 hours Rich Tea packs | Two stacked 12 hours Rich Tea loaves | Product card, gallery | OK |
+| products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait.png | Vibrant Six to Six Bread Loaf.png | 12 Hours bread pack, portrait | 12 Hours bread loaf | Product card | OK |
+| products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape.png | Twelve Hours Rich Tea Bread Package.png | 12 Hours bread pack, landscape | 12 Hours bread pack | Product card, banner | OK |
+| products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack.png | Stacked 12 Hours Bread Loaves.png | Two stacked 12 Hours bread packs | Two 12 Hours bread loaves | Product card, gallery | OK |
 
 ## Products — Gezeora Whole Wheat
 
@@ -84,7 +84,7 @@ the source set contains no storefront/building photos and no photos of people.
 
 | New path | Original file | Description | Suggested alt text | Suggested use | Quality |
 |---|---|---|---|---|---|
-| gallery/twelve-hours-rich-tea-loaf-alt.png | 12 Hours Rich Tea Bread Loaf.png | Alternate portrait of a 12 hours Rich Tea pack | 12 hours Rich Tea bread loaf | Gallery | OK |
+| gallery/twelve-hours-rich-tea-loaf-alt.png | 12 Hours Bread Loaf.png | Alternate portrait of a 12 Hours bread pack | 12 Hours bread loaf | Gallery | OK |
 | gallery/big-dad-sliced-bread-no-badge.png | Big Dad Fresh Sliced Bread Package.png | Big Dad sliced loaf pack, landscape, no nutrition badge | Big Dad sliced bread pack | Gallery | OK |
 | gallery/colorful-bread-crates-closeup.png | Colorful Stacked Bread Crates.png | Yellow and red trays of wrapped bread loaves | Trays of packaged bread loaves | Gallery | OK |
 

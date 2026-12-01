@@ -3,22 +3,12 @@ import { Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakeryHref, bakeryWaLink } from '@/data/bakery'
-import type { Product } from '@/data/products'
-import { brands } from '@/data/products'
+import { brands, type Product } from '@/data/products'
 import { priceLabel } from '@/lib/format'
-import { useBakeryCartStore } from '@/store/cart'
-import { useUIStore } from '@/store/ui'
 
 export function ProductCard({ product }: { product: Product }) {
-  const add = useBakeryCartStore((state) => state.add)
-  const showToast = useUIStore((state) => state.showToast)
   const brand = brands.find((item) => item.name === product.brand)
   const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
-
-  const handleAdd = () => {
-    add(product.id)
-    showToast({ title: 'Added to cart', description: product.name })
-  }
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -101,14 +91,13 @@ export function ProductCard({ product }: { product: Product }) {
               )
             )}
           </div>
-          <button
-            type="button"
-            onClick={handleAdd}
-            aria-label={`Add ${product.name} to cart`}
+          <Link
+            to={bakeryHref(`/shop/${product.slug}`)}
+            aria-label={`Choose a size for ${product.name}`}
             className="grid size-10 shrink-0 place-items-center rounded-full bg-royal-600 text-white shadow-[0_8px_20px_-8px_rgba(10,63,191,0.6)] transition-all duration-300 hover:bg-royal-700 hover:shadow-[0_12px_24px_-8px_rgba(10,63,191,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             <Plus className="size-5" aria-hidden />
-          </button>
+          </Link>
         </div>
       </div>
     </article>

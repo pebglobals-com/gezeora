@@ -1,34 +1,40 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { bakeryCartKey } from '@/data/bakery'
+import type { BreadSize } from '@/data/products'
 
 export interface CartLine {
   productId: string
   quantity: number
+  size?: BreadSize
 }
 
 interface CartState {
   lines: CartLine[]
-  add: (productId: string, quantity?: number) => void
-  remove: (productId: string) => void
-  setQuantity: (productId: string, quantity: number) => void
+  add: (productId: string, quantity?: number, size?: BreadSize) => void
+  remove: (productId: string, size?: BreadSize) => void
+  setQuantity: (productId: string, quantity: number, size?: BreadSize) => void
   clear: () => void
 }
 
 const MAX_QUANTITY = 99
+
+function matches(line: CartLine, productId: string, size?: BreadSize) {
+  return line.productId === productId && line.size === size
+}
 
 function createBakeryCartStore() {
   return create<CartState>()(
     persist(
       (set) => ({
         lines: [],
-        add: (productId, quantity = 1) =>
+        add: (productId, quantity = 1, size) =>
           set((state) => {
-            const existing = state.lines.find((line) => line.productId === productId)
+            const existing = state.lines.find((line) => matches(line, productId, size))
             if (existing) {
               return {
                 lines: state.lines.map((line) =>
-                  line.productId === productId
+                  matches(line, productId, size)
                     ? { ...line, quantity: Math.min(MAX_QUANTITY, line.quantity + quantity) }
                     : line,
                 ),
@@ -37,19 +43,25 @@ function createBakeryCartStore() {
             return {
               lines: [
                 ...state.lines,
-                { productId, quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity)) },
+                {
+                  productId,
+                  quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity)),
+                  ...(size ? { size } : {}),
+                },
               ],
             }
           }),
-        remove: (productId) =>
-          set((state) => ({ lines: state.lines.filter((line) => line.productId !== productId) })),
-        setQuantity: (productId, quantity) =>
+        remove: (productId, size) =>
+          set((state) => ({
+            lines: state.lines.filter((line) => !matches(line, productId, size)),
+          })),
+        setQuantity: (productId, quantity, size) =>
           set((state) => ({
             lines:
               quantity <= 0
-                ? state.lines.filter((line) => line.productId !== productId)
+                ? state.lines.filter((line) => !matches(line, productId, size))
                 : state.lines.map((line) =>
-                    line.productId === productId
+                    matches(line, productId, size)
                       ? { ...line, quantity: Math.min(MAX_QUANTITY, quantity) }
                       : line,
                   ),

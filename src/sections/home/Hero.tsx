@@ -44,9 +44,9 @@ export function Hero() {
               variants={fadeUp}
               className="mt-5 max-w-md text-base leading-relaxed text-ink/60 sm:text-lg"
             >
-              From Big Dad and D-Boss loaves to 12 Hours tea biscuits, we bake
-              bromate-free, saccharine-free favourites for homes and retailers across
-              Warri.
+              From Big Dad and D-Boss loaves to Gezeora Whole Wheat and 12 Hours bread,
+              we bake bromate-free, saccharine-free favourites for homes and retailers
+              across Warri.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink to={bakeryHref('/shop')} size="lg">

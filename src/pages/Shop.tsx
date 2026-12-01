@@ -20,7 +20,6 @@ const brandNames = new Map(brands.map((brand) => [brand.id, brand.name]))
 
 function parseCategory(value: string | null): Category | 'all' {
   if (value === 'bread') return 'Bread'
-  if (value === 'biscuits') return 'Biscuits'
   return 'all'
 }
 
@@ -53,7 +52,7 @@ function FilterPill({
 export default function Shop() {
   useSeo({
     title: `Shop · ${bakery.name}`,
-    description: `Browse breads and biscuits from ${bakery.name} in Warri. Add items to your enquiry list and confirm pricing on WhatsApp.`,
+    description: `Browse breads from ${bakery.name} in Warri. Choose your size, add items to your enquiry list and confirm pricing on WhatsApp.`,
   })
   const missingProductHref = bakeryWaLink(
     'I am looking for a product that is not listed on your website.',
@@ -146,11 +145,11 @@ export default function Shop() {
           <div className="max-w-2xl">
             <p className="eyebrow">Our range</p>
             <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-              Breads and biscuits, baked in Warri.
+              Breads baked in Warri.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink/60">
-              Browse the full {bakery.name} range. Add what you need, then send your order
-              to our team on WhatsApp — we will confirm availability, pack sizes and
+              Browse the full {bakery.name} range. Choose a size, add what you need, then
+              send your order to our team on WhatsApp — we will confirm availability and
               pricing.
             </p>
           </div>
@@ -177,7 +176,7 @@ export default function Shop() {
                 type="text"
                 value={query}
                 onChange={(event) => setParam('q', event.target.value)}
-                placeholder="Search breads and biscuits"
+                placeholder="Search breads"
                 enterKeyHint="search"
                 className="h-12 w-full rounded-full border border-ink/10 bg-mist/60 pl-11 pr-11 text-sm text-ink placeholder:text-ink/35 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50"
               />
@@ -237,12 +236,6 @@ export default function Shop() {
               </FilterPill>
               <FilterPill active={category === 'Bread'} onClick={() => setParam('category', 'bread')}>
                 Bread
-              </FilterPill>
-              <FilterPill
-                active={category === 'Biscuits'}
-                onClick={() => setParam('category', 'biscuits')}
-              >
-                Biscuits
               </FilterPill>
             </div>
 

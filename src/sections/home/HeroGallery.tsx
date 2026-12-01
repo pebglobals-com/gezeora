@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 const slides = [
   {
     image: 'hero/big-dad-dboss-bread-display',
-    alt: 'Stack of Big Dad, D-Boss and 12 Hours bread packs',
+    alt: 'Stack of Big Dad, D-Boss, Gezeora and 12 Hours bread packs',
   },
   {
     image: 'hero/big-dad-bread-crate-display',

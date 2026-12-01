@@ -60,7 +60,7 @@ export const businesses: Business[] = [
     city: 'Warri',
     tagline: 'Fresh bread, baked in Warri every day.',
     description:
-      'Our Warri bakery produces Big Dad, D-Boss, Gezeora Whole Wheat and 12 Hours Rich Tea products, with online ordering and delivery slots.',
+      'Our Warri bakery produces Big Dad, D-Boss, Gezeora Whole Wheat and 12 Hours breads, with online ordering and delivery slots.',
     category: 'Bakery',
     pillar: 'baking',
     accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },

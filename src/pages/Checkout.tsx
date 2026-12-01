@@ -182,7 +182,10 @@ export default function Checkout() {
 
     const reference = nextBakeryReference()
     const itemLines = items
-      .map(({ line, product }) => `- ${product.name} x${line.quantity}`)
+      .map(({ line, product }) => {
+        const size = line.size ? ` (${line.size})` : ' (size to be confirmed)'
+        return `- ${product.name}${size} x${line.quantity}`
+      })
       .join('\n')
     const fulfilment =
       form.method === 'pickup'
@@ -204,7 +207,7 @@ export default function Checkout() {
       'Items:',
       itemLines,
       '',
-      'Please confirm availability, pack sizes and pricing.',
+      'Please confirm availability and pricing.',
     ]
       .filter((line): line is string => line !== null)
       .join('\n')

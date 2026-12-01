@@ -4,7 +4,7 @@ export const site = {
   name: 'Gezeora Commercial Enterprises Nigeria',
   shortName: 'Gezeora',
   description:
-    'Bakery and food producer in Warri, Delta State, Nigeria. Fresh bread, biscuits and baked products.',
+    'Bakery and food producer in Warri, Delta State, Nigeria. Fresh bread and baked products.',
   mission:
     'Using innovative resources in producing healthy food products and offering exceptional services to our customers.',
   vision: 'To be a leading producer of quality food products in Nigeria.',

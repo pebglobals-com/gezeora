@@ -157,7 +157,7 @@ export default function Cart() {
             <ul className="space-y-4">
               {items.map(({ line, product }) => (
                 <li
-                  key={line.productId}
+                  key={`${line.productId}-${line.size ?? 'unspecified'}`}
                   className="flex gap-4 rounded-3xl border border-ink/5 bg-white p-4 shadow-soft sm:p-5"
                 >
                   <Link
@@ -189,11 +189,14 @@ export default function Cart() {
                         <p className="mt-1 text-sm font-semibold text-ink/70">
                           {priceLabel(product.price)}
                         </p>
+                        <p className="mt-1 text-xs font-semibold text-accent">
+                          {line.size ?? 'Size to be confirmed'}
+                        </p>
                       </div>
                       <button
                         type="button"
-                        onClick={() => remove(product.id)}
-                        aria-label={`Remove ${product.name} from cart`}
+                        onClick={() => remove(product.id, line.size)}
+                        aria-label={`Remove ${product.name} ${line.size ?? ''} from cart`}
                         className="grid size-9 shrink-0 place-items-center rounded-full text-ink/35 transition-colors hover:bg-flame/10 hover:text-flame"
                       >
                         <Trash2 className="size-4" aria-hidden />
@@ -204,7 +207,7 @@ export default function Cart() {
                       <QuantityStepper
                         quantity={line.quantity}
                         label={product.name}
-                        onChange={(quantity) => setQuantity(product.id, quantity)}
+                        onChange={(quantity) => setQuantity(product.id, quantity, line.size)}
                       />
                       <p className="text-xs text-ink/40">
                         {product.price === 0

@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { brands, products } from '@/data/products'
+import { BREAD_SIZES, brands, products, type BreadSize } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { priceLabel } from '@/lib/format'
 import { useBakeryCartStore } from '@/store/cart'
@@ -33,11 +33,13 @@ export default function ProductDetail() {
   })
 
   const [quantity, setQuantity] = useState(1)
+  const [size, setSize] = useState<BreadSize | undefined>()
   const add = useBakeryCartStore((state) => state.add)
   const showToast = useUIStore((state) => state.showToast)
 
   useEffect(() => {
     setQuantity(1)
+    setSize(undefined)
   }, [slug])
 
   if (!product) {
@@ -78,16 +80,22 @@ export default function ProductDetail() {
   ].slice(0, 3)
 
   const handleAdd = () => {
-    add(product.id, quantity)
+    if (!size) {
+      showToast({ title: 'Choose a size', description: 'Select a bread size before adding.' })
+      return
+    }
+    add(product.id, quantity, size)
     showToast({
       title: 'Added to cart',
-      description: `${quantity} × ${product.name}`,
+      description: `${quantity} × ${product.name} (${size})`,
     })
   }
 
-  const waHref = bakeryWaLink(
-    `I would like to order:\n- ${product.name} x${quantity}\n\nPlease confirm availability, pack sizes and pricing.`,
-  )
+  const waHref = size
+    ? bakeryWaLink(
+        `I would like to order:\n- ${product.name} (${size}) x${quantity}\n\nPlease confirm availability and pricing.`,
+      )
+    : null
   const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
 
   return (
@@ -196,6 +204,45 @@ export default function ProductDetail() {
               )}
             </div>
 
+            <div className="mt-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-ink/70">
+                  Choose a size <span className="text-flame">*</span>
+                </p>
+                {!size && (
+                  <p className="text-xs text-flame">Please select a size to order.</p>
+                )}
+              </div>
+              <div
+                role="radiogroup"
+                aria-label="Bread size"
+                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
+                {BREAD_SIZES.map((option) => {
+                  const active = size === option
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setSize(option)}
+                      className={`min-h-11 rounded-xl border px-3 text-sm font-semibold transition-colors ${
+                        active
+                          ? 'border-accent bg-accent text-white'
+                          : 'border-ink/10 bg-white text-ink/60 hover:border-accent/40 hover:text-ink'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-ink/45">
+                Prices are confirmed for the selected size when you order.
+              </p>
+            </div>
+
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="inline-flex h-14 shrink-0 items-center rounded-full border border-ink/10 bg-white">
                 <button
@@ -220,13 +267,13 @@ export default function ProductDetail() {
                   <Plus className="size-4" aria-hidden />
                 </button>
               </div>
-              <Button size="lg" onClick={handleAdd} className="flex-1">
+              <Button size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
-                {product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
+                {!size ? 'Select a size' : product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
               </Button>
             </div>
 
-            {waHref && (
+            {waHref ? (
               <ButtonAnchor
                 href={waHref}
                 target="_blank"
@@ -238,6 +285,10 @@ export default function ProductDetail() {
                 <MessageCircle className="size-4" aria-hidden />
               Order this on WhatsApp
             </ButtonAnchor>
+            ) : (
+              <p className="mt-3 text-center text-xs text-ink/45">
+                Select a size to order this on WhatsApp.
+              </p>
             )}
 
             <ul className="mt-7 space-y-3 border-t border-ink/5 pt-6 text-sm text-ink/60">
@@ -251,7 +302,7 @@ export default function ProductDetail() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                Availability, pack sizes and pricing confirmed on WhatsApp
+                Availability and pricing confirmed on WhatsApp
               </li>
             </ul>
           </div>

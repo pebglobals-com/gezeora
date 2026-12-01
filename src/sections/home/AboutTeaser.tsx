@@ -64,8 +64,8 @@ export function AboutTeaser() {
             >
               <p>
                 {bakery.name} is part of Gezeora Commercial Enterprises Nigeria, a food
-                producer based in Warri, Delta State. We bake bread and biscuits under
-                four brands — Big Dad, D-Boss, Gezeora and 12 Hours.
+                producer based in Warri, Delta State. We bake bread under four brands —
+                Big Dad, D-Boss, Gezeora and 12 Hours.
               </p>
               <p>
                 Our mission is to use innovative resources in producing healthy food

@@ -19,7 +19,7 @@ export function FeaturedProducts() {
               <span className="text-gradient">ready for your table.</span>
             </>
           }
-          description="A closer look at some of the breads and biscuits we bake in Warri."
+          description="A closer look at the Big Dad, D-Boss, Gezeora and 12 Hours breads we bake in Warri."
           action={
             <ButtonLink to={bakeryHref('/shop')} variant="secondary">
               View all products

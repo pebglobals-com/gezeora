@@ -42,8 +42,8 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-landscape',
-    alt: '12 hours Rich Tea bread pack',
-    caption: '12 hours Rich Tea pack',
+    alt: '12 Hours bread pack',
+    caption: '12 Hours bread pack',
   },
   {
     image: 'gallery/colorful-bread-crates-closeup',
@@ -82,13 +82,13 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-loaf-portrait',
-    alt: '12 hours Rich Tea bread loaf',
-    caption: '12 hours Rich Tea',
+    alt: '12 Hours bread loaf',
+    caption: '12 Hours bread loaf',
   },
   {
     image: 'products/12-hours-rich-tea/twelve-hours-rich-tea-two-pack',
-    alt: 'Two stacked 12 hours Rich Tea loaves',
-    caption: 'Two Rich Tea loaves',
+    alt: 'Two stacked 12 Hours bread loaves',
+    caption: 'Two 12 Hours loaves',
   },
   {
     image: 'products/whole-wheat/gezeora-whole-wheat-bread-landscape',
@@ -157,8 +157,8 @@ export const galleryImages: GalleryImage[] = [
   },
   {
     image: 'gallery/twelve-hours-rich-tea-loaf-alt',
-    alt: '12 hours Rich Tea bread loaf',
-    caption: 'Rich Tea loaf',
+    alt: '12 Hours bread loaf',
+    caption: '12 Hours loaf',
   },
   {
     image: 'gallery/big-dad-sliced-bread-no-badge',

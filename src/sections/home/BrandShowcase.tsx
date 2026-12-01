@@ -19,7 +19,7 @@ export function BrandShowcase() {
               Four names. <span className="text-gradient">One standard.</span>
             </>
           }
-          description="Big Dad, D-Boss, Gezeora and 12 Hours — a family of breads and biscuits baked with the same care in Warri."
+          description="Big Dad, D-Boss, Gezeora and 12 Hours — a family of breads baked with the same care in Warri."
           action={
             <ButtonLink to={bakeryHref('/shop')} variant="secondary">
               View all products
@@ -37,7 +37,7 @@ export function BrandShowcase() {
         >
           <SmartImage
             imageKey="hero/bread-brand-collection-banner"
-            alt="Big Dad, D-Boss, Gezeora and 12 hours bread range"
+            alt="Big Dad, D-Boss, Gezeora and 12 Hours bread range"
             sizes="(min-width: 1240px) 1240px, 100vw"
             className="h-auto w-full"
           />
@@ -45,7 +45,7 @@ export function BrandShowcase() {
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-700">
               The full range
             </p>
-            <p className="text-xs text-ink/55">Breads and biscuits, baked in Warri</p>
+            <p className="text-xs text-ink/55">Breads, baked in Warri</p>
           </div>
         </motion.div>
 

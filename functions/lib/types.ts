@@ -4,6 +4,7 @@ export interface Env {
   RESEND_API_KEY?: string
   NOTIFICATION_EMAIL?: string
   PAYSTACK_SECRET_KEY?: string
+  ADMIN_TOKEN?: string
 }
 
 export interface Context {

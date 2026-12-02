@@ -6,6 +6,7 @@ import { email as validEmail, phone as validPhone, quantity as validQuantity, re
 import { fail, json, type Context } from '../lib/types'
 
 const productPrices = new Map(products.map((product) => [product.id, product.price]))
+const productNames = new Map(products.map((product) => [product.id, product.name]))
 
 interface ItemLine {
   productId: string
@@ -100,10 +101,12 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   let subject = 'New enquiry'
   let notification = ''
   let confirmedPaid = false
+  let orderItems: ItemLine[] = []
 
   if (type === 'bakery-order') {
     const items = parseItems(body.items)
     if (!items) return fail('Order items are invalid.')
+    orderItems = items
     prefix = slug === 'big-dad-bakery-warri' ? 'BDW' : 'BDX'
     const paid = body.paid === true
     const paymentReference = validText(body.paymentReference, 100)
@@ -184,6 +187,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     .all()
   const total = Number((countResult.results?.[0] as { total?: number } | undefined)?.total ?? 0)
   const reference = makeReference(prefix, total + 1)
+  const createdAt = new Date().toISOString()
 
   await env.DB.prepare(
     'INSERT INTO orders (reference, type, business, customer_name, phone, email, data, paid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -197,9 +201,33 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       customerEmail,
       JSON.stringify(body),
       confirmedPaid ? 1 : 0,
-      new Date().toISOString(),
+      createdAt,
     )
     .run()
+
+  try {
+    const statements = orderItems.map((item) =>
+      env.DB.prepare(
+        'INSERT INTO order_items (order_reference, product_id, product_name, size_label, quantity, unit_price_kobo, confirmed) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      ).bind(
+        reference,
+        item.productId,
+        productNames.get(item.productId) ?? item.productId,
+        item.size ?? 'Size to be confirmed',
+        item.quantity,
+        0,
+        0,
+      ),
+    )
+    statements.push(
+      env.DB.prepare(
+        'INSERT INTO order_admin (order_reference, status, note, updated_at) VALUES (?, ?, ?, ?)',
+      ).bind(reference, 'new', null, createdAt),
+    )
+    await env.DB.batch(statements)
+  } catch (error) {
+    console.error('Could not initialise admin order records.', error)
+  }
 
   let notified = false
   const provider = getEmailProvider(env.RESEND_API_KEY)

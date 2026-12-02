@@ -19,6 +19,7 @@ const Contact = lazy(() => import('@/pages/Contact'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
+const AdminOrders = lazy(() => import('@/pages/admin/AdminOrders'))
 
 const BakeryHome = lazy(() => import('@/pages/bakery/BakeryHome'))
 const BakeryGallery = lazy(() => import('@/pages/bakery/Gallery'))
@@ -102,6 +103,9 @@ export default function App() {
       >
         <Suspense fallback={<PageFallback />}>
           <Routes>
+            <Route path="admin" element={<Navigate to="/admin/orders" replace />} />
+            <Route path="admin/orders" element={<AdminOrders />} />
+
             <Route element={<GroupLayout />}>
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />

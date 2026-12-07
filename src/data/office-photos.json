@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Modern Commercial Compound Street Scene",
+    "src": "/office/modern-commercial-compound-street-scene-1448.webp",
+    "srcSet": "/office/modern-commercial-compound-street-scene-640.webp 640w, /office/modern-commercial-compound-street-scene-1200.webp 1200w, /office/modern-commercial-compound-street-scene-1448.webp 1448w",
+    "width": 1448,
+    "height": 1086,
+    "alt": "Gezeora office exterior"
+  },
+  {
+    "name": "Modern Industrial Compound with Open Entrance",
+    "src": "/office/modern-industrial-compound-with-open-entrance-1672.webp",
+    "srcSet": "/office/modern-industrial-compound-with-open-entrance-640.webp 640w, /office/modern-industrial-compound-with-open-entrance-1200.webp 1200w, /office/modern-industrial-compound-with-open-entrance-1600.webp 1600w, /office/modern-industrial-compound-with-open-entrance-1672.webp 1672w",
+    "width": 1672,
+    "height": 941,
+    "alt": "Gezeora office exterior"
+  },
+  {
+    "name": "Modern Office Building with Sandbag Guard Post",
+    "src": "/office/modern-office-building-with-sandbag-guard-post-1448.webp",
+    "srcSet": "/office/modern-office-building-with-sandbag-guard-post-640.webp 640w, /office/modern-office-building-with-sandbag-guard-post-1200.webp 1200w, /office/modern-office-building-with-sandbag-guard-post-1448.webp 1448w",
+    "width": 1448,
+    "height": 1086,
+    "alt": "Gezeora office exterior"
+  },
+  {
+    "name": "Modern Office Building with Sandbag Sentry Post",
+    "src": "/office/modern-office-building-with-sandbag-sentry-post-1448.webp",
+    "srcSet": "/office/modern-office-building-with-sandbag-sentry-post-640.webp 640w, /office/modern-office-building-with-sandbag-sentry-post-1200.webp 1200w, /office/modern-office-building-with-sandbag-sentry-post-1448.webp 1448w",
+    "width": 1448,
+    "height": 1086,
+    "alt": "Gezeora office exterior"
+  },
+  {
+    "name": "Restored Grey-Blue Building Facade",
+    "src": "/office/restored-grey-blue-building-facade-1448.webp",
+    "srcSet": "/office/restored-grey-blue-building-facade-640.webp 640w, /office/restored-grey-blue-building-facade-1200.webp 1200w, /office/restored-grey-blue-building-facade-1448.webp 1448w",
+    "width": 1448,
+    "height": 1086,
+    "alt": "Gezeora office exterior"
+  }
+]

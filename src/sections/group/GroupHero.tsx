@@ -5,7 +5,7 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { businesses } from '@/data/businesses'
 import { group } from '@/data/group'
 import { easeOut, fadeUp, stagger } from '@/lib/motion'
-import { OfficeShowcase } from './OfficeShowcase'
+import { OfficeGallery } from './OfficeGallery'
 
 export function GroupHero() {
   const { scrollY } = useScroll()
@@ -96,7 +96,7 @@ export function GroupHero() {
           style={{ y: collageY }}
           className="relative"
         >
-          <OfficeShowcase />
+          <OfficeGallery />
         </motion.div>
       </div>
     </section>

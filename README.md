@@ -30,6 +30,7 @@ npm run optimize-images
 ## Where to edit content
 
 - **All six businesses**: `src/data/businesses.ts`. Unknown values stay `null`; the UI hides them or uses an honest fallback. Add real photos for a business in `public/images/<business-slug>/`; the next build picks them up through `src/data/business-photos.json` with no code changes.
+- **Group homepage office gallery**: drop office exterior photos into the repo-root `office/` folder. `npm run dev` / `npm run build` optimizes them into `public/office/` and updates the rotating hero gallery automatically.
 - **Group facts** (mission, vision, culture, values, contact): `src/data/group.ts`.
 - **Bakery products**: `src/data/products.ts`. `price: 0` renders "Price on request" and becomes an enquiry line only; card payment is blocked for such items.
 - **Rice products**: `src/data/rice-products.ts`. Only entries with `confirmed: true` are published. The file is intentionally empty until real, verified products exist.

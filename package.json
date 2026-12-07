@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Gezeora Commercial Enterprises Nigeria — premium bakery website and online ordering.",
   "scripts": {
+    "predev": "node scripts/generate-image-manifest.mjs",
     "dev": "vite",
     "prebuild": "node scripts/generate-image-manifest.mjs && node scripts/check-text.mjs",
     "build": "tsc --noEmit && vite build",

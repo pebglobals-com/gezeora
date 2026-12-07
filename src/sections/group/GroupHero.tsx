@@ -5,24 +5,7 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { businesses } from '@/data/businesses'
 import { group } from '@/data/group'
 import { easeOut, fadeUp, stagger } from '@/lib/motion'
-
-const collage = [
-  {
-    key: 'hero/colorful-bakery-crates-display',
-    alt: 'Colorful bakery crates filled with bread',
-    className: 'col-span-7 row-span-2',
-  },
-  {
-    key: 'hero/big-dad-dboss-bread-display',
-    alt: 'Display of Big Dad and D-Boss bread packs',
-    className: 'col-span-5',
-  },
-  {
-    key: 'products/collection/big-dad-bread-package-collection',
-    alt: 'Assortment of Gezeora bakery bread packs',
-    className: 'col-span-5',
-  },
-]
+import { OfficeShowcase } from './OfficeShowcase'
 
 export function GroupHero() {
   const { scrollY } = useScroll()
@@ -113,39 +96,7 @@ export function GroupHero() {
           style={{ y: collageY }}
           className="relative"
         >
-          <div className="grid h-[22rem] grid-cols-12 grid-rows-2 gap-3 sm:h-[30rem] lg:h-[34rem]">
-            {collage.map((item, index) => (
-              <motion.div
-                key={item.key}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: easeOut, delay: 0.25 + index * 0.12 }}
-                className={`overflow-hidden rounded-[1.75rem] border border-white/80 bg-white shadow-lifted ${item.className} ${
-                  index === 2 ? 'animate-float-slow motion-reduce:animate-none' : ''
-                }`}
-              >
-                <SmartImage
-                  imageKey={item.key}
-                  alt={item.alt}
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="size-full object-cover"
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: easeOut, delay: 0.7 }}
-            className="absolute -bottom-5 -left-2 hidden rounded-2xl border border-white/80 bg-white/95 p-4 shadow-lifted backdrop-blur sm:block"
-          >
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
-              Our culture
-            </p>
-            <p className="mt-1 font-display text-lg font-semibold text-ink">{group.culture}</p>
-          </motion.div>
-
+          <OfficeShowcase />
         </motion.div>
       </div>
     </section>

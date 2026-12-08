@@ -812,5 +812,446 @@
         "src": "/images/opt/products/whole-wheat/gezeora-whole-wheat-bread-portrait-941.webp"
       }
     ]
+  },
+  "rice-depot-warri/brands/african-king-nigerian-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/african-king-nigerian-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/african-king-nigerian-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/african-king-nigerian-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/amarava-nigerian-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/amarava-nigerian-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/amarava-nigerian-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/amarava-nigerian-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/ando-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/ando-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/ando-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/ando-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/bua-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/bua-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/bua-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/bua-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/dabo-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/dabo-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/dabo-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/dabo-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/fal-gold-nigerian-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/fal-gold-nigerian-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/fal-gold-nigerian-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/fal-gold-nigerian-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/golden-harvest-xtra-long-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/golden-harvest-xtra-long-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/golden-harvest-xtra-long-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/golden-harvest-xtra-long-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/hulhulde-golden-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/hulhulde-golden-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/hulhulde-golden-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/hulhulde-golden-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/jina-gold-premium-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/jina-gold-premium-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/jina-gold-premium-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/jina-gold-premium-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/kiaras-borgu-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/kiaras-borgu-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/kiaras-borgu-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/kiaras-borgu-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/kwik-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/kwik-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/kwik-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/kwik-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/mango-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/mango-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/mango-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/mango-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/ogarice-nigerian-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/ogarice-nigerian-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/ogarice-nigerian-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/ogarice-nigerian-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/pretty-lady-premium-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/pretty-lady-premium-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/pretty-lady-premium-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/pretty-lady-premium-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/sunvalley-parboiled-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/sunvalley-parboiled-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/sunvalley-parboiled-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/sunvalley-parboiled-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/white-pearl-nigerian-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/white-pearl-nigerian-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/white-pearl-nigerian-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/white-pearl-nigerian-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/brands/wow-king-of-rice": {
+    "width": 1086,
+    "height": 1448,
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "src": "/images/opt/rice-depot-warri/brands/wow-king-of-rice-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1280,
+        "src": "/images/opt/rice-depot-warri/brands/wow-king-of-rice-960.webp"
+      },
+      {
+        "w": 1086,
+        "h": 1448,
+        "src": "/images/opt/rice-depot-warri/brands/wow-king-of-rice-1086.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/warehouse/warehouse-four-panels": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "w": 480,
+        "h": 360,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-four-panels-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 720,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-four-panels-960.webp"
+      },
+      {
+        "w": 1448,
+        "h": 1086,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-four-panels-1448.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/warehouse/warehouse-maya-stockpile": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "w": 480,
+        "h": 360,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-maya-stockpile-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 720,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-maya-stockpile-960.webp"
+      },
+      {
+        "w": 1448,
+        "h": 1086,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-maya-stockpile-1448.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/warehouse/warehouse-organized-stacks": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "w": 480,
+        "h": 360,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-organized-stacks-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 720,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-organized-stacks-960.webp"
+      },
+      {
+        "w": 1448,
+        "h": 1086,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-organized-stacks-1448.webp"
+      }
+    ]
+  },
+  "rice-depot-warri/warehouse/warehouse-towering-aisle": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "w": 480,
+        "h": 360,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-towering-aisle-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 720,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-towering-aisle-960.webp"
+      },
+      {
+        "w": 1448,
+        "h": 1086,
+        "src": "/images/opt/rice-depot-warri/warehouse/warehouse-towering-aisle-1448.webp"
+      }
+    ]
   }
 }

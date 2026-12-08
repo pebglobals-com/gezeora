@@ -138,7 +138,11 @@ export const businesses: Business[] = [
       'Quote and order enquiries',
       'Collection or delivery by arrangement',
     ],
-    images: { folder: 'rice-wholesale-warri', keys: [], alt: '' },
+    images: {
+      folder: 'rice-wholesale-warri',
+      keys: ['rice-depot-warri/warehouse/warehouse-towering-aisle'],
+      alt: 'Rice bags stacked inside the Gezeora rice depot warehouse in Warri',
+    },
     hasOnlineStore: false,
     status: 'live',
     rating: null,

@@ -4,6 +4,7 @@ import {
   formatPhone,
   mapDirectionsHref,
   mapEmbedSrc,
+  mapSatelliteEmbedSrc,
   telHref,
   waHref,
   type Business,
@@ -15,16 +16,18 @@ const labelClass = 'text-[10px] font-bold uppercase tracking-[0.16em] text-ink/4
 export function BusinessContactDetails({
   business,
   showMissingNote = false,
+  satelliteMap = false,
 }: {
   business: Business
   showMissingNote?: boolean
+  satelliteMap?: boolean
 }) {
   const phoneHref = telHref(business)
   const wa = waHref(business)
   const phone = formatPhone(business.contact.phone)
   const whatsapp = formatPhone(business.contact.whatsapp)
   const directions = mapDirectionsHref(business)
-  const embed = mapEmbedSrc(business)
+  const embed = satelliteMap ? mapSatelliteEmbedSrc(business) : mapEmbedSrc(business)
   const lines = addressLines(business)
   const hasAny =
     lines.length > 0 ||
@@ -134,7 +137,7 @@ export function BusinessContactDetails({
         <div className="mt-6 overflow-hidden rounded-2xl border border-ink/5">
           <iframe
             src={embed}
-            title={`Map showing ${business.name}`}
+            title={`${satelliteMap ? 'Satellite map' : 'Map'} showing ${business.name}`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-72 w-full border-0 grayscale-[0.2]"

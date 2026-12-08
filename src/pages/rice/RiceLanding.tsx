@@ -3,7 +3,6 @@ import { AnimatePresence } from 'framer-motion'
 import { ArrowRight, ClipboardList, Handshake, Maximize2, MessageCircle, PackageCheck, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
-import { DesignedVisual } from '@/components/ui/DesignedVisual'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -88,11 +87,19 @@ export function RiceLanding({ business }: { business: Business }) {
 
             <Reveal delay={0.1}>
               <div className="relative">
-                <DesignedVisual
-                  business={business}
-                  className="aspect-[4/3] w-full rounded-[2rem] shadow-lifted"
-                  label="Rice wholesale"
-                />
+                <div className="relative overflow-hidden rounded-[2rem] shadow-lifted">
+                  <SmartImage
+                    imageKey="rice-depot-warri/warehouse/warehouse-towering-aisle"
+                    alt="Cross-section of towering rice bag stacks inside the Gezeora rice depot warehouse in Warri"
+                    priority
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent"
+                  />
+                </div>
                 <div className="absolute -bottom-5 left-5 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-lifted backdrop-blur">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
                     Part of Gezeora

@@ -29,7 +29,7 @@ export function RiceContact({ business }: { business: Business }) {
       <section className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <BusinessContactDetails business={business} showMissingNote />
+            <BusinessContactDetails business={business} showMissingNote satelliteMap />
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink to={riceHref(business, '/request-quote')} size="lg">
                 Request a quote

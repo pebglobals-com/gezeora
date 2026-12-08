@@ -42,6 +42,9 @@ const bakeryAddress =
   '23 Gbiaye Street (Gbaiye Road, off Marine Gate), Warri 332104, Delta State, Nigeria'
 const bakeryNumber = '2348062222996'
 const bakeryHours = 'Monday to Sunday, 8:00 AM to 6:00 PM'
+const riceDepotWarriAddress =
+  'Warri/Sapele Road by 2nd Marine Gate Opp Ogbe Primary School Warri Delta State Nigeria'
+const riceDepotWarriNumber = '2347043010485'
 
 const emptyContact: BusinessContact = {
   address: null,
@@ -123,7 +126,13 @@ export const businesses: Business[] = [
     pillar: 'trading',
     accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
     icon: 'rice',
-    contact: { ...emptyContact },
+    contact: {
+      address: riceDepotWarriAddress,
+      phone: riceDepotWarriNumber,
+      whatsapp: riceDepotWarriNumber,
+      hours: null,
+      email: null,
+    },
     services: [
       'Rice sales',
       'Quote and order enquiries',
@@ -268,4 +277,11 @@ export function mapEmbedSrc(business: Business): string | null {
   return `https://www.google.com/maps?q=${encodeURIComponent(
     business.contact.address,
   )}&output=embed`
+}
+
+export function mapSatelliteEmbedSrc(business: Business): string | null {
+  if (!business.contact.address) return null
+  return `https://www.google.com/maps?q=${encodeURIComponent(
+    business.contact.address,
+  )}&t=k&z=17&output=embed`
 }

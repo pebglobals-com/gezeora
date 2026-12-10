@@ -14,6 +14,7 @@ import {
   type BusinessCategory,
   type BusinessCity,
 } from '@/data/businesses'
+import { showIllustrativeLabels, stockPhotos } from '@/data/stock-photos'
 import { easeOut } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -103,16 +104,46 @@ export function BusinessShowcase() {
                 )}
               >
                 <div className="relative">
-                  <DesignedVisual
-                    business={business}
-                    className={cn(
-                      'w-full',
-                      index === 0 && sector === 'All' && city === 'All'
-                        ? 'aspect-[21/9]'
-                        : 'aspect-[16/10]',
-                    )}
-                    label={business.category}
-                  />
+                  {stockPhotos[business.slug] ? (
+                    <div
+                      className={cn(
+                        'relative overflow-hidden bg-ink',
+                        index === 0 && sector === 'All' && city === 'All'
+                          ? 'aspect-[21/9]'
+                          : 'aspect-[16/10]',
+                      )}
+                    >
+                      <img
+                        src={stockPhotos[business.slug].src}
+                        alt={stockPhotos[business.slug].alt}
+                        width={stockPhotos[business.slug].width}
+                        height={stockPhotos[business.slug].height}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover"
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"
+                      />
+                      {showIllustrativeLabels && (
+                        <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-ink/70 backdrop-blur">
+                          Illustrative image
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <DesignedVisual
+                      business={business}
+                      className={cn(
+                        'w-full',
+                        index === 0 && sector === 'All' && city === 'All'
+                          ? 'aspect-[21/9]'
+                          : 'aspect-[16/10]',
+                      )}
+                      label={business.category}
+                    />
+                  )}
                   <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink backdrop-blur">
                     {business.status === 'live' ? 'Live now' : 'Coming Soon'}
                   </span>

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const imagesDir = path.join(root, 'public', 'images')
 const output = path.join(root, 'src', 'data', 'business-photos.json')
-const reserved = new Set(['favicon', 'gallery', 'hero', 'logo', 'og', 'opt', 'products', 'production', 'rice-depot-warri', 'unsorted'])
+const reserved = new Set(['favicon', 'gallery', 'hero', 'logo', 'og', 'opt', 'placeholders', 'products', 'production', 'rice-depot-warri', 'unsorted'])
 const extensions = /\.(png|jpe?g|webp|avif)$/i
 
 const manifest = {}

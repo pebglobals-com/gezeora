@@ -16,7 +16,7 @@ export function IntroSection() {
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
               ['Six', 'businesses'],
-              ['Two', 'cities'],
+              ['Nationwide', 'coverage'],
               ['Four', 'sectors'],
             ].map(([number, label]) => (
               <div key={label} className="rounded-2xl border border-ink/5 bg-mist/70 p-4">

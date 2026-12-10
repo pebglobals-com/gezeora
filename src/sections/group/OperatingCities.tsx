@@ -112,8 +112,8 @@ export function OperatingCities() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Where we operate"
-          title="Warri and Port Harcourt."
-          description="Our businesses are spread across two Nigerian cities, with more locations planned."
+          title="Nationwide coverage."
+          description="Our businesses serve customers across Nigeria, with more locations being added."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <Reveal>

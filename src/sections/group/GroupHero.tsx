@@ -37,7 +37,7 @@ export function GroupHero() {
           </motion.div>
 
           <motion.p variants={fadeUp} className="eyebrow mt-8">
-            Warri · Port Harcourt
+            Nationwide coverage
           </motion.p>
           <motion.h1
             variants={fadeUp}
@@ -45,7 +45,9 @@ export function GroupHero() {
           >
             One group.
             <br />
-            Two cities.
+            <span className="whitespace-nowrap text-[0.83em] leading-[1.169]">
+              Nationwide coverage.
+            </span>
             <br />
             <span className="text-gradient">Quality in everything.</span>
           </motion.h1>
@@ -53,8 +55,7 @@ export function GroupHero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-ink/60 sm:text-lg"
           >
-            {group.shortDescription} Across our six businesses, we serve customers in Warri and Port
-            Harcourt.
+            {group.shortDescription} Across our six businesses, we serve customers nationwide.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -80,7 +81,7 @@ export function GroupHero() {
             </span>
             <span className="inline-flex items-center gap-2">
               <MapPin className="size-4 text-accent" aria-hidden />
-              Warri and Port Harcourt
+              Nationwide coverage
             </span>
             <ButtonLink to="/contact" variant="ghost" size="sm">
               Contact details

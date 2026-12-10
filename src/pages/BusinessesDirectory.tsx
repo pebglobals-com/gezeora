@@ -48,7 +48,7 @@ export default function BusinessesDirectory() {
       <PageHero
         eyebrow="Our businesses"
         title="The full Gezeora directory."
-        description="Six businesses, four sectors, two cities. Filter to find the right one for you."
+        description="Six businesses, four sectors, nationwide coverage. Filter to find the right one for you."
         crumbs={[{ label: 'Our businesses' }]}
       />
 

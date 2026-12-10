@@ -62,6 +62,10 @@ export function organizationJsonLd() {
     description: group.natureOfBusiness,
     url: '/',
     logo: '/images/logo/gezeora-logo-primary.png',
+    areaServed: {
+      '@type': 'Country',
+      name: 'Nigeria',
+    },
     subOrganization: businesses.map((business) => ({
       '@type': 'Organization',
       name: business.name,

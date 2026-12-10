@@ -14,7 +14,7 @@ import { WhySection } from '@/sections/group/WhySection'
 
 export default function Home() {
   useSeo({
-    title: 'Gezeora Commercial Enterprises Nigeria — Six businesses, two cities',
+    title: 'Gezeora Commercial Enterprises Nigeria — Six businesses, nationwide coverage',
     description: group.metaDescription,
   })
 

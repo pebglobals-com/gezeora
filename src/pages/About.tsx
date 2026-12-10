@@ -124,7 +124,7 @@ export default function About() {
       <PageHero
         eyebrow="About Gezeora"
         title="One company, six businesses."
-        description={`${group.shortDescription} We serve customers across Warri and Port Harcourt.`}
+        description={`${group.shortDescription} We serve customers nationwide.`}
         crumbs={[{ label: 'About' }]}
       >
         {fromBusiness && (

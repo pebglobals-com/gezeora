@@ -105,7 +105,7 @@ function MegaPanel({ onNavigate }: { onNavigate: () => void }) {
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink/5 pt-5">
           <p className="text-xs text-ink/50">
-            Six businesses across Warri and Port Harcourt.
+            Six businesses with nationwide coverage.
           </p>
           <Link
             to="/businesses"

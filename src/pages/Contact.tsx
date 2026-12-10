@@ -19,7 +19,7 @@ export default function Contact() {
 
   useSeo({
     title: `Contact us · ${group.name}`,
-    description: `Find contact details for each ${group.name} business in Warri and Port Harcourt, or send a general enquiry.`,
+    description: `Find contact details for each ${group.name} business across Nigeria, or send a general enquiry.`,
   })
 
   const visible = filter === 'All'

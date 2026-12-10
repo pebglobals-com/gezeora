@@ -2,9 +2,13 @@ import { motion } from 'framer-motion'
 import { Counter } from '@/components/ui/Counter'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
-const stats = [
+type Stat =
+  | { value: number; label: string; detail: string }
+  | { text: string; label: string; detail: string }
+
+const stats: Stat[] = [
   { value: 6, label: 'Businesses', detail: 'Across the Gezeora family' },
-  { value: 2, label: 'Cities', detail: 'Warri and Port Harcourt' },
+  { text: 'Nationwide', label: 'Coverage', detail: 'Serving customers across Nigeria' },
   { value: 4, label: 'Sectors', detail: 'Bakery, rice, fishery, haulage' },
 ]
 
@@ -26,8 +30,14 @@ export function StatsStrip() {
               variants={fadeUp}
               className="text-center sm:border-r sm:border-white/10 sm:last:border-0"
             >
-              <p className="font-display text-[clamp(3.5rem,8vw,5.5rem)] font-semibold leading-none tracking-[-0.04em]">
-                <Counter value={stat.value} />
+              <p
+                className={`font-display font-semibold leading-none tracking-[-0.04em] ${
+                  'value' in stat
+                    ? 'text-[clamp(3.5rem,8vw,5.5rem)]'
+                    : 'text-[clamp(2rem,5vw,3.5rem)]'
+                }`}
+              >
+                {'value' in stat ? <Counter value={stat.value} /> : stat.text}
               </p>
               <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-aqua">
                 {stat.label}

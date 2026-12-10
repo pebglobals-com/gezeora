@@ -1,36 +1,34 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Sprout, Store, Truck, Wheat, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { SmartImage } from '@/components/ui/SmartImage'
 import { businessHref, businesses, type BusinessPillar } from '@/data/businesses'
 import { group } from '@/data/group'
+import { sectionVisuals } from '@/data/section-visuals'
 import { easeOut, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-const pillars: { id: BusinessPillar; title: string; body: string; icon: LucideIcon }[] = [
+const pillars: { id: BusinessPillar; title: string; body: string }[] = [
   {
     id: 'baking',
     title: 'Baking and Confectioneries',
     body: 'Bread and baked products under the Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad brands.',
-    icon: Wheat,
   },
   {
     id: 'trading',
     title: 'Trading',
     body: 'Wholesale trading, including our rice sales depots in Warri and Port Harcourt.',
-    icon: Store,
   },
   {
     id: 'agriculture',
     title: 'Agricultural Products',
     body: 'Agricultural products, including our fishery.',
-    icon: Sprout,
   },
   {
     id: 'services',
     title: 'Services',
     body: 'Haulage and related services.',
-    icon: Truck,
   },
 ]
 
@@ -46,7 +44,7 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {pillars.map((pillar, index) => {
-            const Icon = pillar.icon
+            const visual = sectionVisuals.whatWeDo[pillar.id]
             const related = businesses.filter((business) => business.pillar === pillar.id)
 
             return (
@@ -59,9 +57,24 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                 transition={{ duration: 0.6, ease: easeOut, delay: index * 0.08 }}
                 className="flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-7 shadow-soft transition-shadow hover:shadow-lifted motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-accent/10 text-accent">
-                  <Icon className="size-6" aria-hidden />
-                </span>
+                {visual.kind === 'smartImage' ? (
+                  <SmartImage
+                    imageKey={visual.imageKey}
+                    alt={visual.alt}
+                    sizes={visual.sizes}
+                    className="size-16 rounded-2xl object-cover"
+                  />
+                ) : (
+                  <img
+                    src={visual.src}
+                    alt={visual.alt}
+                    width={visual.width}
+                    height={visual.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-16 rounded-2xl object-cover"
+                  />
+                )}
                 <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-ink">
                   {pillar.title}
                 </h3>

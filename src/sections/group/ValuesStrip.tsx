@@ -1,17 +1,11 @@
-import { Lightbulb, ShieldCheck, Sparkles, Heart, Users, ArrowRight, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ButtonLink } from '@/components/ui/Button'
-import { values, type ValueIconName } from '@/data/group'
+import { values } from '@/data/group'
+import { sectionVisuals } from '@/data/section-visuals'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
-
-const icons: Record<ValueIconName, LucideIcon> = {
-  shield: ShieldCheck,
-  lightbulb: Lightbulb,
-  sparkles: Sparkles,
-  heart: Heart,
-  users: Users,
-}
+import { cn } from '@/lib/utils'
 
 export function ValuesStrip() {
   return (
@@ -37,22 +31,22 @@ export function ValuesStrip() {
           viewport={viewportOnce}
           className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
         >
-          {values.map((value) => {
-            const Icon = icons[value.icon]
-            return (
-              <motion.li
-                key={value.title}
-                variants={fadeUp}
-                className="group rounded-2xl border border-ink/5 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <span className="grid size-10 place-items-center rounded-xl bg-accent/10 text-accent">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-display text-base font-semibold text-ink">{value.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink/55">{value.meaning}</p>
-              </motion.li>
-            )
-          })}
+          {values.map((value, index) => (
+            <motion.li
+              key={value.title}
+              variants={fadeUp}
+              className={cn(
+                'group rounded-2xl border border-ink/5 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                sectionVisuals.values.borderClassName,
+              )}
+            >
+              <span className="text-[11px] font-semibold text-accent">
+                {sectionVisuals.values.numberedLabels[index]}
+              </span>
+              <h3 className="mt-4 font-display text-base font-semibold text-ink">{value.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink/55">{value.meaning}</p>
+            </motion.li>
+          ))}
         </motion.ul>
 
         <Link

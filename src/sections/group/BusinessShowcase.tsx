@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { BusinessIconMark } from '@/components/ui/BusinessIcon'
 import { ButtonLink } from '@/components/ui/Button'
 import { DesignedVisual } from '@/components/ui/DesignedVisual'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -14,6 +13,7 @@ import {
   type BusinessCategory,
   type BusinessCity,
 } from '@/data/businesses'
+import { sectionVisuals } from '@/data/section-visuals'
 import { showIllustrativeLabels, stockPhotos } from '@/data/stock-photos'
 import { easeOut } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -151,7 +151,9 @@ export function BusinessShowcase() {
 
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-xs font-semibold text-accent">
-                    <BusinessIconMark name={business.icon} className="size-4" />
+                    {sectionVisuals.businessCards.categoryReplacement === 'dot' && (
+                      <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+                    )}
                     {business.category}
                     {business.city && (
                       <span className="inline-flex items-center gap-1 text-ink/45">

@@ -1,30 +1,14 @@
 import { motion } from 'framer-motion'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Heart,
-  Lightbulb,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
-import { group, values, type ValueIconName } from '@/data/group'
+import { group, values } from '@/data/group'
+import { sectionVisuals } from '@/data/section-visuals'
 import { getBusiness, businessHref } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
-
-const icons: Record<ValueIconName, LucideIcon> = {
-  shield: ShieldCheck,
-  lightbulb: Lightbulb,
-  sparkles: Sparkles,
-  heart: Heart,
-  users: Users,
-}
 
 export default function Values() {
   useSeo({
@@ -72,13 +56,15 @@ export default function Values() {
         </div>
       </section>
 
-      {values.map((value, index) => {
-        const Icon = icons[value.icon]
-        return (
+      {values.map((value, index) => (
           <section
             key={value.title}
             id={`value-${value.title.toLowerCase().replace(/\s+/g, '-')}`}
-            className={cn('section-y', index % 2 === 0 ? 'bg-mist' : 'bg-white')}
+            className={cn(
+              'section-y',
+              sectionVisuals.values.borderClassName,
+              index % 2 === 0 ? 'bg-mist' : 'bg-white',
+            )}
           >
             <div className="container-x grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
               <motion.div
@@ -92,11 +78,9 @@ export default function Values() {
                   aria-hidden
                   className="font-display text-[clamp(7rem,16vw,12rem)] font-semibold leading-none text-accent/[0.07]"
                 >
-                  0{index + 1}
+                  {sectionVisuals.values.numberedLabels[index]}
                 </span>
-                <div className="relative -mt-10 grid size-28 place-items-center rounded-[2rem] bg-accent text-white shadow-lifted">
-                  <Icon className="size-12" aria-hidden />
-                </div>
+                <span aria-hidden className="block h-0.5 w-10 bg-accent" />
               </motion.div>
 
               <motion.div
@@ -120,8 +104,7 @@ export default function Values() {
               </motion.div>
             </div>
           </section>
-        )
-      })}
+      ))}
 
       <section className="section-y bg-ink text-white">
         <div className="container-x flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">

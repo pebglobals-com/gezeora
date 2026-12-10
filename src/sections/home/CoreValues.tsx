@@ -1,18 +1,12 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Heart, Lightbulb, ShieldCheck, Sparkles, Users, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { bakery } from '@/data/bakery'
-import { coreValues, type ValueIcon } from '@/data/site'
+import { coreValues } from '@/data/site'
+import { sectionVisuals } from '@/data/section-visuals'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
-
-const icons: Record<ValueIcon, LucideIcon> = {
-  shield: ShieldCheck,
-  lightbulb: Lightbulb,
-  sparkles: Sparkles,
-  heart: Heart,
-  users: Users,
-}
+import { cn } from '@/lib/utils'
 
 export function CoreValues() {
   return (
@@ -55,29 +49,26 @@ export function CoreValues() {
           viewport={viewportOnce}
           className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
         >
-          {coreValues.map((value, index) => {
-            const Icon = icons[value.icon]
-            return (
-              <motion.div
-                key={value.title}
-                variants={fadeUp}
-                className="group rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-aqua/30 hover:bg-white/[0.07]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-aqua/10 text-aqua">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="text-[11px] font-semibold text-white/25">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
-                  {value.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{value.line}</p>
-              </motion.div>
-            )
-          })}
+          {coreValues.map((value, index) => (
+            <motion.div
+              key={value.title}
+              variants={fadeUp}
+              className={cn(
+                'group rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-colors duration-300 hover:border-aqua/30 hover:bg-white/[0.07]',
+                sectionVisuals.values.borderClassName,
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-white/25">
+                  {sectionVisuals.values.numberedLabels[index]}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-white">
+                {value.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/55">{value.line}</p>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

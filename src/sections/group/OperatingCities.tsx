@@ -1,4 +1,4 @@
-import { MapPin, ArrowUpRight, Building2 } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -11,6 +11,8 @@ import {
   type BusinessCity,
 } from '@/data/businesses'
 import { bakery } from '@/data/bakery'
+import { officePhotos } from '@/data/office'
+import { sectionVisuals } from '@/data/section-visuals'
 
 function CityCard({ city }: { city: BusinessCity }) {
   const list = businesses.filter((business) => business.city === city)
@@ -18,18 +20,25 @@ function CityCard({ city }: { city: BusinessCity }) {
   const lines = hasAddress ? addressLines(bakery) : []
   const directions = hasAddress ? mapDirectionsHref(bakery) : null
   const embed = hasAddress ? mapEmbedSrc(bakery) : null
+  const warriPhoto = officePhotos[sectionVisuals.locations.warriOfficePhotoIndex]
 
   return (
     <article className="overflow-hidden rounded-[1.75rem] border border-ink/5 bg-white shadow-card">
       <div className="p-7">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-accent/10 text-accent">
-            {hasAddress ? (
-              <MapPin className="size-5" aria-hidden />
-            ) : (
-              <Building2 className="size-5" aria-hidden />
-            )}
-          </span>
+          {hasAddress && warriPhoto && (
+            <img
+              src={warriPhoto.src}
+              srcSet={warriPhoto.srcSet}
+              sizes="44px"
+              alt={sectionVisuals.locations.warriAlt}
+              width={44}
+              height={44}
+              loading="lazy"
+              decoding="async"
+              className="size-11 rounded-2xl object-cover"
+            />
+          )}
           <div>
             <h3 className="font-display text-xl font-semibold text-ink">{city}</h3>
             <p className="text-xs text-ink/50">{list.length} businesses</p>

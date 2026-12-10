@@ -32,44 +32,34 @@ export const trustPoints: { label: string; icon: TrustIcon }[] = [
   { label: 'Based in Warri', icon: 'pin' },
 ]
 
-export type ValueIcon = 'shield' | 'lightbulb' | 'sparkles' | 'heart' | 'users'
-
-export const coreValues: { title: string; icon: ValueIcon; line: string }[] = [
+export const coreValues: { title: string; line: string }[] = [
   {
     title: 'Integrity',
-    icon: 'shield',
     line: 'We do what is right, even when no one is watching.',
   },
   {
     title: 'Innovative',
-    icon: 'lightbulb',
     line: 'We keep improving how we bake, pack and serve.',
   },
   {
     title: 'Cleanliness',
-    icon: 'sparkles',
     line: 'A spotless bakery is where good food begins.',
   },
   {
     title: 'Ownership',
-    icon: 'heart',
     line: 'We treat every loaf and every customer as our own.',
   },
   {
     title: 'Team Work',
-    icon: 'users',
     line: 'We go further together than any of us can alone.',
   },
 ]
 
-export type PillarIcon = 'target' | 'eye' | 'handshake'
-
-export const pillars: { title: string; icon: PillarIcon; body: string }[] = [
-  { title: 'Mission', icon: 'target', body: site.mission },
-  { title: 'Vision', icon: 'eye', body: site.vision },
+export const pillars: { title: string; body: string }[] = [
+  { title: 'Mission', body: site.mission },
+  { title: 'Vision', body: site.vision },
   {
     title: 'Culture',
-    icon: 'handshake',
     body: 'Respect and Quality — the two standards that shape how we work and what we bake.',
   },
 ]

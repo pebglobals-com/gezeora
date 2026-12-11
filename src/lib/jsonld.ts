@@ -60,6 +60,7 @@ export function organizationJsonLd() {
     name: group.name,
     legalName: group.legalName,
     description: group.natureOfBusiness,
+    email: group.email,
     url: '/',
     logo: '/images/logo/gezeora-logo-primary.png',
     areaServed: {

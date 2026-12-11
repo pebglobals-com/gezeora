@@ -9,10 +9,13 @@ function constantTimeEqual(left: string, right: string): boolean {
   return mismatch === 0
 }
 
-export function requireAdmin(request: Request, env: Env): Response | null {
-  const expected = env.ADMIN_TOKEN
+function requireToken(
+  request: Request,
+  expected: string | undefined,
+  notConfiguredMessage: string,
+): Response | null {
   if (!expected) {
-    return fail('Admin access is not configured.', 503)
+    return fail(notConfiguredMessage, 503)
   }
 
   const authorization = request.headers.get('authorization')
@@ -32,4 +35,14 @@ export function requireAdmin(request: Request, env: Env): Response | null {
   }
 
   return null
+}
+
+/** Bakery/group admin. Accepts ONLY ADMIN_TOKEN. Behaviour unchanged. */
+export function requireAdmin(request: Request, env: Env): Response | null {
+  return requireToken(request, env.ADMIN_TOKEN, 'Admin access is not configured.')
+}
+
+/** Rice Depot admin. Accepts ONLY RICE_ADMIN_TOKEN (never ADMIN_TOKEN). */
+export function requireRiceAdmin(request: Request, env: Env): Response | null {
+  return requireToken(request, env.RICE_ADMIN_TOKEN, 'Rice admin access is not configured.')
 }

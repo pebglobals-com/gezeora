@@ -116,6 +116,33 @@
   .eyebrow-light::before {
     @apply bg-aqua/50;
   }
+
+  .eyebrow-gold {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark;
+  }
+
+  .eyebrow-gold::before {
+    content: '';
+    @apply h-px w-6 bg-gold-dark/50;
+  }
+
+  .eyebrow-gold-light {
+    @apply text-gold-light;
+  }
+
+  .eyebrow-gold-light::before {
+    @apply bg-gold-light/50;
+  }
+
+  .gl-group :focus-visible {
+    --tw-ring-color: #b08a3e !important;
+    --tw-ring-offset-color: #f7f0e4 !important;
+    @apply ring-gold ring-offset-ivory;
+  }
+
+  .gl-group ::selection {
+    @apply bg-wine text-ivory;
+  }
 }
 
 @layer utilities {

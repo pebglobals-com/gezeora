@@ -2,9 +2,14 @@ export interface Env {
   DB: D1Database
   TURNSTILE_SECRET_KEY?: string
   RESEND_API_KEY?: string
+  EMAIL_FROM?: string
+  GROUP_NOTIFY_TO?: string
+  BAKERY_NOTIFY_TO?: string
+  RICE_NOTIFY_TO?: string
   NOTIFICATION_EMAIL?: string
   PAYSTACK_SECRET_KEY?: string
   ADMIN_TOKEN?: string
+  RICE_ADMIN_TOKEN?: string
 }
 
 export interface Context {

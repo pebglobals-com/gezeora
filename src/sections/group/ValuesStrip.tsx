@@ -9,16 +9,17 @@ import { cn } from '@/lib/utils'
 
 export function ValuesStrip() {
   return (
-    <section className="section-y overflow-hidden bg-gradient-to-br from-accent/[0.06] via-mist to-aqua/[0.07]">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden bg-wine">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-soft opacity-20" />
+      <div className="container-x relative">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Our values</p>
-            <h2 className="mt-3 max-w-xl text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+            <p className="eyebrow-gold eyebrow-gold-light">Our values</p>
+            <h2 className="mt-3 max-w-xl text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ivory">
               Five values we work by.
             </h2>
           </div>
-          <ButtonLink to="/values" variant="secondary">
+          <ButtonLink to="/values" variant="ivory">
             Read our values
             <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
@@ -36,22 +37,22 @@ export function ValuesStrip() {
               key={value.title}
               variants={fadeUp}
               className={cn(
-                'group rounded-2xl border border-ink/5 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0',
-                sectionVisuals.values.borderClassName,
+                'group rounded-2xl border border-gold/25 bg-wine-800/60 p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                'border-t border-t-gold',
               )}
             >
-              <span className="text-[11px] font-semibold text-accent">
+              <span className="text-[11px] font-semibold text-gold-light">
                 {sectionVisuals.values.numberedLabels[index]}
               </span>
-              <h3 className="mt-4 font-display text-base font-semibold text-ink">{value.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink/55">{value.meaning}</p>
+              <h3 className="mt-4 font-display text-base font-semibold text-ivory">{value.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-ivory/75">{value.meaning}</p>
             </motion.li>
           ))}
         </motion.ul>
 
         <Link
           to="/values"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:underline"
         >
           See what each value means for our customers
           <ArrowRight className="size-4" aria-hidden />

@@ -22,12 +22,12 @@ export default function Home() {
     <>
       <GroupHero />
       <IntroSection />
+      <FeaturedVideo />
       <WhatWeDo />
       <StatsStrip />
       <BusinessShowcase />
       <PillarsSection />
       <ValuesStrip />
-      <FeaturedVideo />
       <OperatingCities />
       <WhySection />
       <EnquirySection />

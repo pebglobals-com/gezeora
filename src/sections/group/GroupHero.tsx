@@ -13,35 +13,35 @@ export function GroupHero() {
   const collageY = useTransform(scrollY, [0, 700], [0, 48])
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-mist via-white to-mist pt-10">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-ivory via-cream to-ivory pt-10">
       <motion.div aria-hidden style={{ y: shapeY }} className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-32 top-10 size-[30rem] rounded-full bg-accent/10 blur-3xl" />
-        <div className="absolute -right-24 top-1/3 size-[26rem] rounded-full bg-aqua/15 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 size-[22rem] rounded-full bg-sun/10 blur-3xl" />
-        <div className="absolute right-[12%] top-[12%] size-24 rotate-12 rounded-3xl border border-accent/10" />
-        <div className="absolute bottom-[18%] left-[8%] size-16 -rotate-12 rounded-2xl border border-sun/25" />
+        <div className="absolute -left-32 top-10 size-[30rem] rounded-full bg-wine/[0.08] blur-3xl" />
+        <div className="absolute -right-24 top-1/3 size-[26rem] rounded-full bg-gold/15 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 size-[22rem] rounded-full bg-wine/[0.05] blur-3xl" />
+        <div className="absolute right-[12%] top-[12%] size-24 rotate-12 rounded-3xl border border-wine/10" />
+        <div className="absolute bottom-[18%] left-[8%] size-16 -rotate-12 rounded-2xl border border-gold/30" />
       </motion.div>
 
       <div className="container-x relative grid w-full items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-20">
         <motion.div variants={stagger} initial="hidden" animate="show">
-          <motion.div variants={fadeUp} className="inline-flex items-center gap-3 rounded-2xl border border-ink/5 bg-white/80 px-3 py-2 shadow-soft backdrop-blur">
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-3 rounded-2xl border border-wine/10 bg-white/70 px-3 py-2 shadow-soft backdrop-blur">
             <SmartImage
               imageKey="logo/gezeora-logo-primary"
               alt="Gezeora"
               sizes="130px"
               className="h-7 w-auto"
             />
-            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/50 sm:inline">
+            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal/50 sm:inline">
               Six businesses · One group
             </span>
           </motion.div>
 
-          <motion.p variants={fadeUp} className="eyebrow mt-8">
+          <motion.p variants={fadeUp} className="eyebrow-gold mt-8">
             Nationwide coverage
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="mt-4 max-w-2xl text-[clamp(2.8rem,5.8vw,5.2rem)] font-semibold leading-[0.97] tracking-[-0.04em] text-ink"
+            className="mt-4 max-w-2xl text-[clamp(2.8rem,5.8vw,5.2rem)] font-semibold leading-[0.97] tracking-[-0.04em] text-charcoal"
           >
             One group.
             <br />
@@ -49,21 +49,21 @@ export function GroupHero() {
               Nationwide coverage.
             </span>
             <br />
-            <span className="text-gradient">Quality in everything.</span>
+            <span className="text-wine">Quality in everything.</span>
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-xl text-base leading-relaxed text-ink/60 sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/65 sm:text-lg"
           >
             {group.shortDescription} Across our six businesses, we serve customers nationwide.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/businesses" size="lg">
+            <ButtonLink to="/businesses" variant="wine" size="lg">
               Explore Our Businesses
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            <ButtonLink to="/contact" variant="secondary" size="lg">
+            <ButtonLink to="/contact" variant="ivory" size="lg">
               <MessageCircle className="size-4" aria-hidden />
               Contact Us
             </ButtonLink>
@@ -71,16 +71,16 @@ export function GroupHero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-ink/60"
+            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-charcoal/65"
           >
             <span className="inline-flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-full bg-accent/10 font-bold text-accent">
+              <span className="grid size-7 place-items-center rounded-full bg-wine/10 font-bold text-wine">
                 {businesses.length}
               </span>
               businesses in the family
             </span>
             <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4 text-accent" aria-hidden />
+              <MapPin className="size-4 text-gold-dark" aria-hidden />
               Nationwide coverage
             </span>
             <ButtonLink to="/contact" variant="ghost" size="sm">

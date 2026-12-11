@@ -39,7 +39,7 @@ export interface Business {
 }
 
 const bakeryAddress =
-  '23 Gbiaye Street (Gbaiye Road, off Marine Gate), Warri 332104, Delta State, Nigeria'
+  '23 Gbiaye Street (Gbiaye Road, off Marine Gate), Warri 332104, Delta State, Nigeria'
 const bakeryNumber = '2348062222996'
 const bakeryHours = 'Monday to Sunday, 8:00 AM to 6:00 PM'
 const riceDepotWarriAddress =
@@ -73,7 +73,7 @@ export const businesses: Business[] = [
       phone: bakeryNumber,
       whatsapp: bakeryNumber,
       hours: bakeryHours,
-      email: null,
+      email: 'warribakery@gezeora.com',
     },
     services: [
       'Bread and baked products',
@@ -131,7 +131,7 @@ export const businesses: Business[] = [
       phone: riceDepotWarriNumber,
       whatsapp: riceDepotWarriNumber,
       hours: null,
-      email: null,
+      email: 'ricedepotwarri@gezeora.com',
     },
     services: [
       'Rice sales',

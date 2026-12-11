@@ -23,7 +23,7 @@ function CityCard({ city }: { city: BusinessCity }) {
   const warriPhoto = officePhotos[sectionVisuals.locations.warriOfficePhotoIndex]
 
   return (
-    <article className="overflow-hidden rounded-[1.75rem] border border-ink/5 bg-white shadow-card">
+    <article className="overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-white shadow-card">
       <div className="p-7">
         <div className="flex items-center gap-3">
           {hasAddress && warriPhoto && (
@@ -40,8 +40,8 @@ function CityCard({ city }: { city: BusinessCity }) {
             />
           )}
           <div>
-            <h3 className="font-display text-xl font-semibold text-ink">{city}</h3>
-            <p className="text-xs text-ink/50">{list.length} businesses</p>
+            <h3 className="font-display text-xl font-semibold text-charcoal">{city}</h3>
+            <p className="text-xs text-charcoal/55">{list.length} businesses</p>
           </div>
         </div>
 
@@ -50,21 +50,21 @@ function CityCard({ city }: { city: BusinessCity }) {
             <li key={business.slug}>
               <Link
                 to={businessHref(business)}
-                className="flex items-center justify-between gap-3 rounded-xl bg-mist/70 px-4 py-3 text-sm text-ink/75 transition-colors hover:bg-accent/[0.06] hover:text-accent"
+                className="flex items-center justify-between gap-3 rounded-xl bg-ivory/70 px-4 py-3 text-sm text-charcoal/75 transition-colors hover:bg-wine/[0.06] hover:text-wine"
               >
                 <span className="truncate">{business.shortName}</span>
-                <ArrowUpRight className="size-4 shrink-0 text-ink/35" aria-hidden />
+                <ArrowUpRight className="size-4 shrink-0 text-charcoal/40" aria-hidden />
               </Link>
             </li>
           ))}
         </ul>
 
         {hasAddress ? (
-          <div className="mt-6 rounded-2xl bg-mist/70 p-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">
+          <div className="mt-6 rounded-2xl bg-cream/70 p-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal/50">
               Gezeora Commercial Enterprise Bakery Warri&apos;s location
             </p>
-            <address className="mt-1 not-italic text-sm leading-relaxed text-ink/60">
+            <address className="mt-1 not-italic text-sm leading-relaxed text-charcoal/65">
               {lines.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -76,7 +76,7 @@ function CityCard({ city }: { city: BusinessCity }) {
                 href={directions}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-wine hover:underline"
               >
                 Get directions
                 <ArrowUpRight className="size-4" aria-hidden />
@@ -84,8 +84,8 @@ function CityCard({ city }: { city: BusinessCity }) {
             )}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-dashed border-ink/15 bg-mist/50 p-4 text-sm text-ink/60">
-            <p className="font-semibold text-ink/75">Opening soon online</p>
+          <div className="mt-6 rounded-2xl border border-dashed border-charcoal/20 bg-ivory/50 p-4 text-sm text-charcoal/65">
+            <p className="font-semibold text-charcoal/80">Opening soon online</p>
             <p className="mt-1 leading-relaxed">
               Details for our Port Harcourt businesses will be published here when available.
             </p>
@@ -108,9 +108,10 @@ function CityCard({ city }: { city: BusinessCity }) {
 
 export function OperatingCities() {
   return (
-    <section className="section-y bg-mist">
+    <section className="section-y bg-ivory">
       <div className="container-x">
         <SectionHeading
+          tone="heritage"
           eyebrow="Where we operate"
           title="Nationwide coverage."
           description="Our businesses serve customers across Nigeria, with more locations being added."

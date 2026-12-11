@@ -1,5 +1,11 @@
-import { getEmailProvider } from '../lib/email'
+import { getEmailProvider, parseRecipients } from '../lib/email'
 import { clientIp, rateLimited } from '../lib/rate-limit'
+import {
+  RICE_BUSINESS_SLUG,
+  RICE_ENQUIRY_PREFIX,
+  isUniqueError,
+  nextRiceReference,
+} from '../lib/rice'
 import { verifyTurnstile } from '../lib/turnstile'
 import { email as validEmail, phone as validPhone, text as validText } from '../lib/validate'
 import { fail, json, type Context } from '../lib/types'
@@ -59,28 +65,85 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     )
     .run()
 
-  let notified = false
-  const provider = getEmailProvider(env.RESEND_API_KEY)
-  if (provider && env.NOTIFICATION_EMAIL) {
+  // Rice Depot isolation: additionally mirror rice enquiries into
+  // rice_enquiries for the rice manager. Bakery/group behaviour above is
+  // unchanged, and a failure here never fails the contact submission.
+  // Only clean, validated fields are copied (no tokens/honeypot/raw body).
+  if (validText(body.businessSlug, 80) === RICE_BUSINESS_SLUG) {
     try {
-      await provider.send({
-        to: env.NOTIFICATION_EMAIL,
-        subject: `New website enquiry ${reference}`,
-        text: [
-          `Reference: ${reference}`,
-          `Name: ${name}`,
-          `Phone: ${phoneNumber}`,
-          emailAddress ? `Email: ${emailAddress}` : null,
-          business ? `Business: ${business}` : null,
-          '',
-          message,
-        ]
-          .filter((line): line is string => line !== null)
-          .join('\n'),
-      })
-      notified = true
-    } catch {
-      notified = false
+      const createdAt = new Date().toISOString()
+      let riceReference: string | null = null
+      for (let attempt = 0; attempt < 8 && riceReference === null; attempt += 1) {
+        const candidate = await nextRiceReference(env.DB, 'rice_enquiries', RICE_ENQUIRY_PREFIX)
+        try {
+          await env.DB.prepare(
+            `INSERT INTO rice_enquiries
+               (reference, name, phone, email, message, status, internal_note,
+                converted_order_reference, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, 'new', NULL, NULL, ?, ?)`,
+          )
+            .bind(candidate, name, phoneNumber, emailAddress, message, createdAt, createdAt)
+            .run()
+          riceReference = candidate
+        } catch (error) {
+          if (!isUniqueError(error)) throw error
+        }
+      }
+    } catch (error) {
+      console.error('Could not mirror rice enquiry.', error)
+    }
+  }
+
+  // Recipient allowlist: each business slug has its own inbox, everything
+  // else (including unknown/missing slugs) goes to the group inbox only.
+  const groupRecipients = parseRecipients(env.GROUP_NOTIFY_TO, env.NOTIFICATION_EMAIL)
+  const bakeryRecipients = parseRecipients(env.BAKERY_NOTIFY_TO)
+  const riceRecipients = parseRecipients(env.RICE_NOTIFY_TO)
+  const enquirySlug = validText(body.businessSlug, 80)
+  let recipients = groupRecipients
+  if (enquirySlug === 'big-dad-bakery-warri') {
+    if (bakeryRecipients.length === 0) {
+      console.warn('BAKERY_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
+    }
+    recipients = bakeryRecipients.length > 0 ? bakeryRecipients : groupRecipients
+  } else if (enquirySlug === RICE_BUSINESS_SLUG) {
+    if (riceRecipients.length === 0) {
+      console.warn('RICE_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
+    }
+    recipients = riceRecipients.length > 0 ? riceRecipients : groupRecipients
+  }
+
+  let notified = false
+  const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)
+  if (!provider) {
+    console.warn('RESEND_API_KEY is not set; enquiry notification email skipped.')
+  } else {
+    if (!env.EMAIL_FROM) {
+      console.warn('EMAIL_FROM is not set; enquiry notification email skipped.')
+    } else if (recipients.length === 0) {
+      console.warn('No group notification recipients configured; enquiry email skipped.')
+    } else {
+      try {
+        await provider.send({
+          to: recipients,
+          replyTo: emailAddress ?? undefined,
+          subject: `New website enquiry ${reference}`,
+          text: [
+            `Reference: ${reference}`,
+            `Name: ${name}`,
+            `Phone: ${phoneNumber}`,
+            emailAddress ? `Email: ${emailAddress}` : null,
+            business ? `Business: ${business}` : null,
+            '',
+            message,
+          ]
+            .filter((line): line is string => line !== null)
+            .join('\n'),
+        })
+        notified = true
+      } catch {
+        notified = false
+      }
     }
   }
 

@@ -22,7 +22,7 @@ type SectorFilter = BusinessCategory | 'All'
 type CityFilter = BusinessCity | 'All'
 
 const chip =
-  'min-h-11 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+  'min-h-11 rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-dark'
 
 export function BusinessShowcase() {
   const [sector, setSector] = useState<SectorFilter>('All')
@@ -35,14 +35,15 @@ export function BusinessShowcase() {
   )
 
   return (
-    <section className="section-y bg-mist" id="businesses">
+    <section className="section-y bg-cream" id="businesses">
       <div className="container-x">
         <SectionHeading
+          tone="heritage"
           eyebrow="Our businesses"
           title="Six businesses. One Gezeora family."
           description="Explore what we do across bakery, rice sales, fishery and haulage."
           action={
-            <ButtonLink to="/businesses" variant="secondary">
+            <ButtonLink to="/businesses" variant="ivory">
               Full directory
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -60,8 +61,8 @@ export function BusinessShowcase() {
                 className={cn(
                   chip,
                   sector === item
-                    ? 'bg-accent text-white shadow-soft'
-                    : 'border border-ink/10 bg-white text-ink/60 hover:text-ink',
+                    ? 'bg-wine text-ivory shadow-soft'
+                    : 'border border-charcoal/15 bg-white text-charcoal/65 hover:text-charcoal',
                 )}
               >
                 {item}
@@ -78,8 +79,8 @@ export function BusinessShowcase() {
                 className={cn(
                   chip,
                   city === item
-                    ? 'bg-ink text-white'
-                    : 'border border-ink/10 bg-white text-ink/60 hover:text-ink',
+                    ? 'bg-charcoal text-ivory'
+                    : 'border border-charcoal/15 bg-white text-charcoal/65 hover:text-charcoal',
                 )}
               >
                 {item}
@@ -99,7 +100,7 @@ export function BusinessShowcase() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.4, ease: easeOut, delay: index * 0.03 }}
                 className={cn(
-                  'group overflow-hidden rounded-[1.75rem] border border-ink/5 bg-white shadow-card transition-shadow hover:shadow-lifted',
+                  'group overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-white shadow-card transition-shadow hover:shadow-lifted',
                   index === 0 && sector === 'All' && city === 'All' && 'lg:col-span-2',
                 )}
               >
@@ -107,7 +108,7 @@ export function BusinessShowcase() {
                   {stockPhotos[business.slug] ? (
                     <div
                       className={cn(
-                        'relative overflow-hidden bg-ink',
+                        'relative overflow-hidden bg-charcoal',
                         index === 0 && sector === 'All' && city === 'All'
                           ? 'aspect-[21/9]'
                           : 'aspect-[16/10]',
@@ -124,7 +125,7 @@ export function BusinessShowcase() {
                       />
                       <div
                         aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"
                       />
                       {showIllustrativeLabels && (
                         <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-ink/70 backdrop-blur">
@@ -150,9 +151,9 @@ export function BusinessShowcase() {
                 </div>
 
                 <div className="p-6">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-accent">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-gold-dark">
                     {sectionVisuals.businessCards.categoryReplacement === 'dot' && (
-                      <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+                      <span className="size-1.5 rounded-full bg-gold" aria-hidden />
                     )}
                     {business.category}
                     {business.city && (
@@ -162,14 +163,14 @@ export function BusinessShowcase() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-3 font-display text-xl font-semibold leading-tight tracking-tight text-ink">
+                  <h3 className="mt-3 font-display text-xl font-semibold leading-tight tracking-tight text-charcoal">
                     {business.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/55">{business.tagline}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal/60">{business.tagline}</p>
 
                   <Link
                     to={businessHref(business)}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-accent"
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-wine px-4 text-sm font-semibold text-ivory transition-colors hover:bg-wine-800"
                   >
                     {business.status === 'live' ? 'Visit Business' : 'Learn more'}
                     <ArrowRight className="size-4" aria-hidden />
@@ -181,7 +182,7 @@ export function BusinessShowcase() {
         </motion.div>
 
         {visible.length === 0 && (
-          <p className="mt-10 rounded-2xl border border-ink/5 bg-white p-8 text-center text-sm text-ink/55">
+          <p className="mt-10 rounded-2xl border border-charcoal/10 bg-white p-8 text-center text-sm text-charcoal/60">
             No businesses match those filters. Try a different sector or city.
           </p>
         )}

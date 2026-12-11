@@ -8,6 +8,9 @@ import { text as validText } from '../../lib/validate'
 
 type AdminStatus = 'new' | 'confirmed' | 'preparing' | 'ready' | 'completed' | 'cancelled'
 
+/** Bakery admin isolation: this endpoint only ever touches bakery rows. */
+const BAKERY_BUSINESS = 'big-dad-bakery-warri'
+
 const statuses = new Set<AdminStatus>([
   'new',
   'confirmed',
@@ -207,11 +210,11 @@ export const onRequestGet = async ({ request, env }: Context): Promise<Response>
     const orderResult = await env.DB.prepare(
       `SELECT reference, type, business, customer_name, phone, email, data, paid, created_at
        FROM orders
-       WHERE created_at >= ? AND created_at < ?
+       WHERE created_at >= ? AND created_at < ? AND business = ?
        ORDER BY created_at DESC
        LIMIT 1000`,
     )
-      .bind(from, to)
+      .bind(from, to, BAKERY_BUSINESS)
       .all<OrderRow>()
 
     const rows = (orderResult.results ?? []) as OrderRow[]
@@ -223,18 +226,18 @@ export const onRequestGet = async ({ request, env }: Context): Promise<Response>
                 oi.quantity, oi.unit_price_kobo, oi.confirmed
          FROM order_items oi
          JOIN orders o ON o.reference = oi.order_reference
-         WHERE o.created_at >= ? AND o.created_at < ?
+         WHERE o.created_at >= ? AND o.created_at < ? AND o.business = ?
          ORDER BY oi.id ASC`,
       )
-        .bind(from, to)
+        .bind(from, to, BAKERY_BUSINESS)
         .all<ItemRow>(),
       env.DB.prepare(
         `SELECT oa.order_reference, oa.status, oa.note, oa.updated_at
          FROM order_admin oa
          JOIN orders o ON o.reference = oa.order_reference
-         WHERE o.created_at >= ? AND o.created_at < ?`,
+         WHERE o.created_at >= ? AND o.created_at < ? AND o.business = ?`,
       )
-        .bind(from, to)
+        .bind(from, to, BAKERY_BUSINESS)
         .all<AdminRow>(),
     ])
 
@@ -377,9 +380,9 @@ export const onRequestPatch = async ({ request, env }: Context): Promise<Respons
 
   try {
     const order = await env.DB.prepare(
-      'SELECT reference, type, data FROM orders WHERE reference = ?',
+      'SELECT reference, type, data FROM orders WHERE reference = ? AND business = ?',
     )
-      .bind(reference)
+      .bind(reference, BAKERY_BUSINESS)
       .first<Pick<OrderRow, 'reference' | 'type' | 'data'>>()
 
     if (!order) return fail('Order not found.', 404)

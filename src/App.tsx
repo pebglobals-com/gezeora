@@ -20,6 +20,7 @@ const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const AdminOrders = lazy(() => import('@/pages/admin/AdminOrders'))
+const RiceAdmin = lazy(() => import('@/pages/admin/RiceAdmin'))
 
 const BakeryHome = lazy(() => import('@/pages/bakery/BakeryHome'))
 const BakeryGallery = lazy(() => import('@/pages/bakery/Gallery'))
@@ -105,6 +106,7 @@ export default function App() {
           <Routes>
             <Route path="admin" element={<Navigate to="/admin/orders" replace />} />
             <Route path="admin/orders" element={<AdminOrders />} />
+            <Route path="admin/rice" element={<RiceAdmin />} />
 
             <Route element={<GroupLayout />}>
               <Route index element={<Home />} />

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
+import { OrderNowMenu, OrderNowMobile } from '@/components/OrderNowMenu'
 import { BusinessIconMark } from '@/components/ui/BusinessIcon'
 import { ButtonLink } from '@/components/ui/Button'
 import {
@@ -33,7 +34,7 @@ function BusinessTile({ slug }: { slug: string }) {
   return (
     <Link
       to={businessHref(business)}
-      className="group flex gap-3 rounded-2xl border border-ink/5 bg-white p-3.5 shadow-[0_1px_2px_rgba(11,21,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/25 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group flex gap-3 rounded-2xl border border-ink/5 bg-white p-3.5 shadow-[0_1px_2px_rgba(11,21,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-wine/25 hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <span
         className="grid size-10 shrink-0 place-items-center rounded-xl text-white"
@@ -60,7 +61,7 @@ function BusinessTile({ slug }: { slug: string }) {
         <span className="mt-1 block text-xs leading-snug text-ink/55">{business.tagline}</span>
       </span>
       <ChevronRight
-        className="mt-2 size-4 shrink-0 text-ink/25 transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+        className="mt-2 size-4 shrink-0 text-ink/25 transition-transform group-hover:translate-x-0.5 group-hover:text-wine"
         aria-hidden
       />
     </Link>
@@ -87,7 +88,7 @@ function MegaPanel({ onNavigate }: { onNavigate: () => void }) {
         >
           {businessCategories.map((category: BusinessCategory) => (
             <motion.div key={category} variants={fadeUp}>
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-wine">
                 {category}
               </p>
               <div className="space-y-2.5">
@@ -110,7 +111,7 @@ function MegaPanel({ onNavigate }: { onNavigate: () => void }) {
           <Link
             to="/businesses"
             onClick={onNavigate}
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-royal-900"
+            className="inline-flex items-center gap-2 rounded-full bg-wine px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-wine-800"
           >
             View all businesses
             <ArrowRight className="size-4" aria-hidden />
@@ -179,8 +180,7 @@ export function Navbar() {
   const activeKey =
     location.pathname.startsWith('/businesses') || location.pathname === '/businesses'
       ? 'businesses'
-      : groupLinks.find((link) => isPathActive(location.pathname, link.to))?.key ??
-        (isPathActive(location.pathname, '/contact') ? 'contact' : null)
+      : groupLinks.find((link) => isPathActive(location.pathname, link.to))?.key ?? null
   const highlighted = hovered ?? activeKey
 
   const toggleMega = () => {
@@ -199,7 +199,7 @@ export function Navbar() {
           'sticky top-0 z-50 transition-all duration-300',
           scrolled || megaOpen
             ? 'border-b border-ink/5 bg-white/90 shadow-soft backdrop-blur-xl'
-            : 'bg-mist/70 backdrop-blur-md',
+            : 'bg-ivory/80 backdrop-blur-md',
         )}
       >
         <div className="container-x flex h-16 items-center justify-between gap-3 sm:h-20">
@@ -226,7 +226,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-indicator"
                       aria-hidden
-                      className="absolute inset-0 rounded-full bg-accent/[0.07]"
+                      className="absolute inset-0 rounded-full bg-wine/[0.07]"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -263,7 +263,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="nav-indicator"
                     aria-hidden
-                    className="absolute inset-0 rounded-full bg-accent/[0.07]"
+                    className="absolute inset-0 rounded-full bg-wine/[0.07]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -278,32 +278,16 @@ export function Navbar() {
               </button>
             </div>
 
-            <Link
-              to="/contact"
-              onMouseEnter={() => setHovered('contact')}
-              onMouseLeave={() => setHovered(null)}
-              onFocus={() => setHovered('contact')}
-              onBlur={() => setHovered(null)}
-              aria-current={isPathActive(location.pathname, '/contact') ? 'page' : undefined}
-              className={cn(
-                'relative rounded-full px-3 py-2 text-sm font-medium text-ink/65 transition-colors hover:text-ink',
-                isPathActive(location.pathname, '/contact') && 'font-semibold text-ink',
-              )}
-            >
-              {highlighted === 'contact' && (
-                <motion.span
-                  layoutId="nav-indicator"
-                  aria-hidden
-                  className="absolute inset-0 rounded-full bg-accent/[0.07]"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                />
-              )}
-              <span className="relative z-10">Contact</span>
-            </Link>
+            <OrderNowMenu />
           </nav>
 
           <div className="flex items-center gap-2">
-            <ButtonLink to="/contact" size="sm" className="hidden lg:inline-flex">
+            <ButtonLink
+              to="/contact"
+              variant="dark"
+              size="sm"
+              className="hidden lg:inline-flex"
+            >
               Contact Us
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -336,7 +320,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: easeOut }}
-            className="fixed inset-0 z-[80] overflow-y-auto bg-mist lg:hidden"
+            className="fixed inset-0 z-[80] overflow-y-auto bg-ivory lg:hidden"
           >
             <div className="container-x flex h-16 items-center justify-between">
               <Logo />
@@ -352,7 +336,7 @@ export function Navbar() {
 
             <nav aria-label="Mobile navigation" className="container-x mt-6 pb-12">
               <ul>
-                {[...groupLinks, { key: 'contact', label: 'Contact', to: '/contact' }].map(
+                {groupLinks.map(
                   (link, index) => (
                     <li key={link.key}>
                       <Link
@@ -425,7 +409,7 @@ export function Navbar() {
                         <Link
                           to="/businesses"
                           onClick={closeMobile}
-                          className="inline-flex items-center gap-2 pb-4 text-sm font-semibold text-accent"
+                          className="inline-flex items-center gap-2 pb-4 text-sm font-semibold text-wine"
                         >
                           View all businesses
                           <ArrowRight className="size-4" aria-hidden />
@@ -434,10 +418,19 @@ export function Navbar() {
                     )}
                   </AnimatePresence>
                 </li>
+                <li className="pt-5">
+                  <OrderNowMobile onNavigate={closeMobile} />
+                </li>
               </ul>
 
               <div className="mt-6">
-                <ButtonLink to="/contact" size="lg" className="w-full" onClick={closeMobile}>
+                <ButtonLink
+                  to="/contact"
+                  variant="dark"
+                  size="lg"
+                  className="w-full"
+                  onClick={closeMobile}
+                >
                   Contact Us
                   <ArrowRight className="size-4" aria-hidden />
                 </ButtonLink>

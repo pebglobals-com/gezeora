@@ -34,9 +34,10 @@ const pillars: { id: BusinessPillar; title: string; body: string }[] = [
 
 export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
   return (
-    <section id="what-we-do" className={cn('section-y', tone === 'white' ? 'bg-white' : 'bg-mist')}>
+    <section id="what-we-do" className={cn('section-y', tone === 'white' ? 'bg-white' : 'bg-ivory')}>
       <div className="container-x">
         <SectionHeading
+          tone="heritage"
           eyebrow="What we do"
           title="Four areas of work across the group."
           description={group.natureOfBusiness}
@@ -55,7 +56,7 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                 whileHover={{ y: -4 }}
                 viewport={viewportOnce}
                 transition={{ duration: 0.6, ease: easeOut, delay: index * 0.08 }}
-                className="flex h-full flex-col rounded-3xl border border-ink/5 bg-white p-7 shadow-soft transition-shadow hover:shadow-lifted motion-reduce:transform-none motion-reduce:transition-none"
+                className="flex h-full flex-col rounded-3xl border border-wine/10 bg-white p-7 shadow-soft transition-shadow hover:shadow-lifted motion-reduce:transform-none motion-reduce:transition-none"
               >
                 {visual.kind === 'smartImage' ? (
                   <SmartImage
@@ -75,17 +76,17 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                     className="size-16 rounded-2xl object-cover"
                   />
                 )}
-                <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-ink">
+                <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-charcoal">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">{pillar.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{pillar.body}</p>
 
                 <ul className="mt-5 space-y-2">
                   {related.map((business) => (
                     <li key={business.slug}>
                       <Link
                         to={businessHref(business)}
-                        className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-ink/5 bg-mist/60 px-4 text-sm font-semibold text-ink/70 transition-colors hover:border-accent/20 hover:bg-white hover:text-accent"
+                        className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-wine/10 bg-ivory/60 px-4 text-sm font-semibold text-charcoal/75 transition-colors hover:border-gold/40 hover:bg-white hover:text-wine"
                       >
                         <span className="flex flex-wrap items-center gap-2">
                           {business.shortName}

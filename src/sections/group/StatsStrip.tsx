@@ -14,7 +14,7 @@ const stats: Stat[] = [
 
 export function StatsStrip() {
   return (
-    <section className="relative overflow-hidden bg-ink py-16 text-white lg:py-20">
+    <section className="relative overflow-hidden bg-charcoal py-16 text-ivory lg:py-20">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-soft opacity-40" />
       <div className="container-x relative">
         <motion.div
@@ -39,10 +39,10 @@ export function StatsStrip() {
               >
                 {'value' in stat ? <Counter value={stat.value} /> : stat.text}
               </p>
-              <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-aqua">
+              <p className="mt-3 text-sm font-semibold uppercase tracking-[0.18em] text-gold-light">
                 {stat.label}
               </p>
-              <p className="mt-2 text-sm text-white/50">{stat.detail}</p>
+              <p className="mt-2 text-sm text-ivory/60">{stat.detail}</p>
             </motion.div>
           ))}
         </motion.div>

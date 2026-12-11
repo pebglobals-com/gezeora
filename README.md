@@ -40,15 +40,16 @@ npm run optimize-images
 ## Order and enquiry flows
 
 - Bakery: cart key `cart:big-dad-bakery-warri`; references `BDW-YYYY-NNNN`; same-day or next-day slots, 8AM–6PM, wholesale/bulk option. Checkout stores the order via `/api/orders` and opens a branch-named WhatsApp message. When Paystack is configured and every item has a confirmed price, inline card payment is verified server-side, including the amount, before the order is marked paid.
-- Rice wholesale: multi-step quote form with a per-branch basket (`quote:rice-wholesale-warri`), references `RWW-YYYY-NNNN`, posts to `/api/orders`, and falls back to WhatsApp if the API is unavailable.
-- Group contact: `src/lib/contact.ts` posts to `/api/contact` by default, with a WhatsApp fallback.
-- Admin: `/admin/orders` requires `ADMIN_TOKEN`; it lists orders by month, saves status/internal notes and confirmed line prices, and exports CSV or a print report. It is not linked publicly and is marked `noindex`.
+- Rice wholesale: multi-step quote form with a per-branch basket (`quote:rice-wholesale-warri`), server references `RWW-YYYY-NNNN`, posts to `/api/rice/quotes` (isolated `rice_*` tables), and falls back to WhatsApp if the API is unavailable.
+- Group contact: `src/lib/contact.ts` posts to `/api/contact` by default, with a WhatsApp fallback. Rice Depot enquiries are additionally mirrored into `rice_enquiries` for the rice manager.
+- Admin (bakery): `/admin/orders` requires `ADMIN_TOKEN` and only lists Bakery Warri orders (`business = 'big-dad-bakery-warri'`); it lists orders by month, saves status/internal notes and confirmed line prices, and exports CSV or a print report. It is not linked publicly and is marked `noindex`.
+- Admin (rice): `/admin/rice` requires the separate `RICE_ADMIN_TOKEN` and only reads/writes `rice_*` tables: sales overview (today/week/month/custom), orders, enquiries, catalogue/stock, manual orders and CSV export. The two tokens are not interchangeable.
 - If any API is unavailable, forms fall back to WhatsApp so no enquiry is lost.
 
 ## Cloudflare setup
 
 1. Create the D1 database and apply `db/schema.sql` (see `docs/DEPLOY.md`).
-2. Set secrets in Cloudflare: `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NOTIFICATION_EMAIL`, `PAYSTACK_SECRET_KEY`, `ADMIN_TOKEN`. Public site keys go in `.env` as `VITE_TURNSTILE_SITE_KEY` and `VITE_PAYSTACK_PUBLIC_KEY`.
+2. Set secrets in Cloudflare: `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `NOTIFICATION_EMAIL`, `PAYSTACK_SECRET_KEY`, `ADMIN_TOKEN` (bakery manager), `RICE_ADMIN_TOKEN` (Rice Depot manager). Public site keys go in `.env` as `VITE_TURNSTILE_SITE_KEY` and `VITE_PAYSTACK_PUBLIC_KEY`.
 3. Connect the Git repository to a Cloudflare Pages project with build command `npm run build` and output `dist`.
 4. Add the custom domain and check `wrangler.toml` D1 binding ID.
 5. Test the WhatsApp fallback with all keys absent, then test Paystack in test mode.

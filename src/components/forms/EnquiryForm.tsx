@@ -10,16 +10,23 @@ import { easeOut } from '@/lib/motion'
 type Field = keyof ContactPayload
 type Errors = Partial<Record<Field, string>>
 
-const inputClass =
-  'mt-1.5 h-12 w-full rounded-xl border border-ink/10 bg-white px-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15'
+const inputBase =
+  'mt-1.5 h-12 w-full rounded-xl border border-ink/10 bg-white px-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:ring-2'
 
 export function EnquiryForm({
   compact = false,
   businessSlug,
+  tone = 'default',
 }: {
   compact?: boolean
   businessSlug?: string
+  tone?: 'default' | 'heritage'
 }) {
+  const heritage = tone === 'heritage'
+  const inputClass = `${inputBase} ${
+    heritage ? 'focus:border-wine focus:ring-wine/15' : 'focus:border-accent focus:ring-accent/15'
+  }`
+  const requiredClass = heritage ? 'text-gold-dark' : 'text-flame'
   const preset = businessSlug ? getBusiness(businessSlug) : undefined
   const empty: ContactPayload = {
     name: '',
@@ -93,10 +100,16 @@ export function EnquiryForm({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: easeOut }}
-            className="rounded-2xl border border-accent/15 bg-accent/[0.04] p-6"
+            className={`rounded-2xl border p-6 ${
+              heritage ? 'border-gold/30 bg-ivory' : 'border-accent/15 bg-accent/[0.04]'
+            }`}
             role="status"
           >
-            <span className="grid size-11 place-items-center rounded-full bg-accent/10 text-accent">
+            <span
+              className={`grid size-11 place-items-center rounded-full ${
+                heritage ? 'bg-gold/15 text-gold-dark' : 'bg-accent/10 text-accent'
+              }`}
+            >
               {status === 'done' ? (
                 <CheckCircle2 className="size-5" aria-hidden />
               ) : (
@@ -109,7 +122,9 @@ export function EnquiryForm({
                 href={fallbackUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                className={`mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:underline ${
+                  heritage ? 'text-wine' : 'text-accent'
+                }`}
               >
                 Chat with us on WhatsApp
                 <ArrowRight className="size-4" aria-hidden />
@@ -140,7 +155,7 @@ export function EnquiryForm({
           >
             <div>
               <label htmlFor="enquiry-name" className="text-xs font-semibold text-ink/70">
-                Full name <span className="text-flame">*</span>
+                Full name <span className={requiredClass}>*</span>
               </label>
               <input
                 id="enquiry-name"
@@ -161,7 +176,7 @@ export function EnquiryForm({
 
             <div>
               <label htmlFor="enquiry-phone" className="text-xs font-semibold text-ink/70">
-                Phone / WhatsApp <span className="text-flame">*</span>
+                Phone / WhatsApp <span className={requiredClass}>*</span>
               </label>
               <input
                 id="enquiry-phone"
@@ -206,7 +221,7 @@ export function EnquiryForm({
             {!preset && (
               <div>
                 <label htmlFor="enquiry-business" className="text-xs font-semibold text-ink/70">
-                  Which business? <span className="text-flame">*</span>
+                  Which business? <span className={requiredClass}>*</span>
                 </label>
                 <select
                   id="enquiry-business"
@@ -241,7 +256,7 @@ export function EnquiryForm({
 
             <div className="sm:col-span-2">
               <label htmlFor="enquiry-message" className="text-xs font-semibold text-ink/70">
-                Your message <span className="text-flame">*</span>
+                Your message <span className={requiredClass}>*</span>
               </label>
               <textarea
                 id="enquiry-message"
@@ -250,7 +265,11 @@ export function EnquiryForm({
                 rows={4}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'enquiry-message-error' : undefined}
-                className="mt-1.5 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15"
+                className={`mt-1.5 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:ring-2 ${
+                  heritage
+                    ? 'focus:border-wine focus:ring-wine/15'
+                    : 'focus:border-accent focus:ring-accent/15'
+                }`}
                 placeholder="Tell us what you need"
               />
               {errors.message && (
@@ -274,7 +293,13 @@ export function EnquiryForm({
 
             <div className="sm:col-span-2">
               <TurnstileWidget onToken={onToken} />
-              <Button type="submit" size="lg" disabled={status === 'sending'} className="mt-4 w-full sm:w-auto">
+              <Button
+                type="submit"
+                variant={heritage ? 'wine' : 'primary'}
+                size="lg"
+                disabled={status === 'sending'}
+                className="mt-4 w-full sm:w-auto"
+              >
                 {status === 'sending' ? 'Sending...' : 'Send enquiry'}
                 {status !== 'sending' && <ArrowRight className="size-4" aria-hidden />}
               </Button>

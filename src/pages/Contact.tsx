@@ -106,6 +106,15 @@ export default function Contact() {
               Select the business you are interested in and send us a message. We will make sure it
               reaches the right team.
             </p>
+            <p className="mt-4 text-sm text-ink/60">
+              Prefer email?{' '}
+              <a
+                href={`mailto:${group.email}`}
+                className="font-semibold text-accent hover:underline"
+              >
+                {group.email}
+              </a>
+            </p>
           </div>
           <EnquiryForm />
         </div>

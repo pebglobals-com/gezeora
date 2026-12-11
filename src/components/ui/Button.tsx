@@ -15,6 +15,8 @@ export type ButtonVariant =
   | 'ember'
   | 'white'
   | 'outlineLight'
+  | 'wine'
+  | 'ivory'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
@@ -31,6 +33,9 @@ const variants: Record<ButtonVariant, string> = {
     'bg-gradient-to-r from-flame to-[#B81B08] text-white shadow-[0_10px_30px_-12px_rgba(229,38,15,0.55)] hover:brightness-110',
   white: 'bg-white text-royal-800 shadow-soft hover:bg-royal-50',
   outlineLight: 'border border-white/25 text-white hover:border-white/50 hover:bg-white/10',
+  wine:
+    'bg-wine text-ivory shadow-[0_10px_30px_-12px_rgba(94,18,36,0.55)] hover:bg-wine-800 hover:shadow-[0_16px_36px_-12px_rgba(94,18,36,0.6)]',
+  ivory: 'border border-gold/40 bg-ivory text-wine shadow-soft hover:bg-white',
 }
 
 const sizes: Record<ButtonSize, string> = {

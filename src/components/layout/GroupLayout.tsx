@@ -12,7 +12,7 @@ export function GroupLayout() {
   useJsonLd(structured)
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="gl-group flex min-h-svh flex-col">
       <Navbar />
       <main id="main" className="flex-1">
         <Outlet />

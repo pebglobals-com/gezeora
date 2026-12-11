@@ -11,6 +11,7 @@ export const group = {
     'Gezeora Commercial Enterprises Nigeria: baking and confectioneries, trading, and agricultural products and services across Nigeria.',
   footerLine:
     'Registered business name. Baking and confectioneries, trading, agricultural products and services.',
+  email: 'info@gezeora.com',
   mission:
     'Using innovative resources in producing healthy food products and offering exceptional services to our customers.',
   vision: 'To be a leading producer of quality food products in Nigeria.',

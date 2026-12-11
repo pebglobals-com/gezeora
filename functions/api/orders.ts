@@ -1,5 +1,5 @@
 import { products } from '../../src/data/products'
-import { getEmailProvider } from '../lib/email'
+import { getEmailProvider, parseRecipients } from '../lib/email'
 import { clientIp, rateLimited } from '../lib/rate-limit'
 import { verifyTurnstile } from '../lib/turnstile'
 import { email as validEmail, phone as validPhone, quantity as validQuantity, reference as makeReference, text as validText } from '../lib/validate'
@@ -82,12 +82,18 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   }
 
   const type = body.type
-  if (type !== 'bakery-order' && type !== 'rice-quote') {
+  if (type === 'rice-quote') {
+    return fail('Rice quote requests must be sent to POST /api/rice/quotes.')
+  }
+  if (type !== 'bakery-order') {
     return fail('Unknown request type.')
   }
 
   const slug = validText(body.business, 80)
   if (!slug) return fail('Business is required.')
+  if (slug !== 'big-dad-bakery-warri') {
+    return fail('Business is not accepted by this endpoint.')
+  }
 
   const customerName = validText(
     type === 'bakery-order' ? body.customerName : body.contactName,
@@ -107,7 +113,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     const items = parseItems(body.items)
     if (!items) return fail('Order items are invalid.')
     orderItems = items
-    prefix = slug === 'big-dad-bakery-warri' ? 'BDW' : 'BDX'
+    prefix = 'BDW'
     const paid = body.paid === true
     const paymentReference = validText(body.paymentReference, 100)
     const knownPrices = items.every((item) => productPrices.has(item.productId))
@@ -154,31 +160,8 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     ]
       .filter((line): line is string => line !== null)
       .join('\n')
-  } else {
-    const lines = parseItems(body.lines)
-    const requirements = validText(body.requirements, 2000)
-    if (!lines && !requirements) return fail('Requirements are required.')
-    prefix = slug === 'rice-wholesale-warri' ? 'RWW' : 'RPH'
-    subject = 'Rice quote request received'
-    notification = [
-      `Reference: {ref}`,
-      `Client reference: ${validText(body.reference, 40) ?? 'Not provided'}`,
-      `Business: ${slug}`,
-      `Business name: ${validText(body.businessName, 120) ?? 'Not provided'}`,
-      `Contact: ${customerName}`,
-      `Phone: ${customerPhone}`,
-      customerEmail ? `Email: ${customerEmail}` : null,
-      `Fulfilment: ${validText(body.method, 40) ?? 'Not provided'}`,
-      validText(body.deliveryLocation, 200)
-        ? `Delivery location: ${validText(body.deliveryLocation, 200)}`
-        : null,
-      '',
-      `Requirements: ${requirements ?? 'See selected products'}`,
-      lines ? `Products: ${lines.map((line) => `${line.productId} x${line.quantity}`).join(', ')}` : '',
-    ]
-      .filter((line): line is string => line !== null)
-      .join('\n')
   }
+  // Rice quotes are handled by POST /api/rice/quotes (isolated rice tables).
 
   const countResult = await env.DB.prepare(
     'SELECT COUNT(*) AS total FROM orders WHERE reference LIKE ?',
@@ -229,18 +212,36 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     console.error('Could not initialise admin order records.', error)
   }
 
+  // Bakery orders only ever notify the bakery inbox (or the group inbox when
+  // BAKERY_NOTIFY_TO is unset) — never the rice address.
+  const groupRecipients = parseRecipients(env.GROUP_NOTIFY_TO, env.NOTIFICATION_EMAIL)
+  const bakeryRecipients = parseRecipients(env.BAKERY_NOTIFY_TO)
+  if (bakeryRecipients.length === 0) {
+    console.warn('BAKERY_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
+  }
+  const recipients = bakeryRecipients.length > 0 ? bakeryRecipients : groupRecipients
+
   let notified = false
-  const provider = getEmailProvider(env.RESEND_API_KEY)
-  if (provider && env.NOTIFICATION_EMAIL) {
-    try {
-      await provider.send({
-        to: env.NOTIFICATION_EMAIL,
-        subject: `${subject} ${reference}`,
-        text: notification.replace('{ref}', reference),
-      })
-      notified = true
-    } catch {
-      notified = false
+  const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)
+  if (!provider) {
+    console.warn('RESEND_API_KEY is not set; order notification email skipped.')
+  } else {
+    if (!env.EMAIL_FROM) {
+      console.warn('EMAIL_FROM is not set; order notification email skipped.')
+    } else if (recipients.length === 0) {
+      console.warn('No group notification recipients configured; order email skipped.')
+    } else {
+      try {
+        await provider.send({
+          to: recipients,
+          replyTo: customerEmail ?? undefined,
+          subject: `${subject} ${reference}`,
+          text: notification.replace('{ref}', reference),
+        })
+        notified = true
+      } catch {
+        notified = false
+      }
     }
   }
 

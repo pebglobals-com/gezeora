@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Clock3, MapPin, Phone } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Clock3, Mail, MapPin, Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import {
@@ -11,6 +11,7 @@ import {
   waHref,
 } from '@/data/businesses'
 import { group } from '@/data/group'
+import { cn } from '@/lib/utils'
 
 const groupLinks = [
   { label: 'About Gezeora', to: '/about' },
@@ -35,7 +36,12 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-white/10 bg-ink text-white/70">
+    <footer
+      className={cn(
+        'border-t border-white/10 text-white/70',
+        business ? 'bg-ink' : 'bg-charcoal',
+      )}
+    >
       <div className="container-x py-16 lg:py-20">
         {business && (
           <div className="mb-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:p-8">
@@ -66,6 +72,15 @@ export function Footer() {
                   <a href={phoneHref} className="flex items-center gap-2 hover:text-white">
                     <Phone className="size-4 text-accent-2" aria-hidden />
                     {phone}
+                  </a>
+                )}
+                {business.contact.email && (
+                  <a
+                    href={`mailto:${business.contact.email}`}
+                    className="flex items-center gap-2 hover:text-white"
+                  >
+                    <Mail className="size-4 text-accent-2" aria-hidden />
+                    {business.contact.email}
                   </a>
                 )}
                 {wa && (
@@ -100,7 +115,12 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer navigation">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            <h3
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.2em]',
+                business ? 'text-white/40' : 'text-gold-light/80',
+              )}
+            >
               Gezeora
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -118,7 +138,12 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Footer businesses navigation">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            <h3
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.2em]',
+                business ? 'text-white/40' : 'text-gold-light/80',
+              )}
+            >
               Our Businesses
             </h3>
             <ul className="mt-4 grid gap-2.5">
@@ -141,15 +166,34 @@ export function Footer() {
           </nav>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            <h3
+              className={cn(
+                'text-xs font-semibold uppercase tracking-[0.2em]',
+                business ? 'text-white/40' : 'text-gold-light/80',
+              )}
+            >
               Contact
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-white/60">
               Find contact details for every Gezeora business or send a general enquiry.
             </p>
+            {!business && (
+              <a
+                href={`mailto:${group.email}`}
+                className="mt-3 inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-gold-light"
+              >
+                <Mail className="size-4 text-gold-light" aria-hidden />
+                {group.email}
+              </a>
+            )}
             <Link
               to="/contact"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition-colors hover:border-white/50"
+              className={cn(
+                'mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors',
+                business
+                  ? 'border-white/20 text-white hover:border-white/50'
+                  : 'border-gold/30 text-ivory hover:border-gold-light',
+              )}
             >
               Contact
               <ArrowUpRight className="size-4" aria-hidden />

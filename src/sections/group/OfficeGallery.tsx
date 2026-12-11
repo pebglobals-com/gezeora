@@ -30,7 +30,7 @@ export function OfficeGallery() {
 
   if (count === 0) {
     return (
-      <div className="relative h-[22rem] overflow-hidden rounded-[2rem] border border-white/70 bg-gradient-to-br from-accent via-accent/85 to-accent-2 shadow-lifted sm:h-[30rem] sm:rounded-[2.5rem] lg:h-[34rem]">
+      <div className="relative h-[22rem] overflow-hidden rounded-[2rem] border border-gold/30 bg-gradient-to-br from-wine via-wine-800 to-charcoal shadow-lifted sm:h-[30rem] sm:rounded-[2.5rem] lg:h-[34rem]">
         <div
           aria-hidden
           className="absolute inset-0 opacity-20"
@@ -49,7 +49,7 @@ export function OfficeGallery() {
 
   return (
     <div
-      className="relative h-[22rem] overflow-hidden rounded-[2rem] border border-white/70 bg-royal-50 shadow-lifted sm:h-[30rem] sm:rounded-[2.5rem] lg:h-[34rem]"
+      className="relative h-[22rem] overflow-hidden rounded-[2rem] border border-gold/30 bg-ivory shadow-lifted sm:h-[30rem] sm:rounded-[2.5rem] lg:h-[34rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

@@ -104,32 +104,30 @@ export function riceQuoteMessage(
     .join('\n')
 }
 
+/** Rice quotes go to their own isolated endpoint (rice_* tables). */
+const riceQuotesEndpoint = '/api/rice/quotes'
+
 export async function submitRiceQuote(
   business: Business,
   payload: RiceQuotePayload,
 ): Promise<QuoteResult> {
-  const reference = nextRiceReference(business)
+  const clientReference = nextRiceReference(business)
 
-  if (endpoint) {
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'rice-quote',
-          business: business.slug,
-          reference,
-          ...payload,
-        }),
-      })
-      if (!response.ok) throw new Error('Request failed')
-      const result = (await response.json()) as { ok?: boolean }
-      if (result.ok !== true) throw new Error('Request failed')
-      return { status: 'sent', reference }
-    } catch {
-      return { status: 'error', reference }
-    }
+  try {
+    const response = await fetch(riceQuotesEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        business: business.slug,
+        ...payload,
+      }),
+    })
+    if (!response.ok) throw new Error('Request failed')
+    const result = (await response.json()) as { ok?: boolean; reference?: string | null }
+    if (result.ok !== true) throw new Error('Request failed')
+    // Show the server-generated reference (honeypot fake-ok returns null).
+    return { status: 'sent', reference: result.reference ?? clientReference }
+  } catch {
+    return { status: 'error', reference: clientReference }
   }
-
-  return { status: 'error', reference }
 }

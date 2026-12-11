@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import type { Business } from '@/data/businesses'
 import { riceProducts } from '@/data/rice-products'
-import { lastRiceReference, nextRiceReference } from '@/data/rice'
-import { submitRiceQuote, type QuoteResult } from '@/lib/orders'
+import { lastRiceReference, nextRiceReference, riceWaLink } from '@/data/rice'
+import { riceQuoteMessage, submitRiceQuote, type QuoteResult } from '@/lib/orders'
 import { easeOut } from '@/lib/motion'
 import { useRiceQuoteStore } from '@/store/quote'
 import { cn } from '@/lib/utils'
@@ -96,7 +96,9 @@ export function QuoteForm({ business }: { business: Business }) {
       })
       setResult(outcome)
       setStatus('done')
-      clear()
+      // Only clear the basket once the depot has the request. On failure the
+      // basket and form stay intact so the customer can retry or use WhatsApp.
+      if (outcome.status === 'sent') clear()
     } catch {
       const reference =
         lastRiceReference(business) ?? nextRiceReference(business)
@@ -106,6 +108,10 @@ export function QuoteForm({ business }: { business: Business }) {
   }
 
   if (status === 'done' && result) {
+    const whatsappUrl =
+      result.status === 'error'
+        ? riceWaLink(business, riceQuoteMessage(business, { ...form, lines }, result.reference))
+        : null
     return (
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -133,6 +139,31 @@ export function QuoteForm({ business }: { business: Business }) {
             {result.reference}
           </p>
         </div>
+        {result.status === 'error' && (
+          <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white"
+              >
+                Send via WhatsApp instead
+                <ArrowRight className="size-4" aria-hidden />
+              </a>
+            )}
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => {
+                setStatus('idle')
+                setResult(null)
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        )}
       </motion.div>
     )
   }

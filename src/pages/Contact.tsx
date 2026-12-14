@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { BusinessContactCard } from '@/components/business/BusinessContactCard'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageHero } from '@/components/ui/PageHero'
+import { ButtonAnchor } from '@/components/ui/Button'
 import { businesses, type BusinessCity } from '@/data/businesses'
 import { group } from '@/data/group'
+import { siteUrl } from '@/lib/site'
 import { useSeo } from '@/hooks/useSeo'
 
 type Filter = 'All' | BusinessCity
@@ -103,9 +105,23 @@ export default function Contact() {
               Not sure who to contact?
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-ink/60">
-              Select the business you are interested in and send us a message. We will make sure it
-              reaches the right team.
+              Send a general message to Gezeora Group below. For a specific business, use its own
+              contact page instead.
             </p>
+            <div className="mt-6 flex flex-col items-start gap-3">
+              {businesses.map((business) => (
+                <ButtonAnchor
+                  key={business.slug}
+                  href={siteUrl(
+                    business.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
+                    '/contact',
+                  )}
+                  variant="secondary"
+                >
+                  Contact {business.shortName}
+                </ButtonAnchor>
+              ))}
+            </div>
             <p className="mt-4 text-sm text-ink/60">
               Prefer email?{' '}
               <a
@@ -116,7 +132,7 @@ export default function Contact() {
               </a>
             </p>
           </div>
-          <EnquiryForm />
+          <EnquiryForm general />
         </div>
       </section>
     </>

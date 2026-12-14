@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import {
   addressLines,
-  businessHref,
   formatPhone,
   mapDirectionsHref,
   telHref,
@@ -11,6 +9,7 @@ import {
   type Business,
 } from '@/data/businesses'
 import { easeOut, viewportOnce } from '@/lib/motion'
+import { siteUrl } from '@/lib/site'
 
 export function BusinessContactCard({
   business,
@@ -110,13 +109,16 @@ export function BusinessContactCard({
             <ArrowUpRight className="size-4" aria-hidden />
           </a>
         )}
-        <Link
-          to={`${businessHref(business)}/contact`}
+        <a
+          href={siteUrl(
+            business.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
+            '/contact',
+          )}
           className="inline-flex min-h-11 items-center gap-1 hover:underline"
         >
           Visit contact page
           <ArrowUpRight className="size-4" aria-hidden />
-        </Link>
+        </a>
       </div>
     </motion.article>
   )

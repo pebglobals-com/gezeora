@@ -1,37 +1,55 @@
 import { Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import {
-  addressLines,
+  addressLinesFor,
   formatPhone,
-  mapDirectionsHref,
-  mapEmbedSrc,
-  mapSatelliteEmbedSrc,
-  telHref,
-  waHref,
+  mapDirectionsHrefFor,
+  mapEmbedSrcFor,
+  mapSatelliteEmbedSrcFor,
+  telHrefFor,
+  waHrefFor,
   type Business,
+  type BusinessBranch,
 } from '@/data/businesses'
 
 const cardClass = 'flex gap-4 rounded-2xl border border-ink/5 bg-mist/60 p-5'
 const labelClass = 'text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45'
 
-export function BusinessContactDetails({
-  business,
-  showMissingNote = false,
-  satelliteMap = false,
+function branchesOf(business: Business): BusinessBranch[] {
+  if (business.branches.length > 0) return business.branches
+  return [
+    {
+      label: business.shortName,
+      city: business.city ?? 'Warri',
+      region: null,
+      postalCode: null,
+      ...business.contact,
+    },
+  ]
+}
+
+function BranchDetails({
+  branch,
+  satelliteMap,
 }: {
-  business: Business
-  showMissingNote?: boolean
-  satelliteMap?: boolean
+  branch: BusinessBranch
+  satelliteMap: boolean
 }) {
-  const phoneHref = telHref(business)
-  const wa = waHref(business)
-  const phone = formatPhone(business.contact.phone)
-  const whatsapp = formatPhone(business.contact.whatsapp)
-  const directions = mapDirectionsHref(business)
-  const embed = satelliteMap ? mapSatelliteEmbedSrc(business) : mapEmbedSrc(business)
-  const lines = addressLines(business)
+  const phoneHref = telHrefFor(branch.phone)
+  const phone = formatPhone(branch.phone)
+  const wa = waHrefFor(branch.whatsapp)
+  const whatsapp = formatPhone(branch.whatsapp)
+  const directions = mapDirectionsHrefFor(branch.address)
+  const embed = satelliteMap
+    ? mapSatelliteEmbedSrcFor(branch.address)
+    : mapEmbedSrcFor(branch.address)
+  const lines = addressLinesFor(branch.address)
 
   return (
     <div className="space-y-3">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+        {branch.label} · {branch.city}
+      </p>
+
       {lines.length > 0 && (
         <div className={cardClass}>
           <MapPin className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
@@ -90,47 +108,68 @@ export function BusinessContactDetails({
         </div>
       )}
 
-      {business.contact.hours && (
+      {branch.hours && (
         <div className={cardClass}>
           <Clock3 className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
           <div>
             <p className={labelClass}>Hours</p>
-            <p className="mt-1 font-semibold text-ink">{business.contact.hours}</p>
+            <p className="mt-1 font-semibold text-ink">{branch.hours}</p>
           </div>
         </div>
       )}
 
-      {business.contact.email && (
+      {branch.email && (
         <div className={cardClass}>
           <Mail className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
           <div>
             <p className={labelClass}>Email</p>
             <a
-              href={`mailto:${business.contact.email}`}
+              href={`mailto:${branch.email}`}
               className="mt-1 inline-block font-semibold text-ink hover:text-accent"
             >
-              {business.contact.email}
+              {branch.email}
             </a>
           </div>
         </div>
-      )}
-
-      {showMissingNote && !phoneHref && !wa && (
-        <p className="rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60">
-          Please use the form below.
-        </p>
       )}
 
       {embed && (
         <div className="mt-6 overflow-hidden rounded-2xl border border-ink/5">
           <iframe
             src={embed}
-            title={`${satelliteMap ? 'Satellite map' : 'Map'} showing ${business.name}`}
+            title={`${satelliteMap ? 'Satellite map' : 'Map'} showing ${branch.label} in ${branch.city}`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-72 w-full border-0 grayscale-[0.2]"
           />
         </div>
+      )}
+    </div>
+  )
+}
+
+export function BusinessContactDetails({
+  business,
+  showMissingNote = false,
+  satelliteMap = false,
+}: {
+  business: Business
+  showMissingNote?: boolean
+  satelliteMap?: boolean
+}) {
+  const branches = branchesOf(business)
+  const anyPhone = branches.some((branch) => telHrefFor(branch.phone) || waHrefFor(branch.whatsapp))
+
+  return (
+    <div className="space-y-8">
+      {branches.map((branch) => (
+        <BranchDetails key={branch.label} branch={branch} satelliteMap={satelliteMap} />
+      ))}
+
+      {showMissingNote && !anyPhone && (
+        <p className="rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60">
+          Please use the form below.
+        </p>
       )}
     </div>
   )

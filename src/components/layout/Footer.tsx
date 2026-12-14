@@ -4,7 +4,6 @@ import { Logo } from '@/components/brand/Logo'
 import {
   addressLines,
   businessFromPath,
-  businessHref,
   businesses,
   formatPhone,
   telHref,
@@ -163,7 +162,12 @@ export function Footer() {
             </h3>
             <ul className="mt-4 grid gap-2.5">
               {businesses.map((item) => {
-                const href = businessHref(item)
+                // Business sites live on their own subdomains; link there
+                // directly (on preview hosts siteUrl keeps it same-origin).
+                const href = siteUrl(
+                  item.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
+                  '/',
+                )
                 const label = item.shortName
                 return (
                   <li key={item.slug}>

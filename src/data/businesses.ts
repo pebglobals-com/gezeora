@@ -19,6 +19,17 @@ export interface BusinessContact {
   email: string | null
 }
 
+/**
+ * One physical branch of a business. Adding a branch is a data entry only:
+ * append it to the business's `branches` list and the contact pages render it.
+ */
+export interface BusinessBranch extends BusinessContact {
+  label: string
+  city: string
+  region: string | null
+  postalCode: string | null
+}
+
 export interface Business {
   id: string
   name: string
@@ -31,7 +42,9 @@ export interface Business {
   pillar: BusinessPillar
   accent: { primary: string; secondary: string; soft: string }
   icon: BusinessIcon
+  /** Primary branch contact, kept for order/WhatsApp helpers. Mirrors branches[0]. */
   contact: BusinessContact
+  branches: BusinessBranch[]
   services: string[]
   images: BusinessImages
   hasOnlineStore: boolean
@@ -45,6 +58,40 @@ const bakeryHours = 'Monday to Sunday, 8:00 AM to 6:00 PM'
 const riceDepotWarriAddress =
   'Warri/Sapele Road by 2nd Marine Gate Opp Ogbe Primary School Warri Delta State Nigeria'
 const riceDepotWarriNumber = '2347043010485'
+
+const bakeryWarriBranch: BusinessBranch = {
+  label: 'Warri Bakery',
+  city: 'Warri',
+  region: 'Delta State',
+  postalCode: '332104',
+  address: bakeryAddress,
+  phone: bakeryNumber,
+  whatsapp: bakeryNumber,
+  hours: bakeryHours,
+  email: 'warribakery@gezeora.com',
+}
+
+const riceDepotWarriBranch: BusinessBranch = {
+  label: 'Warri Rice Depot',
+  city: 'Warri',
+  region: 'Delta State',
+  postalCode: null,
+  address: riceDepotWarriAddress,
+  phone: riceDepotWarriNumber,
+  whatsapp: riceDepotWarriNumber,
+  hours: null,
+  email: 'ricedepotwarri@gezeora.com',
+}
+
+function primaryContact(branch: BusinessBranch): BusinessContact {
+  return {
+    address: branch.address,
+    phone: branch.phone,
+    whatsapp: branch.whatsapp,
+    hours: branch.hours,
+    email: branch.email,
+  }
+}
 
 export const businesses: Business[] = [
   {
@@ -60,13 +107,8 @@ export const businesses: Business[] = [
     pillar: 'baking',
     accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },
     icon: 'bread',
-    contact: {
-      address: bakeryAddress,
-      phone: bakeryNumber,
-      whatsapp: bakeryNumber,
-      hours: bakeryHours,
-      email: 'warribakery@gezeora.com',
-    },
+    contact: primaryContact(bakeryWarriBranch),
+    branches: [bakeryWarriBranch],
     services: [
       'Bread and baked products',
       'Online ordering',
@@ -98,13 +140,8 @@ export const businesses: Business[] = [
     pillar: 'trading',
     accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
     icon: 'rice',
-    contact: {
-      address: riceDepotWarriAddress,
-      phone: riceDepotWarriNumber,
-      whatsapp: riceDepotWarriNumber,
-      hours: null,
-      email: 'ricedepotwarri@gezeora.com',
-    },
+    contact: primaryContact(riceDepotWarriBranch),
+    branches: [riceDepotWarriBranch],
     services: [
       'Rice sales',
       'Quote and order enquiries',
@@ -170,43 +207,61 @@ export function formatPhone(value: string | null): string | null {
   return `+${number}`
 }
 
-export function telHref(business: Business): string | null {
-  const number = digits(business.contact.phone)
+export function telHrefFor(phone: string | null): string | null {
+  const number = digits(phone)
   return number ? `tel:+${number}` : null
 }
 
-export function waHref(business: Business, message?: string): string | null {
-  const number = digits(business.contact.whatsapp)
+export function telHref(business: Business): string | null {
+  return telHrefFor(business.contact.phone)
+}
+
+export function waHrefFor(whatsapp: string | null, message?: string): string | null {
+  const number = digits(whatsapp)
   if (!number) return null
   const base = `https://wa.me/${number}`
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
-export function addressLines(business: Business): string[] {
-  if (!business.contact.address) return []
-  return business.contact.address
+export function waHref(business: Business, message?: string): string | null {
+  return waHrefFor(business.contact.whatsapp, message)
+}
+
+export function addressLinesFor(address: string | null): string[] {
+  if (!address) return []
+  return address
     .split(',')
     .map((line) => line.trim())
     .filter(Boolean)
 }
 
+export function addressLines(business: Business): string[] {
+  return addressLinesFor(business.contact.address)
+}
+
+export function mapDirectionsHrefFor(address: string | null): string | null {
+  if (!address) return null
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`
+}
+
 export function mapDirectionsHref(business: Business): string | null {
-  if (!business.contact.address) return null
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    business.contact.address,
-  )}`
+  return mapDirectionsHrefFor(business.contact.address)
+}
+
+export function mapEmbedSrcFor(address: string | null): string | null {
+  if (!address) return null
+  return `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`
 }
 
 export function mapEmbedSrc(business: Business): string | null {
-  if (!business.contact.address) return null
-  return `https://www.google.com/maps?q=${encodeURIComponent(
-    business.contact.address,
-  )}&output=embed`
+  return mapEmbedSrcFor(business.contact.address)
+}
+
+export function mapSatelliteEmbedSrcFor(address: string | null): string | null {
+  if (!address) return null
+  return `https://www.google.com/maps?q=${encodeURIComponent(address)}&t=k&z=17&output=embed`
 }
 
 export function mapSatelliteEmbedSrc(business: Business): string | null {
-  if (!business.contact.address) return null
-  return `https://www.google.com/maps?q=${encodeURIComponent(
-    business.contact.address,
-  )}&t=k&z=17&output=embed`
+  return mapSatelliteEmbedSrcFor(business.contact.address)
 }

@@ -10,7 +10,10 @@ import {
   telHref,
   waHref,
 } from '@/data/businesses'
+import { bakery } from '@/data/bakery'
 import { group } from '@/data/group'
+import { riceBusiness } from '@/data/rice'
+import { getSite, siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const groupLinks = [
@@ -24,7 +27,10 @@ const groupLinks = [
 
 export function Footer() {
   const { pathname } = useLocation()
-  const business = businessFromPath(pathname)
+  const site = getSite()
+  const business =
+    businessFromPath(pathname) ??
+    (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
   const phoneHref = business ? telHref(business) : null
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
@@ -126,12 +132,21 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {groupLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className="text-sm text-white/65 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
+                  {business ? (
+                    <a
+                      href={siteUrl('group', link.to === '/businesses' ? '/#businesses' : link.to)}
+                      className="text-sm text-white/65 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.to}
+                      className="text-sm text-white/65 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -147,21 +162,38 @@ export function Footer() {
               Our Businesses
             </h3>
             <ul className="mt-4 grid gap-2.5">
-              {businesses.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    to={businessHref(item)}
-                    className="text-sm text-white/65 transition-colors hover:text-white"
-                  >
+              {businesses.map((item) => {
+                const href = businessHref(item)
+                const label = (
+                  <>
                     {item.shortName}
                     {item.status === 'coming-soon' && (
                       <span className="ml-2 text-[10px] uppercase tracking-wide text-white/35">
                         Coming Soon
                       </span>
                     )}
-                  </Link>
-                </li>
-              ))}
+                  </>
+                )
+                return (
+                  <li key={item.slug}>
+                    {href.startsWith('http') ? (
+                      <a
+                        href={href}
+                        className="text-sm text-white/65 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={href}
+                        className="text-sm text-white/65 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </Link>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
@@ -217,12 +249,25 @@ export function Footer() {
             <p className="mt-1 text-white/30">{group.footerLine}</p>
           </div>
           <nav aria-label="Legal navigation" className="flex flex-wrap gap-4">
-            <Link to="/privacy" className="transition-colors hover:text-white">
-              Privacy policy
-            </Link>
-            <Link to="/terms" className="transition-colors hover:text-white">
-              Terms and conditions
-            </Link>
+            {business ? (
+              <>
+                <a href={siteUrl('group', '/privacy')} className="transition-colors hover:text-white">
+                  Privacy policy
+                </a>
+                <a href={siteUrl('group', '/terms')} className="transition-colors hover:text-white">
+                  Terms and conditions
+                </a>
+              </>
+            ) : (
+              <>
+                <Link to="/privacy" className="transition-colors hover:text-white">
+                  Privacy policy
+                </Link>
+                <Link to="/terms" className="transition-colors hover:text-white">
+                  Terms and conditions
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       </div>

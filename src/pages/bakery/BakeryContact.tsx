@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { BusinessContactDetails } from '@/components/business/BusinessContactDetails'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
-import { ButtonLink } from '@/components/ui/Button'
+import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { siteUrl } from '@/lib/site'
 import { PageHero } from '@/components/ui/PageHero'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { formatPhone } from '@/data/businesses'
@@ -60,10 +61,10 @@ export default function BakeryContact() {
 
       <section className="bg-mist py-10">
         <div className="container-x">
-          <ButtonLink to="/contact" variant="secondary">
+          <ButtonAnchor href={siteUrl('group', '/contact')} variant="secondary">
             See all business contacts
             <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
+          </ButtonAnchor>
         </div>
       </section>
     </>

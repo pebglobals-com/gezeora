@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { businessHref, liveBusinesses, type Business } from '@/data/businesses'
+import { siteUrl } from '@/lib/site'
 import { BusinessIconMark } from '@/components/ui/BusinessIcon'
 import { easeOut } from '@/lib/motion'
 
@@ -54,9 +54,9 @@ export function BusinessSwitcher({ current }: { current: Business }) {
             className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-ink/10 bg-white p-2 shadow-lifted"
           >
             {liveBusinesses.map((business) => (
-              <Link
+              <a
                 key={business.slug}
-                to={businessHref(business)}
+                href={businessHref(business)}
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-mist ${
                   business.slug === current.slug ? 'bg-accent/5 text-accent' : 'text-ink/75'
@@ -74,15 +74,15 @@ export function BusinessSwitcher({ current }: { current: Business }) {
                     {business.city ?? business.category}
                   </span>
                 </span>
-              </Link>
+              </a>
             ))}
-            <Link
-              to="/businesses"
+            <a
+              href={siteUrl('group', '/#businesses')}
               onClick={() => setOpen(false)}
               className="mt-1 block rounded-xl px-3 py-2.5 text-sm font-semibold text-accent hover:bg-mist"
             >
               View all six businesses
-            </Link>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

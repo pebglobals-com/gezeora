@@ -53,7 +53,7 @@ export function RiceLanding({ business }: { business: Business }) {
         title="Rice wholesale, handled with care."
         description={business.description}
         crumbs={[
-          { label: 'Our businesses', to: '/businesses' },
+          { label: 'Our businesses' },
           { label: business.shortName },
         ]}
       />

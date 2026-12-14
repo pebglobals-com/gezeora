@@ -9,27 +9,22 @@ import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { BusinessSwitcher } from '@/components/layout/BusinessSwitcher'
 import { bakeryHref } from '@/data/bakery'
 import {
-  businessFromPath,
   businessHref,
   waHref,
+  type Business,
 } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useBakeryCartCount } from '@/store/cart'
 import { useJsonLd } from '@/hooks/useJsonLd'
 import { businessJsonLd } from '@/lib/jsonld'
+import { siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-export function BusinessLayout() {
+export function BusinessLayout({ business }: { business: Business }) {
   const { pathname } = useLocation()
-  const business = businessFromPath(pathname)
   const cartCount = useBakeryCartCount()
-  const structured = useMemo(
-    () => (business ? businessJsonLd(business) : {}),
-    [business],
-  )
+  const structured = useMemo(() => businessJsonLd(business), [business])
   useJsonLd(structured)
-
-  if (!business) return <Outlet />
 
   const isBakery = business.slug === 'big-dad-bakery-warri'
   const isRice = business.slug === 'rice-wholesale-warri'
@@ -66,13 +61,13 @@ export function BusinessLayout() {
               {business.category} · {business.city ?? 'Gezeora Group'}
             </span>
           </div>
-          <Link
-            to="/"
+          <a
+            href={siteUrl('group', '/')}
             className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
             Back to Gezeora Group
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -102,26 +97,18 @@ export function BusinessLayout() {
               </Link>
             ))}
             <span aria-hidden className="mx-2 h-4 w-px bg-ink/10" />
-            <Link
-              to="/about"
-              state={{ fromBusiness: business.slug }}
-              className={cn(
-                'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
-                pathname === '/about' && 'text-accent',
-              )}
+            <a
+              href={siteUrl('group', '/about')}
+              className="rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent"
             >
               About Gezeora
-            </Link>
-            <Link
-              to="/values"
-              state={{ fromBusiness: business.slug }}
-              className={cn(
-                'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
-                pathname === '/values' && 'text-accent',
-              )}
+            </a>
+            <a
+              href={siteUrl('group', '/values')}
+              className="rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent"
             >
               Our Values
-            </Link>
+            </a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -189,12 +176,12 @@ export function BusinessLayout() {
               {link.label}
             </Link>
           ))}
-          <Link to="/about" state={{ fromBusiness: business.slug }} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
+          <a href={siteUrl('group', '/about')} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
             About Gezeora
-          </Link>
-          <Link to="/values" state={{ fromBusiness: business.slug }} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
+          </a>
+          <a href={siteUrl('group', '/values')} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
             Our Values
-          </Link>
+          </a>
         </div>
       </div>
 

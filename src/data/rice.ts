@@ -1,4 +1,5 @@
 import { getBusiness, waHref, type Business } from '@/data/businesses'
+import { getSite, siteUrl } from '@/lib/site'
 
 export const RICE_SLUG = 'rice-wholesale-warri'
 export const riceBusiness = getBusiness(RICE_SLUG)!
@@ -9,7 +10,15 @@ const referenceKeys = new Map<string, string>([
 ])
 
 export function riceHref(business: Business, path = ''): string {
-  return `/businesses/${business.slug}${path}`
+  if (business.slug !== RICE_SLUG) {
+    return `/businesses/${business.slug}${path}`
+  }
+  const target = path === '' ? '/' : path.startsWith('/') ? path : `/${path}`
+  const site = getSite()
+  if (site === 'rice') return target
+  // See bakeryHref: on the group site the legacy path hard-redirects.
+  if (site === 'group') return `/businesses/${business.slug}${target === '/' ? '' : target}`
+  return siteUrl('rice', target)
 }
 
 export function riceWaLink(business: Business, message?: string): string | null {

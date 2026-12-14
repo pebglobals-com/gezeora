@@ -1,4 +1,5 @@
 import { getBusiness, waHref } from '@/data/businesses'
+import { getSite, siteUrl } from '@/lib/site'
 
 export const BAKERY_SLUG = 'big-dad-bakery-warri'
 export const bakery = getBusiness(BAKERY_SLUG)!
@@ -8,7 +9,14 @@ const referenceKey = `order-ref:${BAKERY_SLUG}`
 const lastReferenceKey = `order-ref-last:${BAKERY_SLUG}`
 
 export function bakeryHref(path = ''): string {
-  return `/businesses/${BAKERY_SLUG}${path}`
+  const target = path === '' ? '/' : path.startsWith('/') ? path : `/${path}`
+  const site = getSite()
+  if (site === 'bakery') return target
+  // On the group site, keep the legacy in-app path: the group router
+  // hard-redirects it to the bakery subdomain, and direct hits are 301ed
+  // by the Pages middleware. This keeps existing group <Link>s working.
+  if (site === 'group') return `/businesses/${BAKERY_SLUG}${target === '/' ? '' : target}`
+  return siteUrl('bakery', target)
 }
 
 export function bakeryWaLink(message?: string): string | null {

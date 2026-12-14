@@ -7,6 +7,7 @@ import {
   nextRiceReference,
 } from '../lib/rice'
 import { verifyTurnstile } from '../lib/turnstile'
+import { siteFromHostname } from '../../src/lib/site'
 import { email as validEmail, phone as validPhone, text as validText } from '../lib/validate'
 import { fail, json, type Context } from '../lib/types'
 
@@ -27,6 +28,24 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   if (typeof body.company_website === 'string' && body.company_website.trim() !== '') {
     return json({ ok: true, reference: null })
+  }
+
+  // Host/slug enforcement on real domains: bakery slug only on the bakery
+  // host, rice slug only on the rice host, no slug only on the group host.
+  // Preview/localhost hosts (site resolution is null) keep prior behaviour;
+  // the ?site= override is client-side only and invisible here.
+  const realSite = siteFromHostname(new URL(request.url).hostname)
+  if (realSite) {
+    const slugForHost = validText(body.businessSlug, 80)
+    const expectedSlug =
+      realSite === 'bakery'
+        ? 'big-dad-bakery-warri'
+        : realSite === 'rice'
+          ? RICE_BUSINESS_SLUG
+          : null
+    if (slugForHost !== expectedSlug) {
+      return fail('Not found.', 404)
+    }
   }
 
   const token = (body.cfTurnstile as string) ?? (body['cf-turnstile-response'] as string)

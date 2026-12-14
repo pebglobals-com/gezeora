@@ -18,7 +18,7 @@ export function RequestQuote({ business }: { business: Business }) {
         title="Tell us what you need."
         description="Build your quote basket, choose collection or delivery, and share your contact details. We will reply with the current rice range, quantities and prices."
         crumbs={[
-          { label: 'Our businesses', to: '/businesses' },
+          { label: 'Our businesses' },
           { label: business.shortName, to: riceHref(business) },
           { label: 'Request a quote' },
         ]}

@@ -1,3 +1,5 @@
+import { getSite, siteUrl } from '@/lib/site'
+
 export type BusinessStatus = 'live' | 'coming-soon'
 export type BusinessCategory = 'Bakery' | 'Rice Wholesale' | 'Fishery' | 'Haulage'
 export type BusinessPillar = 'baking' | 'trading' | 'agriculture' | 'services'
@@ -223,6 +225,22 @@ export function getBusiness(slug: string | undefined): Business | undefined {
 }
 
 export function businessHref(business: Business): string {
+  // Live businesses are served from their own subdomain root. On the group
+  // site we keep the legacy in-app path; the group router hard-redirects it
+  // to the subdomain (and the server middleware 301s direct hits), so plain
+  // React Router <Link>s in group nav/cards keep working.
+  if (business.slug === 'big-dad-bakery-warri') {
+    const site = getSite()
+    if (site === 'bakery') return '/'
+    if (site === 'group') return `/businesses/${business.slug}`
+    return siteUrl('bakery', '/')
+  }
+  if (business.slug === 'rice-wholesale-warri') {
+    const site = getSite()
+    if (site === 'rice') return '/'
+    if (site === 'group') return `/businesses/${business.slug}`
+    return siteUrl('rice', '/')
+  }
   return `/businesses/${business.slug}`
 }
 

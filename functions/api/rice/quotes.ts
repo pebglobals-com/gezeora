@@ -112,7 +112,8 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     unitPriceKobo: number | null
   }> = []
   for (const line of lines) {
-    const product = await getRiceProduct(env.DB, line.productId).catch(() => null)
+    // parseLines guarantees a non-null productId for every pushed line.
+    const product = await getRiceProduct(env.DB, line.productId!).catch(() => null)
     if (product && product.active === 1) {
       resolvedLines.push({
         productId: product.id,
@@ -124,7 +125,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
     } else {
       resolvedLines.push({
         productId: product ? product.id : line.productId,
-        productName: product ? product.name : line.productId,
+        productName: product ? product.name : line.productId!,
         bagSizeLabel: line.bagSizeLabel,
         quantity: line.quantity,
         unitPriceKobo: product?.price_kobo ?? null,

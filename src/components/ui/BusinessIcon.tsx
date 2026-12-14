@@ -1,11 +1,9 @@
-import { Croissant, Fish, Truck, Wheat, type LucideIcon } from 'lucide-react'
+import { Croissant, Wheat, type LucideIcon } from 'lucide-react'
 import type { BusinessIcon } from '@/data/businesses'
 
 const icons: Record<BusinessIcon, LucideIcon> = {
   bread: Croissant,
   rice: Wheat,
-  fish: Fish,
-  truck: Truck,
 }
 
 export function BusinessIconMark({

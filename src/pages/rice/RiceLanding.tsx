@@ -105,7 +105,7 @@ export function RiceLanding({ business }: { business: Business }) {
                     Part of Gezeora
                   </p>
                   <p className="mt-1 font-display text-sm font-semibold text-ink">
-                    One of six businesses
+                    One of two businesses
                   </p>
                 </div>
               </div>
@@ -117,7 +117,7 @@ export function RiceLanding({ business }: { business: Business }) {
       <section className="bg-[#FFF9EC] py-14 sm:py-20">
         <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ['Six businesses', 'Part of the Gezeora family'],
+            ['Two businesses', 'Part of the Gezeora family'],
             ['Warri based', 'Serving customers in Warri'],
             ['Quote first', 'Range and prices confirmed with you'],
             ['Respect and Quality', 'The culture behind our work'],

@@ -32,7 +32,7 @@ export function GroupHero() {
               className="h-7 w-auto"
             />
             <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal/50 sm:inline">
-              Six businesses · One group
+              Two businesses · One group
             </span>
           </motion.div>
 
@@ -55,7 +55,7 @@ export function GroupHero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-charcoal/65 sm:text-lg"
           >
-            {group.shortDescription} Across our six businesses, we serve customers nationwide.
+            {group.shortDescription} Across our two businesses, we serve customers from Warri.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">

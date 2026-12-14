@@ -59,7 +59,7 @@ function CityCard({ city }: { city: BusinessCity }) {
           ))}
         </ul>
 
-        {hasAddress ? (
+        {hasAddress && (
           <div className="mt-6 rounded-2xl bg-cream/70 p-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal/50">
               Gezeora Commercial Enterprise Bakery Warri&apos;s location
@@ -82,13 +82,6 @@ function CityCard({ city }: { city: BusinessCity }) {
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
             )}
-          </div>
-        ) : (
-          <div className="mt-6 rounded-2xl border border-dashed border-charcoal/20 bg-ivory/50 p-4 text-sm text-charcoal/65">
-            <p className="font-semibold text-charcoal/80">Opening soon online</p>
-            <p className="mt-1 leading-relaxed">
-              Details for our Port Harcourt businesses will be published here when available.
-            </p>
           </div>
         )}
       </div>
@@ -114,14 +107,11 @@ export function OperatingCities() {
           tone="heritage"
           eyebrow="Where we operate"
           title="Nationwide coverage."
-          description="Our businesses serve customers across Nigeria, with more locations being added."
+          description="Our businesses operate from Warri."
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6">
           <Reveal>
             <CityCard city="Warri" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <CityCard city="Port Harcourt" />
           </Reveal>
         </div>
       </div>

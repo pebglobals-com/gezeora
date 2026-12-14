@@ -14,8 +14,6 @@ import { easeOut } from '@/lib/motion'
 const Home = lazy(() => import('@/pages/Home'))
 const About = lazy(() => import('@/pages/About'))
 const Values = lazy(() => import('@/pages/Values'))
-const BusinessesDirectory = lazy(() => import('@/pages/BusinessesDirectory'))
-const ComingSoon = lazy(() => import('@/pages/ComingSoon'))
 const Contact = lazy(() => import('@/pages/Contact'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
@@ -55,7 +53,6 @@ function BusinessLandingRoute() {
   const business = getBusiness(slug)
 
   if (!business) return <NotFound />
-  if (business.status === 'coming-soon') return <ComingSoon />
   return <BusinessLanding business={business} />
 }
 

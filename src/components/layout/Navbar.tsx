@@ -29,7 +29,6 @@ function isPathActive(pathname: string, to: string) {
 function BusinessTile({ slug }: { slug: string }) {
   const business = businesses.find((item) => item.slug === slug)
   if (!business) return null
-  const live = business.status === 'live'
 
   return (
     <Link
@@ -50,11 +49,6 @@ function BusinessTile({ slug }: { slug: string }) {
           {business.city && (
             <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-[10px] font-semibold text-ink/55">
               {business.city}
-            </span>
-          )}
-          {!live && (
-            <span className="rounded-full bg-sun/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#946000]">
-              Coming Soon
             </span>
           )}
         </span>
@@ -106,7 +100,7 @@ function MegaPanel({ onNavigate }: { onNavigate: () => void }) {
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-ink/5 pt-5">
           <p className="text-xs text-ink/50">
-            Six businesses with nationwide coverage.
+            Two businesses in Warri.
           </p>
           <Link
             to="/businesses"
@@ -398,9 +392,7 @@ export function Navbar() {
                                   {business.shortName}
                                 </span>
                                 <span className="block text-xs text-ink/50">
-                                  {business.status === 'live'
-                                    ? business.city ?? business.category
-                                    : 'Coming Soon'}
+                                  {business.city ?? business.category}
                                 </span>
                               </span>
                             </Link>

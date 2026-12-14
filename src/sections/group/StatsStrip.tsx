@@ -7,9 +7,9 @@ type Stat =
   | { text: string; label: string; detail: string }
 
 const stats: Stat[] = [
-  { value: 6, label: 'Businesses', detail: 'Across the Gezeora family' },
-  { text: 'Nationwide', label: 'Coverage', detail: 'Serving customers across Nigeria' },
-  { value: 4, label: 'Sectors', detail: 'Bakery, rice, fishery, haulage' },
+  { value: 2, label: 'Businesses', detail: 'Bakery Warri and Rice Depot Warri' },
+  { text: 'Warri', label: 'Based in', detail: 'Both businesses operate from Warri' },
+  { value: 5, label: 'Values', detail: 'Respect and Quality guide us' },
 ]
 
 export function StatsStrip() {

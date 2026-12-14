@@ -14,7 +14,6 @@ import {
   type BusinessCity,
 } from '@/data/businesses'
 import { sectionVisuals } from '@/data/section-visuals'
-import { showIllustrativeLabels, stockPhotos } from '@/data/stock-photos'
 import { easeOut } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -40,8 +39,8 @@ export function BusinessShowcase() {
         <SectionHeading
           tone="heritage"
           eyebrow="Our businesses"
-          title="Six businesses. One Gezeora family."
-          description="Explore what we do across bakery, rice sales, fishery and haulage."
+          title="Two businesses. One Gezeora family."
+          description="Explore our bakery and rice sales depot in Warri."
           action={
             <ButtonLink to="/businesses" variant="ivory">
               Full directory
@@ -105,48 +104,18 @@ export function BusinessShowcase() {
                 )}
               >
                 <div className="relative">
-                  {stockPhotos[business.slug] ? (
-                    <div
-                      className={cn(
-                        'relative overflow-hidden bg-charcoal',
-                        index === 0 && sector === 'All' && city === 'All'
-                          ? 'aspect-[21/9]'
-                          : 'aspect-[16/10]',
-                      )}
-                    >
-                      <img
-                        src={stockPhotos[business.slug].src}
-                        alt={stockPhotos[business.slug].alt}
-                        width={stockPhotos[business.slug].width}
-                        height={stockPhotos[business.slug].height}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-full object-cover"
-                      />
-                      <div
-                        aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent"
-                      />
-                      {showIllustrativeLabels && (
-                        <span className="absolute bottom-3 right-3 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-ink/70 backdrop-blur">
-                          Illustrative image
-                        </span>
-                      )}
-                    </div>
-                  ) : (
-                    <DesignedVisual
-                      business={business}
-                      className={cn(
-                        'w-full',
-                        index === 0 && sector === 'All' && city === 'All'
-                          ? 'aspect-[21/9]'
-                          : 'aspect-[16/10]',
-                      )}
-                      label={business.category}
-                    />
-                  )}
+                  <DesignedVisual
+                    business={business}
+                    className={cn(
+                      'w-full',
+                      index === 0 && sector === 'All' && city === 'All'
+                        ? 'aspect-[21/9]'
+                        : 'aspect-[16/10]',
+                    )}
+                    label={business.category}
+                  />
                   <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink backdrop-blur">
-                    {business.status === 'live' ? 'Live now' : 'Coming Soon'}
+                    Live now
                   </span>
                 </div>
 
@@ -172,7 +141,7 @@ export function BusinessShowcase() {
                     to={businessHref(business)}
                     className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-wine px-4 text-sm font-semibold text-ivory transition-colors hover:bg-wine-800"
                   >
-                    {business.status === 'live' ? 'Visit Business' : 'Learn more'}
+                    Visit Business
                     <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </div>

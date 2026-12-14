@@ -78,7 +78,7 @@ export function BrandShowcase() {
                       >
                         {brand.name.charAt(0)}
                       </span>
-                      <span className="mt-4 text-xs text-ink/45">Brand photos coming soon</span>
+                      <span className="mt-4 text-xs text-ink/45">Brand photos unavailable</span>
                     </span>
                   )}
                   <span className="absolute left-4 top-4 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/30">

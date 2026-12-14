@@ -151,7 +151,7 @@ export default function ProductDetail() {
                 <span className="font-display text-xl font-semibold text-ink/80">
                   {product.brand}
                 </span>
-                <span className="text-xs text-ink/45">Product photo coming soon</span>
+                <span className="text-xs text-ink/45">Photo unavailable</span>
               </div>
             )}
 

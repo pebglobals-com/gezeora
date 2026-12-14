@@ -7,7 +7,7 @@ function staticPaths(): string[] {
 
 function businessPaths(): string[] {
   const paths: string[] = []
-  for (const business of businesses.filter((item) => item.status === 'live')) {
+  for (const business of businesses) {
     const base = `/businesses/${business.slug}`
     paths.push(base)
     if (business.slug === 'big-dad-bakery-warri') {

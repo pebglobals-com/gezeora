@@ -29,12 +29,6 @@ export function BusinessContactDetails({
   const directions = mapDirectionsHref(business)
   const embed = satelliteMap ? mapSatelliteEmbedSrc(business) : mapEmbedSrc(business)
   const lines = addressLines(business)
-  const hasAny =
-    lines.length > 0 ||
-    Boolean(phoneHref) ||
-    Boolean(wa) ||
-    Boolean(business.contact.hours) ||
-    Boolean(business.contact.email)
 
   return (
     <div className="space-y-3">
@@ -123,13 +117,7 @@ export function BusinessContactDetails({
 
       {showMissingNote && !phoneHref && !wa && (
         <p className="rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60">
-          Phone and WhatsApp details will be added soon. Please use the form below.
-        </p>
-      )}
-
-      {!hasAny && !showMissingNote && (
-        <p className="rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60">
-          Contact details coming soon.
+          Please use the form below.
         </p>
       )}
 

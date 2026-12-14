@@ -164,16 +164,7 @@ export function Footer() {
             <ul className="mt-4 grid gap-2.5">
               {businesses.map((item) => {
                 const href = businessHref(item)
-                const label = (
-                  <>
-                    {item.shortName}
-                    {item.status === 'coming-soon' && (
-                      <span className="ml-2 text-[10px] uppercase tracking-wide text-white/35">
-                        Coming Soon
-                      </span>
-                    )}
-                  </>
-                )
+                const label = item.shortName
                 return (
                   <li key={item.slug}>
                     {href.startsWith('http') ? (

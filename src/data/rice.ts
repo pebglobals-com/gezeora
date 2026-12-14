@@ -4,10 +4,7 @@ import { getSite, siteUrl } from '@/lib/site'
 export const RICE_SLUG = 'rice-wholesale-warri'
 export const riceBusiness = getBusiness(RICE_SLUG)!
 
-const referenceKeys = new Map<string, string>([
-  ['rice-wholesale-warri', 'RWW'],
-  ['rice-wholesale-port-harcourt', 'RPH'],
-])
+const referenceKeys = new Map<string, string>([['rice-wholesale-warri', 'RWW']])
 
 export function riceHref(business: Business, path = ''): string {
   if (business.slug !== RICE_SLUG) {

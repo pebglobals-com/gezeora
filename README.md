@@ -1,6 +1,6 @@
 # Gezeora Commercial Enterprises Nigeria
 
-Production website for the Gezeora group: a group shell plus two live businesses — Gezeora Commercial Enterprise Bakery Warri and Gezeora Commercial Enterprise Rice Sales Depot Warri — and Coming Soon pages for the other four businesses.
+Production website for the Gezeora group: a group shell plus two live businesses — Gezeora Commercial Enterprise Bakery Warri and Gezeora Commercial Enterprise Rice Sales Depot Warri.
 
 ## Stack
 
@@ -29,7 +29,7 @@ npm run optimize-images
 
 ## Where to edit content
 
-- **All six businesses**: `src/data/businesses.ts`. Unknown values stay `null`; the UI hides them or uses an honest fallback. Add real photos for a business in `public/images/<business-slug>/`; the next build picks them up through `src/data/business-photos.json` with no code changes.
+- **Both businesses**: `src/data/businesses.ts`. Unknown values stay `null`; the UI hides them or uses an honest fallback. Add real photos for a business in `public/images/<business-slug>/`; the next build picks them up through `src/data/business-photos.json` with no code changes.
 - **Group homepage office gallery**: drop office exterior photos into the repo-root `office/` folder. `npm run dev` / `npm run build` optimizes them into `public/office/` and updates the rotating hero gallery automatically.
 - **Group facts** (mission, vision, culture, values, contact): `src/data/group.ts`.
 - **Bakery products**: `src/data/products.ts`. `price: 0` renders "Price on request" and becomes an enquiry line only; card payment is blocked for such items.
@@ -67,7 +67,6 @@ Full instructions: `docs/DEPLOY.md`.
 
 - [ ] Confirm all product prices and pack sizes, or leave them as enquiries
 - [ ] Confirm the rice range via `rice-products.ts`
-- [ ] Supply Port Harcourt, fishery and haulage contact details when ready
 - [ ] Add real business photos to their `public/images/<slug>/` folders
 - [ ] Set and verify D1, Resend, Turnstile, Paystack and admin credentials
 - [ ] Lawyer review of Privacy and Terms

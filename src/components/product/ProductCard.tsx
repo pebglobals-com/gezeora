@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="mt-4 font-display text-lg font-semibold text-ink/80">
               {product.brand}
             </span>
-            <span className="mt-1 text-xs text-ink/45">Product photo coming soon</span>
+            <span className="mt-1 text-xs text-ink/45">Photo unavailable</span>
           </span>
         )}
 

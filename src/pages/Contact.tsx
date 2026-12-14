@@ -7,7 +7,7 @@ import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 
 type Filter = 'All' | BusinessCity
-const filters: Filter[] = ['All', 'Warri', 'Port Harcourt']
+const filters: Filter[] = ['All', 'Warri']
 
 function groupTitle(filter: Filter) {
   if (filter === 'All') return 'All businesses'

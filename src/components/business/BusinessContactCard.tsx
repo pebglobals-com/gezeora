@@ -31,7 +31,6 @@ export function BusinessContactCard({
     Boolean(wa) ||
     Boolean(business.contact.hours) ||
     Boolean(business.contact.email)
-  const live = business.status === 'live'
 
   return (
     <motion.article
@@ -48,16 +47,12 @@ export function BusinessContactCard({
           </h3>
           <p className="mt-1 text-sm text-ink/55">{business.city ?? 'Location to be announced'}</p>
         </div>
-        <span
-          className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
-            live ? 'bg-accent/10 text-accent' : 'bg-sun/15 text-[#946000]'
-          }`}
-        >
-          {live ? 'Live' : 'Coming Soon'}
+        <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-accent">
+          Live
         </span>
       </div>
 
-      {hasDetails ? (
+      {hasDetails && (
         <div className="mt-5 space-y-2.5 text-sm text-ink/65">
           {lines.length > 0 && (
             <p className="flex items-start gap-2.5">
@@ -101,10 +96,6 @@ export function BusinessContactCard({
             </p>
           )}
         </div>
-      ) : (
-        <p className="mt-5 rounded-xl border border-dashed border-ink/15 bg-mist/40 p-4 text-sm text-ink/60">
-          Contact details coming soon
-        </p>
       )}
 
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-accent">

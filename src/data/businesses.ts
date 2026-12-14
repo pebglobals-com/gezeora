@@ -1,10 +1,9 @@
 import { getSite, siteUrl } from '@/lib/site'
 
-export type BusinessStatus = 'live' | 'coming-soon'
-export type BusinessCategory = 'Bakery' | 'Rice Wholesale' | 'Fishery' | 'Haulage'
-export type BusinessPillar = 'baking' | 'trading' | 'agriculture' | 'services'
-export type BusinessCity = 'Warri' | 'Port Harcourt'
-export type BusinessIcon = 'bread' | 'rice' | 'fish' | 'truck'
+export type BusinessCategory = 'Bakery' | 'Rice Wholesale'
+export type BusinessPillar = 'baking' | 'trading'
+export type BusinessCity = 'Warri'
+export type BusinessIcon = 'bread' | 'rice'
 
 export interface BusinessImages {
   folder: string
@@ -36,7 +35,6 @@ export interface Business {
   services: string[]
   images: BusinessImages
   hasOnlineStore: boolean
-  status: BusinessStatus
   rating: { value: number; reviewCount: number } | null
 }
 
@@ -47,14 +45,6 @@ const bakeryHours = 'Monday to Sunday, 8:00 AM to 6:00 PM'
 const riceDepotWarriAddress =
   'Warri/Sapele Road by 2nd Marine Gate Opp Ogbe Primary School Warri Delta State Nigeria'
 const riceDepotWarriNumber = '2347043010485'
-
-const emptyContact: BusinessContact = {
-  address: null,
-  phone: null,
-  whatsapp: null,
-  hours: null,
-  email: null,
-}
 
 export const businesses: Business[] = [
   {
@@ -93,27 +83,7 @@ export const businesses: Business[] = [
       alt: 'Big Dad bakery products and production in Warri',
     },
     hasOnlineStore: true,
-    status: 'live',
     rating: { value: 4.1, reviewCount: 13 },
-  },
-  {
-    id: 'big-dad-bakery-port-harcourt',
-    name: 'Gezeora Commercial Enterprise Bakery Port Harcourt',
-    shortName: 'Bakery PH',
-    slug: 'big-dad-bakery-port-harcourt',
-    city: 'Port Harcourt',
-    tagline: 'Bringing the Big Dad range to Port Harcourt.',
-    description: 'A future Gezeora Commercial Enterprise Bakery location serving Port Harcourt.',
-    category: 'Bakery',
-    pillar: 'baking',
-    accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },
-    icon: 'bread',
-    contact: { ...emptyContact },
-    services: [],
-    images: { folder: 'big-dad-bakery-port-harcourt', keys: [], alt: '' },
-    hasOnlineStore: true,
-    status: 'coming-soon',
-    rating: null,
   },
   {
     id: 'rice-wholesale-warri',
@@ -146,79 +116,12 @@ export const businesses: Business[] = [
       alt: 'Rice bags stacked inside the Gezeora rice depot warehouse in Warri',
     },
     hasOnlineStore: false,
-    status: 'live',
-    rating: null,
-  },
-  {
-    id: 'rice-wholesale-port-harcourt',
-    name: 'Gezeora Commercial Enterprise Rice Sales Depot Port Harcourt',
-    shortName: 'Rice Depot PH',
-    slug: 'rice-wholesale-port-harcourt',
-    city: 'Port Harcourt',
-    tagline: 'Rice sales for Port Harcourt, coming soon.',
-    description: 'A future Gezeora rice sales depot serving Port Harcourt.',
-    category: 'Rice Wholesale',
-    pillar: 'trading',
-    accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
-    icon: 'rice',
-    contact: { ...emptyContact },
-    services: [],
-    images: { folder: 'rice-wholesale-port-harcourt', keys: [], alt: '' },
-    hasOnlineStore: false,
-    status: 'coming-soon',
-    rating: null,
-  },
-  {
-    id: 'fishery',
-    name: 'Gezeora Commercial Enterprise Fishery',
-    shortName: 'Gezeora Fishery',
-    slug: 'fishery',
-    city: null,
-    tagline: 'A future part of the Gezeora family.',
-    description: 'A planned Gezeora fishery business. Details will be published when available.',
-    category: 'Fishery',
-    pillar: 'agriculture',
-    accent: { primary: '#0A3FBF', secondary: '#22C7F2', soft: '#E9F9FF' },
-    icon: 'fish',
-    contact: { ...emptyContact },
-    services: [],
-    images: { folder: 'fishery', keys: [], alt: '' },
-    hasOnlineStore: false,
-    status: 'coming-soon',
-    rating: null,
-  },
-  {
-    id: 'haulage',
-    name: 'Gezeora Commercial Enterprise Haulage',
-    shortName: 'Gezeora Haulage',
-    slug: 'haulage',
-    city: null,
-    tagline: 'A future part of the Gezeora family.',
-    description: 'A planned Gezeora haulage and logistics business. Details will be published when available.',
-    category: 'Haulage',
-    pillar: 'services',
-    accent: { primary: '#0B1530', secondary: '#FF9500', soft: '#EEF1F7' },
-    icon: 'truck',
-    contact: { ...emptyContact },
-    services: [],
-    images: { folder: 'haulage', keys: [], alt: '' },
-    hasOnlineStore: false,
-    status: 'coming-soon',
     rating: null,
   },
 ]
 
-export const liveBusinesses = businesses.filter((business) => business.status === 'live')
-export const comingSoonBusinesses = businesses.filter(
-  (business) => business.status === 'coming-soon',
-)
-export const businessCategories: BusinessCategory[] = [
-  'Bakery',
-  'Rice Wholesale',
-  'Fishery',
-  'Haulage',
-]
-export const businessCities: BusinessCity[] = ['Warri', 'Port Harcourt']
+export const businessCategories: BusinessCategory[] = ['Bakery', 'Rice Wholesale']
+export const businessCities: BusinessCity[] = ['Warri']
 
 export function getBusiness(slug: string | undefined): Business | undefined {
   return businesses.find((business) => business.slug === slug)

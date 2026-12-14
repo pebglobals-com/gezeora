@@ -15,9 +15,9 @@ export interface SiteMeta {
 /** Per-host default meta used by the Pages middleware HTML rewrite (Phase 1, Risk 4). */
 export const SITE_META: Record<SiteId, SiteMeta> = {
   group: {
-    title: 'Gezeora Commercial Enterprises Nigeria — Six businesses, nationwide coverage',
+    title: 'Gezeora Commercial Enterprises Nigeria — Bakery and rice sales in Warri',
     description:
-      'Gezeora Commercial Enterprises Nigeria: baking and confectioneries, trading, and agricultural products and services across Nigeria.',
+      'Gezeora Commercial Enterprises Nigeria: Gezeora Commercial Enterprise Bakery Warri and Gezeora Commercial Enterprise Rice Sales Depot Warri.',
     ogImage: '/images/og/gezeora-home.jpg',
   },
   bakery: {

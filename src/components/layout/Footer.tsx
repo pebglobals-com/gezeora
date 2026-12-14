@@ -110,7 +110,12 @@ export function Footer() {
           </div>
         )}
 
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.9fr]">
+        <div
+          className={cn(
+            'grid gap-12',
+            business ? 'lg:grid-cols-[1.3fr_0.8fr_1fr]' : 'lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.9fr]',
+          )}
+        >
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">{group.mission}</p>
@@ -129,28 +134,31 @@ export function Footer() {
               Gezeora
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {groupLinks.map((link) => (
-                <li key={link.label}>
-                  {business ? (
-                    <a
-                      href={siteUrl('group', link.to === '/businesses' ? '/#businesses' : link.to)}
-                      className="text-sm text-white/65 transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
+              {business ? (
+                <li>
+                  <a
+                    href={siteUrl('group', '/')}
+                    className="text-sm text-white/65 transition-colors hover:text-white"
+                  >
+                    Gezeora Group
+                  </a>
+                </li>
+              ) : (
+                groupLinks.map((link) => (
+                  <li key={link.label}>
                     <Link
                       to={link.to}
                       className="text-sm text-white/65 transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
-                  )}
-                </li>
-              ))}
+                  </li>
+                ))
+              )}
             </ul>
           </nav>
 
+          {!business && (
           <nav aria-label="Footer businesses navigation">
             <h3
               className={cn(
@@ -191,6 +199,7 @@ export function Footer() {
               })}
             </ul>
           </nav>
+          )}
 
           <div>
             <h3
@@ -202,7 +211,9 @@ export function Footer() {
               Contact
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-white/60">
-              Find contact details for every Gezeora business or send a general enquiry.
+              {business
+                ? 'Contact this business or send it an enquiry.'
+                : 'Find contact details for every Gezeora business or send a general enquiry.'}
             </p>
             {!business && (
               <a

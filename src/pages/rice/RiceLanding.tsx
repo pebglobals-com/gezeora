@@ -52,10 +52,7 @@ export function RiceLanding({ business }: { business: Business }) {
         eyebrow="Rice wholesale · Warri"
         title="Rice wholesale, handled with care."
         description={business.description}
-        crumbs={[
-          { label: 'Our businesses' },
-          { label: business.shortName },
-        ]}
+        crumbs={[{ label: business.shortName }]}
       />
 
       <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#FFF9EC]">
@@ -105,7 +102,7 @@ export function RiceLanding({ business }: { business: Business }) {
                     Part of Gezeora
                   </p>
                   <p className="mt-1 font-display text-sm font-semibold text-ink">
-                    One of two businesses
+                    Rice sales in Warri
                   </p>
                 </div>
               </div>
@@ -115,9 +112,8 @@ export function RiceLanding({ business }: { business: Business }) {
       </section>
 
       <section className="bg-[#FFF9EC] py-14 sm:py-20">
-        <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ['Two businesses', 'Part of the Gezeora family'],
             ['Warri based', 'Serving customers in Warri'],
             ['Quote first', 'Range and prices confirmed with you'],
             ['Respect and Quality', 'The culture behind our work'],

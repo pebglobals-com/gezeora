@@ -6,7 +6,6 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { ToastViewport } from '@/components/ui/Toast'
 import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
-import { BusinessSwitcher } from '@/components/layout/BusinessSwitcher'
 import { bakeryHref } from '@/data/bakery'
 import {
   businessHref,
@@ -66,7 +65,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
-            Back to Gezeora Group
+            Gezeora Group
           </a>
         </div>
       </div>
@@ -80,7 +79,6 @@ export function BusinessLayout({ business }: { business: Business }) {
             >
               {business.name}
             </Link>
-            <BusinessSwitcher current={business} />
           </div>
 
           <nav aria-label={`${business.shortName} navigation`} className="hidden items-center gap-1 xl:flex">
@@ -96,19 +94,6 @@ export function BusinessLayout({ business }: { business: Business }) {
                 {link.label}
               </Link>
             ))}
-            <span aria-hidden className="mx-2 h-4 w-px bg-ink/10" />
-            <a
-              href={siteUrl('group', '/about')}
-              className="rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent"
-            >
-              About Gezeora
-            </a>
-            <a
-              href={siteUrl('group', '/values')}
-              className="rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent"
-            >
-              Our Values
-            </a>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -176,12 +161,6 @@ export function BusinessLayout({ business }: { business: Business }) {
               {link.label}
             </Link>
           ))}
-          <a href={siteUrl('group', '/about')} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
-            About Gezeora
-          </a>
-          <a href={siteUrl('group', '/values')} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
-            Our Values
-          </a>
         </div>
       </div>
 

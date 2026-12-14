@@ -95,15 +95,7 @@ export function AboutTeaser() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink to="/values" state={{ fromBusiness: bakery.slug }} variant="secondary">
-                What we stand for
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink to="/about" state={{ fromBusiness: bakery.slug }} variant="ghost">
-                About Gezeora
-                <ArrowUpRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink to={bakeryHref('/shop')} variant="ghost">
+              <ButtonLink to={bakeryHref('/shop')} variant="secondary">
                 Explore products
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>

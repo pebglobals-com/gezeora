@@ -9,6 +9,7 @@ const outDir = path.join(root, 'public', 'office')
 const dataOut = path.join(root, 'src', 'data', 'office-photos.json')
 
 const WIDTHS = [640, 1200, 1600]
+const HERO_MIN_WIDTH = 1200
 const IMAGE_RE = /\.(png|jpe?g|webp|avif)$/i
 
 const slugify = (name) =>
@@ -52,7 +53,11 @@ async function main() {
       const filename = `${stem}-${width}.webp`
       await sharp(source)
         .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 80, effort: 4 })
+        .webp({
+          quality: width >= HERO_MIN_WIDTH ? 88 : 80,
+          smartSubsample: width >= HERO_MIN_WIDTH,
+          effort: 4,
+        })
         .toFile(path.join(outDir, filename))
       variants.push({ w: width, h: height, src: `/office/${filename}` })
     }

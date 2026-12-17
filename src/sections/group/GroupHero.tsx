@@ -1,83 +1,272 @@
-import { type CSSProperties, useCallback, useEffect, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { motion, useAnimationControls, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
 import { group } from '@/data/group'
-import { officePhotos } from '@/data/office'
+import { officePhotos, type OfficePhoto } from '@/data/office'
 import { fadeUp, stagger } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const SLIDE_INTERVAL_MS = 4500
 const FADE_DURATION_MS = SLIDE_INTERVAL_MS < 2500 ? SLIDE_INTERVAL_MS * 0.4 : 1200
+const FADE_DURATION_S = FADE_DURATION_MS / 1000
 
-interface GalleryLayer {
-  id: number
+type SlideRole = 'current' | 'previous' | 'hidden'
+type SlideControls = ReturnType<typeof useAnimationControls>
+
+interface HeroSlideProps {
+  photo: OfficePhoto
   index: number
+  role: SlideRole
+  fadeRequestId: number | null
+  reduceMotion: boolean
+  controlsRef: { current: Array<SlideControls | null> }
+  onFadeComplete: (index: number, requestId: number) => void
 }
 
-interface GallerySlides {
-  target: number
-  settledId: number
-  settledIndex: number
-  incoming: GalleryLayer | null
-  nextId: number
+function waitForImageReady(src: string): Promise<void> {
+  return new Promise((resolve) => {
+    const image = new window.Image()
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      resolve()
+    }
+
+    image.src = src
+
+    if (typeof image.decode === 'function') {
+      image
+        .decode()
+        .then(finish)
+        .catch(() => {
+          if (image.complete) {
+            finish()
+            return
+          }
+          image.addEventListener('load', finish, { once: true })
+          image.addEventListener('error', finish, { once: true })
+        })
+      return
+    }
+
+    if (image.complete) {
+      finish()
+      return
+    }
+    image.addEventListener('load', finish, { once: true })
+    image.addEventListener('error', finish, { once: true })
+  })
+}
+
+function HeroSlide({
+  photo,
+  index,
+  role,
+  fadeRequestId,
+  reduceMotion,
+  controlsRef,
+  onFadeComplete,
+}: HeroSlideProps) {
+  const controls = useAnimationControls()
+
+  useLayoutEffect(() => {
+    controlsRef.current[index] = controls
+    return () => {
+      if (controlsRef.current[index] === controls) controlsRef.current[index] = null
+    }
+  }, [controls, controlsRef, index])
+
+  useLayoutEffect(() => {
+    controls.stop()
+
+    if (fadeRequestId === null) {
+      controls.set({ opacity: role === 'hidden' ? 0 : 1 })
+      return
+    }
+
+    if (reduceMotion) {
+      controls.set({ opacity: 1 })
+      return
+    }
+
+    controls.set({ opacity: 0 })
+    void controls.start({ opacity: 1 }, { duration: FADE_DURATION_S, ease: 'easeInOut' })
+  }, [controls, fadeRequestId, reduceMotion, role])
+
+  const zIndex = role === 'current' ? 20 : role === 'previous' ? 10 : 0
+  const style = {
+    zIndex,
+    ...(photo.focalPoint ? { '--photo-focal': photo.focalPoint } : {}),
+  } as CSSProperties
+
+  return (
+    <motion.img
+      src={photo.src}
+      srcSet={photo.srcSet}
+      sizes="100vw"
+      width={photo.width}
+      height={photo.height}
+      alt={photo.alt}
+      loading="eager"
+      fetchPriority={index === 0 ? 'high' : undefined}
+      decoding="async"
+      aria-hidden={role === 'current' ? undefined : 'true'}
+      initial={{ opacity: index === 0 ? 1 : 0 }}
+      animate={controls}
+      onAnimationComplete={() => {
+        if (fadeRequestId !== null) onFadeComplete(index, fadeRequestId)
+      }}
+      style={style}
+      className="absolute inset-0 size-full object-contain md:object-cover md:[object-position:var(--photo-focal,50%_50%)]"
+    />
+  )
+}
+
+interface GalleryState {
+  current: number
+  previous: number
+  pending: number | null
+  requestId: number
+  fading: boolean
 }
 
 export function GroupHero() {
   const reduceMotion = useReducedMotion() ?? false
   const count = officePhotos.length
-  const [slides, setSlides] = useState<GallerySlides>({
-    target: 0,
-    settledId: 0,
-    settledIndex: 0,
-    incoming: null,
-    nextId: 1,
+  const [gallery, setGallery] = useState<GalleryState>({
+    current: 0,
+    previous: 0,
+    pending: null,
+    requestId: 0,
+    fading: false,
   })
+  const galleryRef = useRef(gallery)
+  const controlsRef = useRef<Array<SlideControls | null>>([])
+  const readyImagesRef = useRef(new Map<string, Promise<void>>())
+  const reduceMotionRef = useRef(reduceMotion)
+  reduceMotionRef.current = reduceMotion
+
   const [photoHovered, setPhotoHovered] = useState(false)
   const [controlFocused, setControlFocused] = useState(false)
   const [pageVisible, setPageVisible] = useState(() => document.visibilityState === 'visible')
   const [timerResetKey, setTimerResetKey] = useState(0)
 
-  const moveTo = useCallback(
-    (resolveTarget: (current: number) => number) => {
-      if (count === 0) return
-      setSlides((previous) => {
-        const target = ((resolveTarget(previous.target) % count) + count) % count
-        if (target === previous.target) return previous
+  const applyGallery = useCallback((next: GalleryState) => {
+    galleryRef.current = next
+    setGallery(next)
+  }, [])
 
-        if (reduceMotion) {
-          return {
-            target,
-            settledId: previous.nextId,
-            settledIndex: target,
-            incoming: null,
-            nextId: previous.nextId + 1,
-          }
+  const ensureImageReady = useCallback((src: string) => {
+    const cache = readyImagesRef.current
+    const existing = cache.get(src)
+    if (existing) return existing
+    const promise = waitForImageReady(src)
+    cache.set(src, promise)
+    return promise
+  }, [])
+
+  const activateWhenReady = useCallback(
+    (index: number, requestId: number) => {
+      const photo = officePhotos[index]
+      if (!photo) return
+      void ensureImageReady(photo.src).then(() => {
+        const latest = galleryRef.current
+        if (latest.requestId !== requestId || latest.pending !== index || latest.fading) return
+
+        if (reduceMotionRef.current) {
+          const targetControls = controlsRef.current[index]
+          targetControls?.stop()
+          targetControls?.set({ opacity: 1 })
+          applyGallery({
+            current: index,
+            previous: index,
+            pending: null,
+            requestId,
+            fading: false,
+          })
+          return
         }
 
-        return {
-          ...previous,
-          target,
-          incoming: { id: previous.nextId, index: target },
-          nextId: previous.nextId + 1,
-        }
+        applyGallery({
+          current: index,
+          previous: latest.current,
+          pending: null,
+          requestId,
+          fading: true,
+        })
       })
     },
-    [count, reduceMotion],
+    [applyGallery, ensureImageReady],
   )
 
-  const finishFade = useCallback((layerId: number) => {
-    setSlides((previous) => {
-      if (!previous.incoming || previous.incoming.id !== layerId) return previous
-      return {
-        target: previous.target,
-        settledId: previous.incoming.id,
-        settledIndex: previous.incoming.index,
-        incoming: null,
-        nextId: previous.nextId,
+  const handleFadeComplete = useCallback(
+    (index: number, requestId: number) => {
+      const latest = galleryRef.current
+      if (!latest.fading || latest.requestId !== requestId || latest.current !== index) return
+      applyGallery({
+        current: latest.current,
+        previous: latest.current,
+        pending: null,
+        requestId: latest.requestId,
+        fading: false,
+      })
+    },
+    [applyGallery],
+  )
+
+  const requestMove = useCallback(
+    (resolveTarget: (latest: number) => number) => {
+      if (count === 0) return
+      const latest = galleryRef.current
+      const anchor = latest.pending ?? latest.current
+      const target = ((resolveTarget(anchor) % count) + count) % count
+
+      if (latest.fading) {
+        if (target === latest.current) return
+        const currentControls = controlsRef.current[latest.current]
+        currentControls?.stop()
+        currentControls?.set({ opacity: 1 })
+        const requestId = latest.requestId + 1
+        applyGallery({
+          current: latest.current,
+          previous: latest.current,
+          pending: target,
+          requestId,
+          fading: false,
+        })
+        activateWhenReady(target, requestId)
+        return
       }
-    })
-  }, [])
+
+      if (target === latest.current) {
+        if (latest.pending !== null) {
+          applyGallery({
+            ...latest,
+            previous: latest.current,
+            pending: null,
+            requestId: latest.requestId + 1,
+            fading: false,
+          })
+        }
+        return
+      }
+
+      if (target === latest.pending) return
+
+      const requestId = latest.requestId + 1
+      applyGallery({
+        ...latest,
+        previous: latest.current,
+        pending: target,
+        requestId,
+        fading: false,
+      })
+      activateWhenReady(target, requestId)
+    },
+    [activateWhenReady, applyGallery, count],
+  )
 
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -89,166 +278,139 @@ export function GroupHero() {
 
   useEffect(() => {
     if (!reduceMotion) return
-    setSlides((previous) => {
-      if (!previous.incoming) return previous
-      return {
-        target: previous.target,
-        settledId: previous.nextId,
-        settledIndex: previous.target,
-        incoming: null,
-        nextId: previous.nextId + 1,
-      }
+    const latest = galleryRef.current
+    if (!latest.fading) return
+    const currentControls = controlsRef.current[latest.current]
+    currentControls?.stop()
+    currentControls?.set({ opacity: 1 })
+    applyGallery({
+      current: latest.current,
+      previous: latest.current,
+      pending: null,
+      requestId: latest.requestId,
+      fading: false,
     })
-  }, [reduceMotion])
+  }, [applyGallery, reduceMotion])
 
   useEffect(() => {
     if (reduceMotion || !pageVisible || photoHovered || controlFocused || count < 2) return
     const timer = window.setInterval(() => {
-      moveTo((value) => (value + 1) % count)
+      requestMove((value) => (value + 1) % count)
     }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [count, controlFocused, moveTo, pageVisible, photoHovered, reduceMotion, timerResetKey])
+  }, [count, controlFocused, pageVisible, photoHovered, reduceMotion, requestMove, timerResetKey])
 
   useEffect(() => {
     if (count < 2) return
-    const next = officePhotos[(slides.target + 1) % count]
+    const anchor = gallery.pending ?? gallery.current
+    const next = officePhotos[(anchor + 1) % count]
     if (!next) return
-    const image = new window.Image()
-    image.src = next.src
-  }, [count, slides.target])
+    void ensureImageReady(next.src)
+  }, [count, ensureImageReady, gallery.current, gallery.pending])
 
   const show = (next: number) => {
     if (count === 0) return
-    moveTo(() => next)
+    requestMove(() => next)
     setTimerResetKey((value) => value + 1)
   }
 
   const step = (delta: number) => {
     if (count === 0) return
-    moveTo((current) => current + delta)
+    requestMove((current) => current + delta)
     setTimerResetKey((value) => value + 1)
   }
 
-  const incoming = slides.incoming
-  const settledPhoto = officePhotos[slides.settledIndex % count] ?? officePhotos[0]
-  const incomingPhoto = incoming ? officePhotos[incoming.index % count] ?? null : null
-  const imageClassName =
-    'absolute inset-0 size-full object-contain md:object-cover md:[object-position:var(--photo-focal,50%_50%)]'
+  const activeIndex = gallery.pending ?? gallery.current
 
   return (
-    <section className="bg-wine-900 text-ivory">
-      {settledPhoto && (
-        <div
-          className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]"
-          onMouseEnter={() => setPhotoHovered(true)}
-          onMouseLeave={() => setPhotoHovered(false)}
-        >
-          <motion.img
-            key={`hero-photo-${slides.settledId}`}
-            src={settledPhoto.src}
-            srcSet={settledPhoto.srcSet}
-            sizes="100vw"
-            width={settledPhoto.width}
-            height={settledPhoto.height}
-            alt={settledPhoto.alt}
-            loading="eager"
-            fetchPriority={slides.settledId === 0 && !incomingPhoto ? 'high' : undefined}
-            decoding="async"
-            aria-hidden={incomingPhoto ? 'true' : undefined}
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0 }}
-            style={
-              settledPhoto.focalPoint
-                ? ({ '--photo-focal': settledPhoto.focalPoint } as CSSProperties)
-                : undefined
-            }
-            className={imageClassName}
-          />
+    <section className="text-ivory">
+      <div
+        className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]"
+        onMouseEnter={() => setPhotoHovered(true)}
+        onMouseLeave={() => setPhotoHovered(false)}
+      >
+        {officePhotos.map((photo, itemIndex) => {
+          const role: SlideRole =
+            itemIndex === gallery.current
+              ? 'current'
+              : itemIndex === gallery.previous
+                ? 'previous'
+                : 'hidden'
+          const fadeRequestId =
+            gallery.fading && itemIndex === gallery.current ? gallery.requestId : null
 
-          {incoming && incomingPhoto && (
-            <motion.img
-              key={`hero-photo-${incoming.id}`}
-              src={incomingPhoto.src}
-              srcSet={incomingPhoto.srcSet}
-              sizes="100vw"
-              width={incomingPhoto.width}
-              height={incomingPhoto.height}
-              alt={incomingPhoto.alt}
-              loading="eager"
-              decoding="async"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: FADE_DURATION_MS / 1000, ease: 'easeInOut' }}
-              onAnimationComplete={() => finishFade(incoming.id)}
-              style={
-                incomingPhoto.focalPoint
-                  ? ({ '--photo-focal': incomingPhoto.focalPoint } as CSSProperties)
-                  : undefined
-              }
-              className={imageClassName}
+          return (
+            <HeroSlide
+              key={photo.src}
+              photo={photo}
+              index={itemIndex}
+              role={role}
+              fadeRequestId={fadeRequestId}
+              reduceMotion={reduceMotion}
+              controlsRef={controlsRef}
+              onFadeComplete={handleFadeComplete}
             />
-          )}
+          )
+        })}
 
-          {count > 1 && (
-            <div
-              className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex"
-              onFocus={(event) => {
-                if (event.target instanceof Element && event.target.matches(':focus-visible')) {
-                  setControlFocused(true)
-                }
-              }}
-              onBlur={(event) => {
-                const nextTarget = event.relatedTarget
-                if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-                  setControlFocused(false)
-                }
-              }}
+        {count > 1 && (
+          <div
+            className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex"
+            onFocus={(event) => {
+              if (event.target instanceof Element && event.target.matches(':focus-visible')) {
+                setControlFocused(true)
+              }
+            }}
+            onBlur={(event) => {
+              const nextTarget = event.relatedTarget
+              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                setControlFocused(false)
+              }
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Previous photo"
+              className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
             >
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                aria-label="Previous photo"
-                className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-              >
-                <ChevronLeft className="size-4" aria-hidden />
-              </button>
+              <ChevronLeft className="size-4" aria-hidden />
+            </button>
 
-              <div role="group" aria-label="Choose photo" className="flex items-center gap-1.5">
-                {officePhotos.map((item, itemIndex) => (
-                  <button
-                    key={item.src}
-                    type="button"
-                    onClick={() => show(itemIndex)}
-                    aria-label={`Show photo ${itemIndex + 1} of ${count}`}
-                    aria-current={itemIndex === slides.target ? 'true' : undefined}
-                    className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-300',
-                        itemIndex === slides.target ? 'w-4 bg-gold-light' : 'w-1.5 bg-ivory/50',
-                      )}
-                    />
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => step(1)}
-                aria-label="Next photo"
-                className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-              >
-                <ChevronRight className="size-4" aria-hidden />
-              </button>
+            <div role="group" aria-label="Choose photo" className="flex items-center gap-1.5">
+              {officePhotos.map((item, itemIndex) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => show(itemIndex)}
+                  aria-label={`Show photo ${itemIndex + 1} of ${count}`}
+                  aria-current={itemIndex === activeIndex ? 'true' : undefined}
+                  className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'h-1.5 rounded-full transition-all duration-300',
+                      itemIndex === activeIndex ? 'w-4 bg-gold-light' : 'w-1.5 bg-ivory/50',
+                    )}
+                  />
+                </button>
+              ))}
             </div>
-          )}
-        </div>
-      )}
 
-      <div className="w-full md:shrink-0 md:py-7">
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label="Next photo"
+              className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+            >
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="w-full bg-wine-900 md:shrink-0 md:py-7">
         <div className="container-x">
           <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 md:rounded-none md:bg-transparent md:p-0">
             <motion.div

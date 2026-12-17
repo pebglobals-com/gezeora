@@ -3,7 +3,7 @@ import { officePhotos } from '@/data/office'
 import { useSeo } from '@/hooks/useSeo'
 import { BusinessesGrid } from '@/sections/group/BusinessesGrid'
 import { GroupHero } from '@/sections/group/GroupHero'
-import { StatsStrip } from '@/sections/group/StatsStrip'
+import { OurValues } from '@/sections/group/OurValues'
 
 export default function Home() {
   useSeo({
@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       <GroupHero />
-      <StatsStrip />
+      <OurValues />
       <BusinessesGrid />
 
       <section className="section-y bg-ivory" aria-labelledby="about-heading">

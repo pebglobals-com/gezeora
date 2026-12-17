@@ -9,9 +9,6 @@ import { cn } from '@/lib/utils'
 
 const ROTATE_MS = 6000
 
-const SCRIM =
-  'linear-gradient(to top, rgba(59, 10, 22, 0.9) 0%, rgba(59, 10, 22, 0.88) 25%, rgba(59, 10, 22, 0.85) 40%, rgba(59, 10, 22, 0.81) 47%, rgba(59, 10, 22, 0.66) 51%, rgba(59, 10, 22, 0.32) 55%, rgba(59, 10, 22, 0) 58%)'
-
 export function GroupHero() {
   const reduceMotion = useReducedMotion() ?? false
   const count = officePhotos.length
@@ -48,10 +45,10 @@ export function GroupHero() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative bg-wine-900 text-ivory md:flex md:min-h-[max(88svh,720px)] md:items-end md:overflow-hidden"
+      className="bg-wine-900 text-ivory md:flex md:h-[calc(100svh-5rem-1px)] md:flex-col"
     >
       {photo && (
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-wine-900 md:absolute md:inset-0 md:aspect-auto md:h-full">
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-auto md:min-h-0 md:flex-1">
           <img
             src={photo.src}
             srcSet={photo.srcSet}
@@ -64,80 +61,82 @@ export function GroupHero() {
             decoding="async"
             className="absolute inset-0 size-full object-contain md:object-cover"
           />
-        </div>
-      )}
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 hidden md:block"
-        style={{ backgroundImage: SCRIM }}
-      />
-
-      {count > 1 && (
-        <div className="absolute bottom-5 right-5 z-10 hidden items-center gap-0.5 rounded-full border border-white/15 bg-wine-900/80 p-1 md:flex">
-          <button
-            type="button"
-            onClick={() => show(index - 1)}
-            aria-label="Previous photo"
-            className="grid size-8 place-items-center rounded-full text-ivory/80 transition-colors hover:bg-white/10 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-          >
-            <ChevronLeft className="size-4" aria-hidden />
-          </button>
-
-          <div role="group" aria-label="Choose photo" className="flex items-center">
-            {officePhotos.map((item, itemIndex) => (
+          {count > 1 && (
+            <div className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex">
               <button
-                key={item.src}
                 type="button"
-                onClick={() => show(itemIndex)}
-                aria-label={`Show photo ${itemIndex + 1} of ${count}`}
-                aria-current={itemIndex === index ? 'true' : undefined}
-                className="grid h-8 w-4 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+                onClick={() => show(index - 1)}
+                aria-label="Previous photo"
+                className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    'h-1.5 rounded-full transition-all duration-300',
-                    itemIndex === index ? 'w-4 bg-gold-light' : 'w-1.5 bg-ivory/40 hover:bg-ivory/70',
-                  )}
-                />
+                <ChevronLeft className="size-4" aria-hidden />
               </button>
-            ))}
-          </div>
 
-          <button
-            type="button"
-            onClick={() => show(index + 1)}
-            aria-label="Next photo"
-            className="grid size-8 place-items-center rounded-full text-ivory/80 transition-colors hover:bg-white/10 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-          >
-            <ChevronRight className="size-4" aria-hidden />
-          </button>
+              <div role="group" aria-label="Choose photo" className="flex items-center gap-1.5">
+                {officePhotos.map((item, itemIndex) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => show(itemIndex)}
+                    aria-label={`Show photo ${itemIndex + 1} of ${count}`}
+                    aria-current={itemIndex === index ? 'true' : undefined}
+                    className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        'h-1.5 rounded-full transition-all duration-300',
+                        itemIndex === index ? 'w-4 bg-gold-light' : 'w-1.5 bg-ivory/50',
+                      )}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => show(index + 1)}
+                aria-label="Next photo"
+                className="grid size-9 place-items-center rounded-full border border-white/20 bg-wine-900 text-ivory shadow-[0_8px_20px_-8px_rgba(20,4,10,0.6)] transition-colors hover:bg-wine-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+              >
+                <ChevronRight className="size-4" aria-hidden />
+              </button>
+            </div>
+          )}
         </div>
       )}
 
-      <div className="relative w-full md:pb-10">
+      <div className="w-full md:shrink-0 md:py-8">
         <div className="container-x">
-          <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 md:max-w-[900px] md:rounded-none md:bg-transparent md:p-0">
-            <motion.div variants={stagger} initial="hidden" animate="show">
-              <motion.p variants={fadeUp} className="eyebrow-gold-light">
-                {group.name}
-              </motion.p>
-              <motion.h1
-                variants={fadeUp}
-                className="mt-5 text-[clamp(2rem,7vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.45),0_2px_12px_rgba(20,4,10,0.35)] md:mt-3 md:text-[clamp(2rem,5.5vw,3.5rem)]"
-              >
-                One group.
-                <br />
-                <span className="text-gold-light md:whitespace-nowrap">Quality in everything.</span>
-              </motion.h1>
-              <motion.p
-                variants={fadeUp}
-                className="mt-6 max-w-[640px] text-base leading-relaxed text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.5),0_1px_8px_rgba(20,4,10,0.35)] sm:text-lg md:mt-3"
-              >
-                {group.shortDescription}
-              </motion.p>
-              <motion.div variants={fadeUp} className="mt-8 md:mt-5">
+          <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 md:rounded-none md:bg-transparent md:p-0">
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              animate="show"
+              className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10 lg:gap-14"
+            >
+              <div>
+                <motion.p variants={fadeUp} className="eyebrow-gold-light">
+                  {group.name}
+                </motion.p>
+                <motion.h1
+                  variants={fadeUp}
+                  className="mt-5 text-[clamp(2rem,7vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.45),0_2px_12px_rgba(20,4,10,0.35)] md:mt-3 md:text-[clamp(1.75rem,3.4vw,3rem)] md:[text-shadow:none]"
+                >
+                  One group.
+                  <br />
+                  <span className="text-gold-light md:whitespace-nowrap">Quality in everything.</span>
+                </motion.h1>
+                <motion.p
+                  variants={fadeUp}
+                  className="mt-6 max-w-[640px] text-base leading-relaxed text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.5),0_1px_8px_rgba(20,4,10,0.35)] sm:text-lg md:mt-3 md:[text-shadow:none]"
+                >
+                  {group.shortDescription}
+                </motion.p>
+              </div>
+
+              <motion.div variants={fadeUp} className="mt-8 md:mt-0">
                 <ButtonAnchor
                   href="#businesses"
                   variant="ivory"

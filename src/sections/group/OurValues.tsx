@@ -9,7 +9,7 @@ export function OurValues() {
     <section
       id="values"
       aria-labelledby="values-heading"
-      className="scroll-mt-24 bg-ivory py-10 sm:py-12 md:py-10"
+      className="scroll-mt-24 bg-ivory py-20 sm:py-24 md:py-10"
     >
       <div className="container-x">
         <h2 id="values-heading" className="sr-only md:hidden">
@@ -25,7 +25,7 @@ export function OurValues() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="grid aspect-[9/16] min-h-fit grid-cols-1 gap-3 md:aspect-auto md:min-h-0 md:auto-rows-fr md:grid-cols-6 lg:grid-cols-5 lg:gap-4"
+          className="grid grid-cols-1 gap-3 md:min-h-0 md:auto-rows-fr md:grid-cols-6 lg:grid-cols-5 lg:gap-4"
         >
           {values.map((value, index) => (
             <motion.article

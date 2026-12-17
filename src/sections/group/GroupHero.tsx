@@ -7,22 +7,32 @@ import { officePhotos } from '@/data/office'
 import { fadeUp, stagger } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-const ROTATE_MS = 6000
+const SLIDE_INTERVAL_MS = 4500
 
 export function GroupHero() {
   const reduceMotion = useReducedMotion() ?? false
   const count = officePhotos.length
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [photoHovered, setPhotoHovered] = useState(false)
+  const [controlFocused, setControlFocused] = useState(false)
+  const [pageVisible, setPageVisible] = useState(() => document.visibilityState === 'visible')
+  const [timerResetKey, setTimerResetKey] = useState(0)
 
   useEffect(() => {
-    if (reduceMotion || paused || count < 2) return
+    const handleVisibilityChange = () => {
+      setPageVisible(document.visibilityState === 'visible')
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion || !pageVisible || photoHovered || controlFocused || count < 2) return
     const timer = window.setInterval(() => {
-      if (document.hidden) return
       setIndex((value) => (value + 1) % count)
-    }, ROTATE_MS)
+    }, SLIDE_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [count, paused, reduceMotion])
+  }, [count, controlFocused, pageVisible, photoHovered, reduceMotion, timerResetKey])
 
   useEffect(() => {
     if (count < 2) return
@@ -35,20 +45,19 @@ export function GroupHero() {
   const show = (next: number) => {
     if (count === 0) return
     setIndex(((next % count) + count) % count)
+    setTimerResetKey((value) => value + 1)
   }
 
   const photo = officePhotos[index % count] ?? officePhotos[0]
 
   return (
-    <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      className="bg-wine-900 text-ivory"
-    >
+    <section className="bg-wine-900 text-ivory">
       {photo && (
-        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]">
+        <div
+          className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]"
+          onMouseEnter={() => setPhotoHovered(true)}
+          onMouseLeave={() => setPhotoHovered(false)}
+        >
           <img
             src={photo.src}
             srcSet={photo.srcSet}
@@ -64,7 +73,20 @@ export function GroupHero() {
           />
 
           {count > 1 && (
-            <div className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex">
+            <div
+              className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex"
+              onFocus={(event) => {
+                if (event.target instanceof Element && event.target.matches(':focus-visible')) {
+                  setControlFocused(true)
+                }
+              }}
+              onBlur={(event) => {
+                const nextTarget = event.relatedTarget
+                if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                  setControlFocused(false)
+                }
+              }}
+            >
               <button
                 type="button"
                 onClick={() => show(index - 1)}

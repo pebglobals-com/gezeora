@@ -355,7 +355,7 @@ export function GroupHero() {
 
         {count > 1 && (
           <div
-            className="absolute bottom-5 right-5 z-10 hidden items-center gap-1.5 md:flex"
+            className="absolute bottom-5 right-5 z-30 hidden items-center gap-1.5 md:flex"
             onFocus={(event) => {
               if (event.target instanceof Element && event.target.matches(':focus-visible')) {
                 setControlFocused(true)

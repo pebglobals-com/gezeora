@@ -4,6 +4,7 @@ import {
   isPreviewHostname,
   siteFromHostname,
   siteFromSearch,
+  siteFromWwwHostname,
   type SiteId,
 } from '../src/lib/site'
 
@@ -125,11 +126,10 @@ export const onRequest = async ({ request, next }: MiddlewareContext): Promise<R
   const pathname = url.pathname
   const hostname = url.hostname.toLowerCase()
 
-  // www is the group host, canonicalised to the apex (Risk 7).
-  if (hostname === 'www.gezeora.com') {
-    const target = new URL(url.toString())
-    target.hostname = 'gezeora.com'
-    return Response.redirect(target.toString(), 301)
+  // www hosts canonicalise to the owning site's bare host before any routing.
+  const wwwSite = siteFromWwwHostname(hostname)
+  if (wwwSite) {
+    return redirectTo(wwwSite, pathname, url)
   }
 
   const site = siteFromHostname(hostname)

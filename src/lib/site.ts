@@ -44,9 +44,18 @@ function normalizeHostname(hostname: string): string {
  */
 export function siteFromHostname(hostname: string): SiteId | null {
   const host = normalizeHostname(hostname)
-  if (host === 'bakery.gezeora.com') return 'bakery'
-  if (host === 'rice.gezeora.com') return 'rice'
+  if (host === 'bakery.gezeora.com' || host === 'www.bakery.gezeora.com') return 'bakery'
+  if (host === 'rice.gezeora.com' || host === 'www.rice.gezeora.com') return 'rice'
   if (host === 'gezeora.com' || host === 'www.gezeora.com') return 'group'
+  return null
+}
+
+/** Returns the owning site for www hosts that must 301 to their canonical origin. */
+export function siteFromWwwHostname(hostname: string): SiteId | null {
+  const host = normalizeHostname(hostname)
+  if (host === 'www.gezeora.com') return 'group'
+  if (host === 'www.bakery.gezeora.com') return 'bakery'
+  if (host === 'www.rice.gezeora.com') return 'rice'
   return null
 }
 

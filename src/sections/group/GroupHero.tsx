@@ -48,7 +48,7 @@ export function GroupHero() {
       className="bg-wine-900 text-ivory"
     >
       {photo && (
-        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-video md:max-h-[calc(100svh-5rem)]">
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]">
           <img
             src={photo.src}
             srcSet={photo.srcSet}
@@ -108,7 +108,7 @@ export function GroupHero() {
         </div>
       )}
 
-      <div className="w-full md:shrink-0 md:py-8">
+      <div className="w-full md:shrink-0 md:py-7">
         <div className="container-x">
           <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 md:rounded-none md:bg-transparent md:p-0">
             <motion.div

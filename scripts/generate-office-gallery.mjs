@@ -12,10 +12,10 @@ const WIDTHS = [640, 1200, 1600]
 const HERO_MIN_WIDTH = 1200
 const IMAGE_RE = /\.(png|jpe?g|webp|avif)$/i
 const FOCAL_POINTS = {
-  'Modern Commercial Compound Street Scene.png': '50% 25%',
-  'Modern Office Building with Sandbag Guard Post.png': '50% 25%',
-  'Modern Office Building with Sandbag Sentry Post.png': '50% 20%',
-  'Restored Grey-Blue Building Facade.png': '50% 25%',
+  'Modern Commercial Compound Street Scene.png': '50% 56%',
+  'Modern Office Building with Sandbag Guard Post.png': '50% 56%',
+  'Modern Office Building with Sandbag Sentry Post.png': '50% 56%',
+  'Restored Grey-Blue Building Facade.png': '50% 56%',
 }
 
 const slugify = (name) =>

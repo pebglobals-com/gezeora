@@ -8,6 +8,7 @@ import { fadeUp, stagger } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const SLIDE_INTERVAL_MS = 4500
+const IMAGE_READY_TIMEOUT_MS = 3000
 const FADE_DURATION_MS = SLIDE_INTERVAL_MS < 2500 ? SLIDE_INTERVAL_MS * 0.4 : 1200
 const FADE_DURATION_S = FADE_DURATION_MS / 1000
 
@@ -24,39 +25,47 @@ interface HeroSlideProps {
   onFadeComplete: (index: number, requestId: number) => void
 }
 
-function waitForImageReady(src: string): Promise<void> {
+function waitForImageReady(src: string): Promise<boolean> {
   return new Promise((resolve) => {
     const image = new window.Image()
     let settled = false
-    const finish = () => {
+    let timeoutId: number | undefined
+
+    const finish = (ready: boolean) => {
       if (settled) return
       settled = true
-      resolve()
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+      image.onload = null
+      image.onerror = null
+      image.onabort = null
+      resolve(ready)
     }
 
+    const decodeLoaded = () => {
+      if (typeof image.decode === 'function') {
+        try {
+          image.decode().then(
+            () => finish(true),
+            () => finish(false),
+          )
+        } catch {
+          finish(false)
+        }
+        return
+      }
+      finish(true)
+    }
+
+    timeoutId = window.setTimeout(() => finish(false), IMAGE_READY_TIMEOUT_MS)
+    image.onload = decodeLoaded
+    image.onerror = () => finish(false)
+    image.onabort = () => finish(false)
     image.src = src
 
-    if (typeof image.decode === 'function') {
-      image
-        .decode()
-        .then(finish)
-        .catch(() => {
-          if (image.complete) {
-            finish()
-            return
-          }
-          image.addEventListener('load', finish, { once: true })
-          image.addEventListener('error', finish, { once: true })
-        })
-      return
-    }
-
     if (image.complete) {
-      finish()
-      return
+      if (image.naturalWidth > 0) decodeLoaded()
+      else finish(false)
     }
-    image.addEventListener('load', finish, { once: true })
-    image.addEventListener('error', finish, { once: true })
   })
 }
 
@@ -144,7 +153,9 @@ export function GroupHero() {
   })
   const galleryRef = useRef(gallery)
   const controlsRef = useRef<Array<SlideControls | null>>([])
-  const readyImagesRef = useRef(new Map<string, Promise<void>>())
+  const readyImagesRef = useRef(new Map<string, Promise<boolean>>())
+  const skipFailedAttemptRef = useRef<(index: number, requestId: number) => void>(() => {})
+  const keyboardModalityRef = useRef(false)
   const reduceMotionRef = useRef(reduceMotion)
   reduceMotionRef.current = reduceMotion
 
@@ -164,6 +175,9 @@ export function GroupHero() {
     if (existing) return existing
     const promise = waitForImageReady(src)
     cache.set(src, promise)
+    void promise.then((ready) => {
+      if (!ready && cache.get(src) === promise) cache.delete(src)
+    })
     return promise
   }, [])
 
@@ -171,9 +185,14 @@ export function GroupHero() {
     (index: number, requestId: number) => {
       const photo = officePhotos[index]
       if (!photo) return
-      void ensureImageReady(photo.src).then(() => {
+      void ensureImageReady(photo.src).then((ready) => {
         const latest = galleryRef.current
         if (latest.requestId !== requestId || latest.pending !== index || latest.fading) return
+
+        if (!ready) {
+          skipFailedAttemptRef.current(index, requestId)
+          return
+        }
 
         if (reduceMotionRef.current) {
           const targetControls = controlsRef.current[index]
@@ -268,9 +287,34 @@ export function GroupHero() {
     [activateWhenReady, applyGallery, count],
   )
 
+  skipFailedAttemptRef.current = (failedIndex, requestId) => {
+    const latest = galleryRef.current
+    if (latest.requestId !== requestId || latest.pending !== failedIndex || latest.fading) return
+    requestMove((anchor) => anchor + 1)
+  }
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      keyboardModalityRef.current = false
+      setControlFocused(false)
+      if (event.pointerType !== 'mouse') setPhotoHovered(false)
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') keyboardModalityRef.current = true
+    }
+    window.addEventListener('pointerdown', handlePointerDown, true)
+    window.addEventListener('keydown', handleKeyDown, true)
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown, true)
+      window.removeEventListener('keydown', handleKeyDown, true)
+    }
+  }, [])
+
   useEffect(() => {
     const handleVisibilityChange = () => {
-      setPageVisible(document.visibilityState === 'visible')
+      const visible = document.visibilityState === 'visible'
+      setPageVisible(visible)
+      if (!visible) setPhotoHovered(false)
     }
     document.addEventListener('visibilitychange', handleVisibilityChange)
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange)
@@ -294,10 +338,14 @@ export function GroupHero() {
 
   useEffect(() => {
     if (reduceMotion || !pageVisible || photoHovered || controlFocused || count < 2) return
-    const timer = window.setInterval(() => {
-      requestMove((value) => (value + 1) % count)
+    const timer = window.setTimeout(() => {
+      try {
+        requestMove((value) => (value + 1) % count)
+      } finally {
+        setTimerResetKey((value) => value + 1)
+      }
     }, SLIDE_INTERVAL_MS)
-    return () => window.clearInterval(timer)
+    return () => window.clearTimeout(timer)
   }, [count, controlFocused, pageVisible, photoHovered, reduceMotion, requestMove, timerResetKey])
 
   useEffect(() => {
@@ -326,8 +374,19 @@ export function GroupHero() {
     <section className="text-ivory">
       <div
         className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]"
-        onMouseEnter={() => setPhotoHovered(true)}
-        onMouseLeave={() => setPhotoHovered(false)}
+        onPointerOver={(event) => {
+          if (event.pointerType !== 'mouse') return
+          const target = event.target
+          const overControls =
+            target instanceof Element && target.closest('[data-hero-controls]') !== null
+          setPhotoHovered(!overControls)
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === 'mouse') setPhotoHovered(false)
+        }}
+        onPointerCancel={(event) => {
+          if (event.pointerType === 'mouse') setPhotoHovered(false)
+        }}
       >
         {officePhotos.map((photo, itemIndex) => {
           const role: SlideRole =
@@ -355,9 +414,10 @@ export function GroupHero() {
 
         {count > 1 && (
           <div
+            data-hero-controls
             className="absolute bottom-5 right-5 z-30 hidden items-center gap-1.5 md:flex"
             onFocus={(event) => {
-              if (event.target instanceof Element && event.target.matches(':focus-visible')) {
+              if (event.target instanceof Element && keyboardModalityRef.current) {
                 setControlFocused(true)
               }
             }}

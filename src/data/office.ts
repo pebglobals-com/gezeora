@@ -7,6 +7,7 @@ export interface OfficePhoto {
   width: number
   height: number
   alt: string
+  focalPoint?: string
 }
 
 export const officePhotos: OfficePhoto[] = officePhotoData as OfficePhoto[]

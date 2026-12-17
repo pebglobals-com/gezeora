@@ -11,6 +11,12 @@ const dataOut = path.join(root, 'src', 'data', 'office-photos.json')
 const WIDTHS = [640, 1200, 1600]
 const HERO_MIN_WIDTH = 1200
 const IMAGE_RE = /\.(png|jpe?g|webp|avif)$/i
+const FOCAL_POINTS = {
+  'Modern Commercial Compound Street Scene.png': '50% 25%',
+  'Modern Office Building with Sandbag Guard Post.png': '50% 25%',
+  'Modern Office Building with Sandbag Sentry Post.png': '50% 20%',
+  'Restored Grey-Blue Building Facade.png': '50% 25%',
+}
 
 const slugify = (name) =>
   name
@@ -72,6 +78,7 @@ async function main() {
       width: meta.width,
       height: meta.height,
       alt: 'Gezeora office exterior',
+      ...(FOCAL_POINTS[file] ? { focalPoint: FOCAL_POINTS[file] } : {}),
     })
   }
 

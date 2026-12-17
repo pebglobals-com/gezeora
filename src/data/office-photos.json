@@ -5,7 +5,8 @@
     "srcSet": "/office/modern-commercial-compound-street-scene-640.webp 640w, /office/modern-commercial-compound-street-scene-1200.webp 1200w, /office/modern-commercial-compound-street-scene-1448.webp 1448w",
     "width": 1448,
     "height": 1086,
-    "alt": "Gezeora office exterior"
+    "alt": "Gezeora office exterior",
+    "focalPoint": "50% 25%"
   },
   {
     "name": "Modern Industrial Compound with Open Entrance",
@@ -21,7 +22,8 @@
     "srcSet": "/office/modern-office-building-with-sandbag-guard-post-640.webp 640w, /office/modern-office-building-with-sandbag-guard-post-1200.webp 1200w, /office/modern-office-building-with-sandbag-guard-post-1448.webp 1448w",
     "width": 1448,
     "height": 1086,
-    "alt": "Gezeora office exterior"
+    "alt": "Gezeora office exterior",
+    "focalPoint": "50% 25%"
   },
   {
     "name": "Modern Office Building with Sandbag Sentry Post",
@@ -29,7 +31,8 @@
     "srcSet": "/office/modern-office-building-with-sandbag-sentry-post-640.webp 640w, /office/modern-office-building-with-sandbag-sentry-post-1200.webp 1200w, /office/modern-office-building-with-sandbag-sentry-post-1448.webp 1448w",
     "width": 1448,
     "height": 1086,
-    "alt": "Gezeora office exterior"
+    "alt": "Gezeora office exterior",
+    "focalPoint": "50% 20%"
   },
   {
     "name": "Restored Grey-Blue Building Facade",
@@ -37,6 +40,7 @@
     "srcSet": "/office/restored-grey-blue-building-facade-640.webp 640w, /office/restored-grey-blue-building-facade-1200.webp 1200w, /office/restored-grey-blue-building-facade-1448.webp 1448w",
     "width": 1448,
     "height": 1086,
-    "alt": "Gezeora office exterior"
+    "alt": "Gezeora office exterior",
+    "focalPoint": "50% 25%"
   }
 ]

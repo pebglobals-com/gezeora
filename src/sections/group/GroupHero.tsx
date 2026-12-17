@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ButtonAnchor } from '@/components/ui/Button'
@@ -45,10 +45,10 @@ export function GroupHero() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="bg-wine-900 text-ivory md:flex md:h-[calc(100svh-5rem-1px)] md:flex-col"
+      className="bg-wine-900 text-ivory"
     >
       {photo && (
-        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-auto md:min-h-0 md:flex-1">
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-wine-900 md:aspect-video md:max-h-[calc(100svh-5rem)]">
           <img
             src={photo.src}
             srcSet={photo.srcSet}
@@ -59,7 +59,8 @@ export function GroupHero() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 size-full object-contain md:object-cover"
+            style={photo.focalPoint ? ({ '--photo-focal': photo.focalPoint } as CSSProperties) : undefined}
+            className="absolute inset-0 size-full object-contain md:object-cover md:[object-position:var(--photo-focal,50%_50%)]"
           />
 
           {count > 1 && (

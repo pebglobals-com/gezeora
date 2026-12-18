@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronUp, Maximize2 } from 'lucide-react'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Lightbox } from '@/components/ui/Lightbox'
@@ -7,7 +7,6 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakeryHref } from '@/data/bakery'
 import { galleryImages } from '@/data/gallery'
-import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const PREVIEW_COUNT = 9
@@ -41,21 +40,14 @@ export function GalleryPreview() {
           }
         />
 
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewportOnce}
-          className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
-        >
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {visibleImages.map((image, index) => {
             const isFeature = index === 0
             const isWide = index === visibleImages.length - 1
 
             return (
-              <motion.button
-                key={image.image}
-                variants={fadeUp}
+              <button
+                key={`${image.image}-${index}`}
                 type="button"
                 onClick={() => setActive(index)}
                 aria-label={`Open image: ${image.caption}`}
@@ -92,10 +84,10 @@ export function GalleryPreview() {
                     </span>
                   </span>
                 </div>
-              </motion.button>
+              </button>
             )
           })}
-        </motion.div>
+        </div>
 
         {galleryImages.length > PREVIEW_COUNT && (
           <div className="mt-8 flex justify-center">

@@ -31,7 +31,11 @@ export function BusinessesGrid() {
                     imageKey={business.images.keys[0]}
                     alt={business.images.alt}
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    className={
+                      business.slug === 'big-dad-bakery-warri'
+                        ? 'aspect-[16/10] w-full bg-white object-contain object-center'
+                        : 'aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+                    }
                   />
                 )}
               </div>

@@ -26,8 +26,8 @@ export function AboutTeaser() {
           >
             <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-lifted">
               <SmartImage
-                imageKey="production/macadams-rotary-oven"
-                alt="Rotary oven inside the bakery in Warri"
+                imageKey="production/stainless-steel-rotary-oven"
+                alt="Stainless steel rotary oven inside the bakery in Warri"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />

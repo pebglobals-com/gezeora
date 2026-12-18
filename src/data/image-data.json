@@ -197,6 +197,32 @@
       }
     ]
   },
+  "hero/stacked-designer-bread-packs": {
+    "width": 1927,
+    "height": 816,
+    "variants": [
+      {
+        "w": 480,
+        "h": 203,
+        "src": "/images/opt/hero/stacked-designer-bread-packs-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 407,
+        "src": "/images/opt/hero/stacked-designer-bread-packs-960.webp"
+      },
+      {
+        "w": 1600,
+        "h": 678,
+        "src": "/images/opt/hero/stacked-designer-bread-packs-1600.webp"
+      },
+      {
+        "w": 1927,
+        "h": 816,
+        "src": "/images/opt/hero/stacked-designer-bread-packs-1927.webp"
+      }
+    ]
+  },
   "logo/gezeora-logo-primary": {
     "width": 2172,
     "height": 724,
@@ -392,58 +418,6 @@
         "w": 1672,
         "h": 941,
         "src": "/images/opt/production/industrial-stand-mixer-1672.webp"
-      }
-    ]
-  },
-  "production/macadams-oven-open-doors": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "w": 480,
-        "h": 270,
-        "src": "/images/opt/production/macadams-oven-open-doors-480.webp"
-      },
-      {
-        "w": 960,
-        "h": 540,
-        "src": "/images/opt/production/macadams-oven-open-doors-960.webp"
-      },
-      {
-        "w": 1600,
-        "h": 900,
-        "src": "/images/opt/production/macadams-oven-open-doors-1600.webp"
-      },
-      {
-        "w": 1672,
-        "h": 941,
-        "src": "/images/opt/production/macadams-oven-open-doors-1672.webp"
-      }
-    ]
-  },
-  "production/macadams-rotary-oven": {
-    "width": 1672,
-    "height": 941,
-    "variants": [
-      {
-        "w": 480,
-        "h": 270,
-        "src": "/images/opt/production/macadams-rotary-oven-480.webp"
-      },
-      {
-        "w": 960,
-        "h": 540,
-        "src": "/images/opt/production/macadams-rotary-oven-960.webp"
-      },
-      {
-        "w": 1600,
-        "h": 900,
-        "src": "/images/opt/production/macadams-rotary-oven-1600.webp"
-      },
-      {
-        "w": 1672,
-        "h": 941,
-        "src": "/images/opt/production/macadams-rotary-oven-1672.webp"
       }
     ]
   },

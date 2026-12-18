@@ -118,11 +118,11 @@ export const businesses: Business[] = [
     images: {
       folder: 'big-dad-bakery-warri',
       keys: [
-        'hero/colorful-bakery-crates-display',
+        'hero/stacked-designer-bread-packs',
         'products/collection/big-dad-bread-package-collection',
         'production/bakery-mixers-with-flour',
       ],
-      alt: 'Big Dad bakery products and production in Warri',
+      alt: 'D-Boss Family Bread, Big Dad, Big Dad Milk Bread and 12 Hours bread packs stacked in two rows',
     },
     hasOnlineStore: true,
     rating: { value: 4.1, reviewCount: 13 },

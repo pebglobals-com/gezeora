@@ -31,9 +31,9 @@ export const galleryImages: GalleryImage[] = [
     caption: 'D-Boss Family Bread pack',
   },
   {
-    image: 'production/macadams-rotary-oven',
-    alt: 'Macadams rotary bakery oven',
-    caption: 'Rotary oven',
+    image: 'production/stainless-steel-rotary-oven',
+    alt: 'Stainless steel rotary oven',
+    caption: 'Stainless rotary oven',
   },
   {
     image: 'hero/big-dad-bread-crate-display',
@@ -124,16 +124,6 @@ export const galleryImages: GalleryImage[] = [
     image: 'production/spiral-dough-mixer',
     alt: 'Spiral dough mixer',
     caption: 'Spiral dough mixer',
-  },
-  {
-    image: 'production/stainless-steel-rotary-oven',
-    alt: 'Stainless steel rotary oven',
-    caption: 'Stainless rotary oven',
-  },
-  {
-    image: 'production/macadams-oven-open-doors',
-    alt: 'Commercial bakery oven with loaded racks',
-    caption: 'Oven with loaded racks',
   },
   {
     image: 'production/sugar-bags-storage',

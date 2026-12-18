@@ -128,7 +128,7 @@ function HeroSlide({
         if (fadeRequestId !== null) onFadeComplete(index, fadeRequestId)
       }}
       style={style}
-      className="absolute inset-0 size-full object-contain md:object-cover md:[object-position:var(--photo-focal,50%_50%)]"
+      className="absolute inset-0 size-full object-contain min-[1180px]:object-cover min-[1180px]:[object-position:var(--photo-focal,50%_50%)]"
     />
   )
 }
@@ -371,9 +371,9 @@ export function GroupHero() {
   const activeIndex = gallery.pending ?? gallery.current
 
   return (
-    <section className="text-ivory">
+    <section className="text-ivory min-[1180px]:flex min-[1180px]:w-full min-[1180px]:[--hero-h:clamp(520px,calc(100svh_-_81px),760px)]">
       <div
-        className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-900 md:aspect-[21/9] md:max-h-[54svh] md:min-h-[340px]"
+        className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-900 min-[1180px]:h-[var(--hero-h)] min-[1180px]:w-[calc(var(--hero-h)/0.75)] min-[1180px]:flex-none"
         onPointerOver={(event) => {
           if (event.pointerType !== 'mouse') return
           const target = event.target
@@ -415,7 +415,7 @@ export function GroupHero() {
         {count > 1 && (
           <div
             data-hero-controls
-            className="absolute bottom-5 right-5 z-30 hidden items-center gap-1.5 md:flex"
+            className="absolute bottom-5 right-5 z-30 hidden items-center gap-1.5 min-[1180px]:flex"
             onFocus={(event) => {
               if (event.target instanceof Element && keyboardModalityRef.current) {
                 setControlFocused(true)
@@ -470,14 +470,14 @@ export function GroupHero() {
         )}
       </div>
 
-      <div className="w-full bg-wine-900 md:shrink-0 md:py-7">
-        <div className="container-x">
-          <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 md:rounded-none md:bg-transparent md:p-0">
+      <div className="w-full bg-wine-900 min-[1180px]:flex min-[1180px]:h-[var(--hero-h)] min-[1180px]:min-w-0 min-[1180px]:flex-1 min-[1180px]:items-center min-[1180px]:px-12 min-[1180px]:py-12 min-[1600px]:px-16">
+        <div className="container-x min-[1180px]:max-w-none min-[1180px]:px-0">
+          <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 min-[1180px]:rounded-none min-[1180px]:bg-transparent min-[1180px]:p-0">
             <motion.div
               variants={stagger}
               initial="hidden"
               animate="show"
-              className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10 lg:gap-14"
+              className="min-[1180px]:w-full"
             >
               <div>
                 <motion.p variants={fadeUp} className="eyebrow-gold-light">
@@ -485,21 +485,21 @@ export function GroupHero() {
                 </motion.p>
                 <motion.h1
                   variants={fadeUp}
-                  className="mt-5 text-[clamp(2rem,7vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.45),0_2px_12px_rgba(20,4,10,0.35)] md:mt-3 md:text-[clamp(1.75rem,3.4vw,3rem)] md:[text-shadow:none]"
+                  className="mt-5 text-[clamp(2rem,7vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.45),0_2px_12px_rgba(20,4,10,0.35)] min-[1180px]:mt-3 min-[1180px]:text-[clamp(1.75rem,3.4vw,3rem)] min-[1180px]:[text-shadow:none]"
                 >
                   One group.
                   <br />
-                  <span className="text-gold-light md:whitespace-nowrap">Quality in everything.</span>
+                  <span className="text-gold-light">Quality in everything.</span>
                 </motion.h1>
                 <motion.p
                   variants={fadeUp}
-                  className="mt-6 max-w-[640px] text-base leading-relaxed text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.5),0_1px_8px_rgba(20,4,10,0.35)] sm:text-lg md:mt-3 md:[text-shadow:none]"
+                  className="mt-6 max-w-[640px] text-base leading-relaxed text-ivory [text-shadow:0_1px_2px_rgba(20,4,10,0.5),0_1px_8px_rgba(20,4,10,0.35)] sm:text-lg min-[1180px]:mt-3 min-[1180px]:[text-shadow:none]"
                 >
                   {group.shortDescription}
                 </motion.p>
               </div>
 
-              <motion.div variants={fadeUp} className="mt-8 md:mt-0">
+              <motion.div variants={fadeUp} className="mt-8">
                 <ButtonAnchor
                   href="#businesses"
                   variant="ivory"

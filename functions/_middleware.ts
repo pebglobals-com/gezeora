@@ -1,6 +1,7 @@
 import {
   SITE_META,
   SITE_ORIGINS,
+  isPagesDevHostname,
   isPreviewHostname,
   siteFromHostname,
   siteFromSearch,
@@ -44,6 +45,18 @@ function notFound(): Response {
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex',
     },
+  })
+}
+
+function withPreviewNoindex(response: Response): Response {
+  const headers = new Headers(response.headers)
+  headers.set('X-Robots-Tag', 'noindex, nofollow')
+  const nullBodyStatus =
+    response.status === 204 || response.status === 205 || response.status === 304
+  return new Response(nullBodyStatus ? null : response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
   })
 }
 
@@ -121,7 +134,10 @@ async function rewriteHtml(
   return new Response(html, { status: response.status, headers })
 }
 
-export const onRequest = async ({ request, next }: MiddlewareContext): Promise<Response> => {
+async function handleRequest(
+  request: Request,
+  next: MiddlewareContext['next'],
+): Promise<Response> {
   const url = new URL(request.url)
   const pathname = url.pathname
   const hostname = url.hostname.toLowerCase()
@@ -222,4 +238,10 @@ export const onRequest = async ({ request, next }: MiddlewareContext): Promise<R
     return notFound()
   }
   return pass()
+}
+
+export const onRequest = async ({ request, next }: MiddlewareContext): Promise<Response> => {
+  const response = await handleRequest(request, next)
+  const hostname = new URL(request.url).hostname
+  return isPagesDevHostname(hostname) ? withPreviewNoindex(response) : response
 }

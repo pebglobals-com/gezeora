@@ -1,5 +1,5 @@
 import { products } from '../src/data/products'
-import { siteFromHostname, type SiteId } from '../src/lib/site'
+import { isPagesDevHostname, siteFromHostname, type SiteId } from '../src/lib/site'
 
 const groupPaths = ['/', '/about', '/values', '/contact', '/privacy', '/terms']
 
@@ -15,6 +15,16 @@ function pathsFor(site: SiteId | null): string[] {
 
 export const onRequestGet = async ({ request }: { request: Request }): Promise<Response> => {
   const url = new URL(request.url)
+  if (isPagesDevHostname(url.hostname)) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    })
+  }
   const origin = url.origin
   const site = siteFromHostname(url.hostname)
   const today = new Date().toISOString().slice(0, 10)

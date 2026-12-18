@@ -70,6 +70,10 @@ export function isPreviewHostname(hostname: string): boolean {
   )
 }
 
+export function isPagesDevHostname(hostname: string): boolean {
+  return normalizeHostname(hostname).endsWith('.pages.dev')
+}
+
 function isSiteId(value: unknown): value is SiteId {
   return value === 'group' || value === 'bakery' || value === 'rice'
 }

@@ -25,16 +25,22 @@ export function BusinessesGrid() {
               key={business.slug}
               className="group overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-white shadow-card transition-shadow hover:shadow-lifted"
             >
-              <div className="overflow-hidden">
+              <div
+                className={
+                  business.slug === 'big-dad-bakery-warri'
+                    ? 'aspect-[16/9] overflow-hidden bg-cream p-4 sm:p-5'
+                    : 'aspect-[16/9] overflow-hidden'
+                }
+              >
                 {business.images.keys[0] && (
                   <SmartImage
                     imageKey={business.images.keys[0]}
                     alt={business.images.alt}
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1240px) 576px, (min-width: 1024px) calc((100vw - 88px) / 2), (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
                     className={
                       business.slug === 'big-dad-bakery-warri'
-                        ? 'aspect-[16/10] w-full bg-white object-contain object-center'
-                        : 'aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+                        ? 'h-full w-full object-contain object-center'
+                        : 'h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
                     }
                   />
                 )}

@@ -76,6 +76,7 @@ export function riceQuoteMessage(
   business: Business,
   payload: RiceQuotePayload,
   reference: string,
+  regionLabel?: string,
 ): string {
   const productLines = payload.lines.flatMap((line) => {
     const product = riceProducts.find((item) => item.id === line.productId)
@@ -86,6 +87,7 @@ export function riceQuoteMessage(
     `Quote request ${reference}`,
     '',
     `Business: ${payload.businessName || 'Not provided'}`,
+    regionLabel ? `Region: ${regionLabel}` : null,
     `Contact: ${payload.contactName}`,
     `Phone: ${payload.phone}`,
     payload.email ? `Email: ${payload.email}` : null,

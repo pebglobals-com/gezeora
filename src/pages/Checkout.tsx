@@ -1,6 +1,7 @@
 import { useCallback, useState, type FormEvent } from 'react'
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   MessageCircle,
   ShoppingBag,
@@ -9,10 +10,12 @@ import {
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ProductThumb } from '@/components/product/ProductThumb'
+import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { bakery, bakeryHref, bakeryWaLink, nextBakeryReference } from '@/data/bakery'
 import { products } from '@/data/products'
+import type { OrderRegion } from '@/data/regions'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
 import { submitBakeryOrder } from '@/lib/orders'
@@ -68,6 +71,7 @@ export default function Checkout() {
   const [waHref, setWaHref] = useState<string | null>(null)
   const [formError, setFormError] = useState('')
   const [payByCard, setPayByCard] = useState(false)
+  const [showRegionDialog, setShowRegionDialog] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
   const [website, setWebsite] = useState('')
   const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
@@ -142,6 +146,11 @@ export default function Checkout() {
     }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
+    setShowRegionDialog(true)
+  }
+
+  const proceedWithRegion = (regionLabel: string) => {
+    setShowRegionDialog(false)
 
     if (payByCard) {
       const reference = nextBakeryReference()
@@ -165,7 +174,7 @@ export default function Checkout() {
               reference,
               slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
               wholesale: form.wholesale,
-              notes: form.notes.trim(),
+              notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
               items: orderItems,
               paid: true,
               paymentReference: paidReference,
@@ -205,6 +214,7 @@ export default function Checkout() {
       `Phone: ${form.phone.trim()}`,
       form.email.trim() ? `Email: ${form.email.trim()}` : null,
       `Fulfilment: ${fulfilment}`,
+      `Region: ${regionLabel}`,
       `Slot: ${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
       `Order type: ${form.wholesale ? 'Wholesale / bulk enquiry' : 'Regular order'}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : null,
@@ -229,7 +239,7 @@ export default function Checkout() {
       reference,
       slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
       wholesale: form.wholesale,
-      notes: form.notes.trim(),
+      notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
       items: orderItems,
       paid: false,
       cfTurnstile: turnstileToken,
@@ -237,6 +247,10 @@ export default function Checkout() {
     }).catch(() => {})
     clear()
     navigate(bakeryHref('/order-confirmation'), { state: { reference } })
+  }
+
+  const handleRegionConfirm = (region: OrderRegion) => {
+    proceedWithRegion(region.label)
   }
 
   return (
@@ -589,12 +603,13 @@ export default function Checkout() {
                 </p>
               )}
               <Button type="submit" variant="wine" size="lg" className="mt-6 w-full">
-                <MessageCircle className="size-4" aria-hidden />
-                Send order on WhatsApp
+                Continue
+                <ArrowRight className="size-4" aria-hidden />
               </Button>
               <p className="mt-3 text-center text-[11px] leading-relaxed text-charcoal/40">
-                Submitting opens WhatsApp with your order details. Price-on-request items
-                are enquiry lines only and cannot be paid for by card on this site.
+                Continue to select your region, then submit to open WhatsApp with your order
+                details. Price-on-request items are enquiry lines only and cannot be paid for
+                by card on this site.
               </p>
             </form>
           )}
@@ -640,6 +655,11 @@ export default function Checkout() {
           </aside>
         </div>
       </div>
+        <RegionDialog
+          open={showRegionDialog}
+          onClose={() => setShowRegionDialog(false)}
+          onConfirm={handleRegionConfirm}
+        />
     </section>
   )
 }

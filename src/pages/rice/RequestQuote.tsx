@@ -14,6 +14,8 @@ export function RequestQuote({ business }: { business: Business }) {
   return (
     <>
       <PageHero
+        tone="heritage"
+        omitHomeCrumb
         eyebrow="Request a quote"
         title="Tell us what you need."
         description="Build your quote basket, choose collection or delivery, and share your contact details. We will reply with the current rice range, quantities and prices."
@@ -23,16 +25,16 @@ export function RequestQuote({ business }: { business: Business }) {
         ]}
       />
 
-      <section className="section-y bg-gradient-to-b from-mist to-white">
+      <section className="section-y bg-gradient-to-b from-ivory to-white">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_0.65fr] lg:gap-14">
           <QuoteForm business={business} />
 
           <aside className="space-y-4">
-            <div className="rounded-[1.75rem] border border-ink/5 bg-white p-6 shadow-soft">
-              <h2 className="font-display text-lg font-semibold text-ink">
+            <div className="rounded-[1.75rem] border border-charcoal/10 bg-white p-6 shadow-soft">
+              <h2 className="font-display text-lg font-semibold text-charcoal">
                 Prefer to send a message?
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink/60">
+              <p className="mt-2 text-sm leading-relaxed text-charcoal/60">
                 Use the form to tell us what you need. We will reply with the current range, prices
                 and available quantities.
               </p>
@@ -45,9 +47,9 @@ export function RequestQuote({ business }: { business: Business }) {
               </a>
             </div>
 
-            <div className="rounded-[1.75rem] border border-ink/5 bg-white p-6 shadow-soft">
-              <h2 className="font-display text-lg font-semibold text-ink">What happens next?</h2>
-              <ol className="mt-4 space-y-3 text-sm leading-relaxed text-ink/60">
+            <div className="rounded-[1.75rem] border border-charcoal/10 bg-white p-6 shadow-soft">
+              <h2 className="font-display text-lg font-semibold text-charcoal">What happens next?</h2>
+              <ol className="mt-4 space-y-3 text-sm leading-relaxed text-charcoal/60">
                 <li>1. We receive your requirements and quote reference.</li>
                 <li>2. We reply with the current range, prices and quantities.</li>
                 <li>3. You confirm, arrange payment, and choose collection or delivery.</li>

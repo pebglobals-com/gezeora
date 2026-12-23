@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils'
 
 export function ToastViewport() {
   const toast = useUIStore((state) => state.toast)
-  const isBakery = getSite() === 'bakery'
+  const site = getSite()
+  const isBakery = site === 'bakery' || site === 'rice'
   const dismiss = useUIStore((state) => state.dismissToast)
 
   useEffect(() => {

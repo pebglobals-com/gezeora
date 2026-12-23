@@ -19,6 +19,7 @@ export default function BakeryContact() {
     <>
       <PageHero
         tone="heritage"
+        omitHomeCrumb
         eyebrow="Contact the bakery"
         title="Come and see us in Warri."
         description="Find this business's own address, phone, WhatsApp and hours below."

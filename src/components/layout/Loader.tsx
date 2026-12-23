@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils'
 const STORAGE_KEY = 'gezeora:loaded'
 
 export function Loader() {
-  const isBakery = getSite() === 'bakery'
+  const site = getSite()
+  const isBakery = site === 'bakery' || site === 'rice'
   const [done, setDone] = useState(() => sessionStorage.getItem(STORAGE_KEY) === '1')
 
   useEffect(() => {

@@ -20,19 +20,21 @@ import { siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 /**
- * Bakery two-tier header height at desktop widths, derived from the
- * classes below (Tailwind generated-CSS order makes py-2/h-9 win over
- * the conflicting py-1/h-6 passed to Logo, as built):
+ * Business (bakery and rice) two-tier header height at desktop widths,
+ * derived from the classes below (Tailwind generated-CSS order makes
+ * py-2/h-9 win over the conflicting py-1/h-6 passed to Logo, as built):
  * - utility strip: logo row 54px (img h-9 36px + py-2 16px + border 2px)
  *   + container py-1.5 (12px) = 66px, + border-b 1px = 67px
  * - nav bar: min-h-16 (64px) + border-b 1px = 65px
  * Total 132px. Between 1180px and 1279px the mobile pill row is also
  * visible (pill 32px + pb-2 8px = 40px), totalling 172px.
- * The bakery hero consumes these via HeroGallery's header offset props
- * so the header and hero cannot drift apart.
+ * The business heroes consume these via HeroGallery's header offset
+ * props so the header and heroes cannot drift apart.
  */
-export const BAKERY_HEADER_H = 132
-export const BAKERY_HEADER_H_NARROW = 172
+export const BUSINESS_HEADER_H = 132
+export const BUSINESS_HEADER_H_NARROW = 172
+export const BAKERY_HEADER_H = BUSINESS_HEADER_H
+export const BAKERY_HEADER_H_NARROW = BUSINESS_HEADER_H_NARROW
 
 export function BusinessLayout({ business }: { business: Business }) {
   const { pathname } = useLocation()
@@ -42,14 +44,17 @@ export function BusinessLayout({ business }: { business: Business }) {
 
   const isBakery = business.slug === 'big-dad-bakery-warri'
   const isRice = business.slug === 'rice-wholesale-warri'
+  const isMaster = isBakery || isRice
   const links = isBakery
     ? [
+        { label: 'Home', to: bakeryHref() },
         { label: 'Shop', to: bakeryHref('/shop') },
         { label: 'Gallery', to: bakeryHref('/gallery') },
         { label: 'Contact', to: bakeryHref('/contact') },
       ]
     : isRice
       ? [
+          { label: 'Home', to: riceHref(business) },
           { label: 'Our Rice Range', to: riceHref(business, '/products') },
           { label: 'Request a Quote', to: riceHref(business, '/request-quote') },
           { label: 'Contact', to: riceHref(business, '/contact') },
@@ -64,19 +69,19 @@ export function BusinessLayout({ business }: { business: Business }) {
   return (
     <div
       data-business={business.slug}
-      className={cn('flex min-h-svh flex-col', isBakery && 'bg-ivory text-charcoal')}
+      className={cn('flex min-h-svh flex-col', (isBakery || isRice) && 'bg-ivory text-charcoal')}
       style={
-        isBakery
+        isBakery || isRice
           ? ({
-              '--bakery-header-h': `${BAKERY_HEADER_H}px`,
-              '--bakery-header-h-narrow': `${BAKERY_HEADER_H_NARROW}px`,
+              '--bakery-header-h': `${BUSINESS_HEADER_H}px`,
+              '--bakery-header-h-narrow': `${BUSINESS_HEADER_H_NARROW}px`,
             } as CSSProperties)
           : undefined
       }
     >
       <div
         className={
-          isBakery
+          isMaster
             ? 'border-b border-gold/20 bg-wine-900 text-ivory'
             : 'border-b border-ink/5 bg-ink text-white'
         }
@@ -90,7 +95,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             <span
               className={cn(
                 'hidden text-xs sm:inline',
-                isBakery ? 'text-gold-light/60' : 'text-white/40',
+                isMaster ? 'text-gold-light/60' : 'text-white/40',
               )}
             >
               |
@@ -98,7 +103,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             <span
               className={cn(
                 'hidden text-xs sm:inline',
-                isBakery ? 'text-ivory/70' : 'text-white/55',
+                isMaster ? 'text-ivory/70' : 'text-white/55',
               )}
             >
               {business.category} · {business.city ?? 'Gezeora Group'}
@@ -108,7 +113,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             href={siteUrl('group', '/')}
             className={cn(
               'inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold transition-colors hover:bg-white/10',
-              isBakery ? 'text-ivory/85 hover:text-gold-light' : 'text-white/80 hover:text-white',
+              isMaster ? 'text-ivory/85 hover:text-gold-light' : 'text-white/80 hover:text-white',
             )}
           >
             <ArrowLeft className="size-3.5" aria-hidden />
@@ -120,7 +125,7 @@ export function BusinessLayout({ business }: { business: Business }) {
       <div
         className={cn(
           'sticky top-0 z-40 border-b backdrop-blur-xl',
-          isBakery ? 'border-gold/30 bg-ivory/95' : 'border-ink/5 bg-white/90',
+          isMaster ? 'border-gold/30 bg-ivory/95' : 'border-ink/5 bg-white/90',
         )}
       >
         <div className="container-x flex min-h-16 items-center justify-between gap-3">
@@ -128,8 +133,8 @@ export function BusinessLayout({ business }: { business: Business }) {
             <Link
               to={businessHref(business)}
               className={cn(
-                'truncate font-display text-base font-semibold tracking-tight sm:text-lg',
-                isBakery ? 'text-wine-900' : 'text-ink',
+                'truncate rounded-full font-display text-base font-semibold tracking-tight sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory',
+                isMaster ? 'text-wine-900' : 'text-ink',
               )}
             >
               {business.name}
@@ -142,11 +147,11 @@ export function BusinessLayout({ business }: { business: Business }) {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  isBakery
+                  isMaster
                     ? 'rounded-full px-3 py-2 text-sm font-medium text-charcoal/65 transition-colors hover:bg-wine/[0.07] hover:text-wine'
                     : 'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
                   pathname === link.to &&
-                    (isBakery
+                    (isMaster
                       ? 'bg-wine/[0.08] font-semibold text-wine'
                       : 'bg-accent/[0.08] font-semibold text-accent'),
                 )}
@@ -189,7 +194,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             ) : isRice ? (
               <ButtonLink
                 to={riceHref(business, '/request-quote')}
-                variant="primary"
+                variant="wine"
                 size="sm"
                 className="hidden sm:inline-flex"
               >
@@ -225,10 +230,10 @@ export function BusinessLayout({ business }: { business: Business }) {
               className={cn(
                 'shrink-0 rounded-full px-3 py-2 text-xs font-semibold',
                 pathname === link.to
-                  ? isBakery
+                  ? isMaster
                     ? 'bg-wine text-ivory'
                     : 'bg-accent/10 text-accent'
-                  : isBakery
+                  : isMaster
                     ? 'bg-cream text-charcoal/70'
                     : 'bg-mist text-ink/60',
               )}

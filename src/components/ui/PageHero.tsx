@@ -11,6 +11,7 @@ interface PageHeroProps {
   crumbs?: Crumb[]
   children?: ReactNode
   tone?: 'default' | 'heritage'
+  omitHomeCrumb?: boolean
 }
 
 export function PageHero({
@@ -20,6 +21,7 @@ export function PageHero({
   crumbs,
   children,
   tone = 'default',
+  omitHomeCrumb = false,
 }: PageHeroProps) {
   const heritage = tone === 'heritage'
   return (
@@ -46,7 +48,7 @@ export function PageHero({
         )}
       />
       <div className="container-x relative py-12 sm:py-16 lg:py-20">
-        {crumbs && <Breadcrumbs items={crumbs} />}
+        {crumbs && <Breadcrumbs items={crumbs} omitHome={omitHomeCrumb} />}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { ArrowRight, ClipboardList, Handshake, Maximize2, MessageCircle, PackageCheck, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ClipboardList, Handshake, MessageCircle, PackageCheck, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { CircularGallery } from '@/components/gallery/CircularGallery'
 import { HeroGallery } from '@/components/hero/HeroGallery'
 import {
   BUSINESS_HEADER_H,
@@ -11,7 +12,6 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { SmartImage } from '@/components/ui/SmartImage'
 import { waHref, type Business } from '@/data/businesses'
 import { riceHeroPhotos } from '@/data/rice-hero-photos'
 import type { GalleryImage } from '@/data/gallery'
@@ -190,85 +190,36 @@ export function RiceLanding({ business }: { business: Business }) {
         </div>
       </section>
 
-      <section className="section-y bg-cream">
+      <section className="section-y overflow-hidden bg-cream">
         <div className="container-x">
           <SectionHeading tone="heritage"
             eyebrow="Rice brands"
             title="Rice brands we stock."
             description="A selection of the rice brands available through the depot. Ask our team for current stock, pack sizes and prices."
           />
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {riceBrands.map((brand, index) => (
-              <Reveal key={brand.image} delay={(index % 4) * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ items: riceBrands, index })}
-                  aria-label={`View image: ${brand.caption}`}
-                  className="group block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-                >
-                  <span className="relative block aspect-[3/4] overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-soft">
-                    <SmartImage
-                      imageKey={brand.image}
-                      alt={brand.alt}
-                      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 31vw, 50vw"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute right-3 top-3 grid size-8 place-items-center rounded-full border border-charcoal/15 bg-white/90 text-charcoal/60 opacity-0 shadow-soft backdrop-blur transition-opacity duration-300 group-hover:opacity-100"
-                    >
-                      <Maximize2 className="size-3.5" />
-                    </span>
-                  </span>
-                  <span className="mt-3 block font-display text-sm font-semibold text-charcoal sm:text-base">
-                    {brand.caption}
-                  </span>
-                </button>
-              </Reveal>
-            ))}
+          <div className="mt-10">
+            <CircularGallery
+              items={riceBrands}
+              label="Rice brands gallery"
+              onOpen={(index) => setLightbox({ items: riceBrands, index })}
+            />
           </div>
         </div>
       </section>
 
-      <section className="section-y bg-white">
+      <section className="section-y overflow-hidden bg-white">
         <div className="container-x">
           <SectionHeading tone="heritage"
             eyebrow="Our warehouse"
             title="Inside the rice depot."
             description="A look at the rice stacks held at our Warri depot, from single-brand stock to mixed warehouse aisles."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {riceWarehouse.map((image, index) => (
-              <Reveal key={image.image} delay={index * 0.06}>
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ items: riceWarehouse, index })}
-                  aria-label={`View image: ${image.caption}`}
-                  className="group relative block w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-cream/60 text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-                >
-                  <span className="relative block aspect-[4/3] overflow-hidden">
-                    <SmartImage
-                      imageKey={image.image}
-                      alt={image.alt}
-                      sizes="(min-width: 640px) 50vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4 sm:p-5">
-                      <span className="text-sm font-medium text-white sm:text-base">
-                        {image.caption}
-                      </span>
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur">
-                        <Maximize2 className="size-3.5" aria-hidden />
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </Reveal>
-            ))}
+          <div className="mt-10">
+            <CircularGallery
+              items={riceWarehouse}
+              label="Rice warehouse gallery"
+              onOpen={(index) => setLightbox({ items: riceWarehouse, index })}
+            />
           </div>
         </div>
       </section>

@@ -3,7 +3,7 @@ import { BrandShowcase } from '@/sections/home/BrandShowcase'
 import { CoreValues } from '@/sections/home/CoreValues'
 import { FeaturedProducts } from '@/sections/home/FeaturedProducts'
 import { FinalCTA } from '@/sections/home/FinalCTA'
-import { GalleryPreview } from '@/sections/home/GalleryPreview'
+import { BakeryGalleryCircular } from '@/sections/home/BakeryGalleryCircular'
 import { Hero } from '@/sections/home/Hero'
 import { HowOrdering } from '@/sections/home/HowOrdering'
 import { MissionVision } from '@/sections/home/MissionVision'
@@ -34,7 +34,7 @@ export default function BakeryHome() {
       <CoreValues />
       <HowOrdering />
       <WholesaleBanner />
-      <GalleryPreview />
+      <BakeryGalleryCircular />
       <RatingBlock />
       <VisitUs />
       <FinalCTA />

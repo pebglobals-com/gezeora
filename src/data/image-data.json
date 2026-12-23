@@ -745,6 +745,27 @@
       }
     ]
   },
+  "products/rich-dad/rich-dad-bread-package": {
+    "width": 1024,
+    "height": 1536,
+    "variants": [
+      {
+        "w": 480,
+        "h": 720,
+        "src": "/images/opt/products/rich-dad/rich-dad-bread-package-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 1440,
+        "src": "/images/opt/products/rich-dad/rich-dad-bread-package-960.webp"
+      },
+      {
+        "w": 1024,
+        "h": 1536,
+        "src": "/images/opt/products/rich-dad/rich-dad-bread-package-1024.webp"
+      }
+    ]
+  },
   "products/whole-wheat/gezeora-whole-wheat-bread-landscape": {
     "width": 1672,
     "height": 941,

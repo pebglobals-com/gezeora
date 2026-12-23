@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
         {product.image ? (
           <SmartImage
             imageKey={product.image}
-            alt={product.name}
+            alt={product.alt ?? product.name}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="h-full w-full object-contain p-6 transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />

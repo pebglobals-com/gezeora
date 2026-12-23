@@ -132,7 +132,7 @@ export default function ProductDetail() {
             {product.image ? (
               <SmartImage
                 imageKey={product.image}
-                alt={product.name}
+                alt={product.alt ?? product.name}
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="aspect-[4/5] w-full object-contain p-6 sm:p-10"

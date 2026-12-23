@@ -64,10 +64,11 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                     <li key={business.slug}>
                       <Link
                         to={businessHref(business)}
+                        aria-label={business.name}
                         className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-wine/10 bg-ivory/60 px-4 text-sm font-semibold text-charcoal/75 transition-colors hover:border-gold/40 hover:bg-white hover:text-wine"
                       >
                         <span className="flex flex-wrap items-center gap-2">
-                          {business.shortName}
+                          {business.cardLabel}
                         </span>
                         <ArrowRight
                           className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"

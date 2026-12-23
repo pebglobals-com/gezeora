@@ -128,7 +128,7 @@ export default function About() {
     <>
       <PageHero
         eyebrow="About Gezeora"
-        title="One company, two businesses."
+        title="One Company Different Global Businesses"
         description={`${group.shortDescription} We serve customers nationwide.`}
         crumbs={[{ label: 'About' }]}
       >

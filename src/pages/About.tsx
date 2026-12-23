@@ -18,18 +18,32 @@ import { useSeo } from '@/hooks/useSeo'
 import { WhatWeDo } from '@/sections/group/WhatWeDo'
 
 function TreeCard({ business }: { business: Business }) {
+  const displayLabel = business.slug === 'big-dad-bakery-warri' ? 'Bakery' : 'Rice'
   const content = (
     <>
-      <span
-        className="grid size-10 place-items-center rounded-xl text-white"
-        style={{ backgroundColor: business.accent.primary }}
-      >
-        <BusinessIconMark name={business.icon} className="size-5" />
-      </span>
+      {business.images.keys[0] ? (
+        <span className="block size-16 overflow-hidden rounded-xl bg-cream">
+          <SmartImage
+            imageKey={business.images.keys[0]}
+            alt=""
+            sizes="64px"
+            className="h-full w-full object-cover"
+          />
+        </span>
+      ) : (
+        <span
+          className="grid size-10 place-items-center rounded-xl text-white"
+          style={{ backgroundColor: business.accent.primary }}
+        >
+          <BusinessIconMark name={business.icon} className="size-5" />
+        </span>
+      )}
       <span className="mt-4 block font-display text-sm font-semibold leading-tight text-ink">
-        {business.shortName}
+        {displayLabel}
       </span>
-      <span className="mt-1 block text-xs text-ink/50">{business.category}</span>
+      {business.category !== displayLabel && (
+        <span className="mt-1 block text-xs text-ink/50">{business.category}</span>
+      )}
       <span className="mt-3 inline-block rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-accent">
         Live
       </span>

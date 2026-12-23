@@ -8,6 +8,18 @@ function businessSite(business: Business): SiteId {
   return business.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice'
 }
 
+function displayTitle(business: Business): string {
+  return business.slug === 'big-dad-bakery-warri'
+    ? 'Gezeora Commercial Enterprise (Bakery And Confectionaries)'
+    : 'Gezeora Commercial Enterprise (Rice Depot)'
+}
+
+function displayTagline(business: Business): string {
+  return business.slug === 'big-dad-bakery-warri'
+    ? 'Fresh Bread Baked Every Day'
+    : business.tagline
+}
+
 export function BusinessesGrid() {
   return (
     <section id="businesses" className="section-y scroll-mt-24 bg-cream">
@@ -24,7 +36,7 @@ export function BusinessesGrid() {
             <a
               key={business.slug}
               href={siteUrl(businessSite(business), '/')}
-              aria-label={`Visit ${business.name}`}
+              aria-label={`Visit ${displayTitle(business)}`}
               className="group block overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-white shadow-card transition-shadow hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <div
@@ -49,10 +61,10 @@ export function BusinessesGrid() {
               </div>
               <div className="p-6 sm:p-8" data-business={business.slug}>
                 <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-charcoal">
-                  {business.name}
+                  {displayTitle(business)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/65 sm:text-base">
-                  {business.tagline}
+                  {displayTagline(business)}
                 </p>
                 <span className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-wine px-5 text-sm font-semibold text-ivory transition-colors group-hover:bg-wine-800">
                   Visit

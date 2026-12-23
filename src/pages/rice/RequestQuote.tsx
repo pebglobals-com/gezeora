@@ -15,6 +15,7 @@ export function RequestQuote({ business }: { business: Business }) {
     <>
       <PageHero
         tone="heritage"
+        omitHomeCrumb
         eyebrow="Request a quote"
         title="Tell us what you need."
         description="Build your quote basket, choose collection or delivery, and share your contact details. We will reply with the current rice range, quantities and prices."

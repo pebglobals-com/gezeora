@@ -27,6 +27,7 @@ export default function OrderConfirmation() {
     <section className="section-y bg-ivory">
       <div className="container-x">
         <Breadcrumbs
+          omitHome
           items={[
             { label: bakery.shortName, to: bakeryHref() },
             { label: 'Order confirmation' },

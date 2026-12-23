@@ -23,6 +23,7 @@ export function RiceProducts({ business }: { business: Business }) {
     <>
       <PageHero
         tone="heritage"
+        omitHomeCrumb
         eyebrow="Our rice range"
         title="Brands we supply."
         description="The rice brands stocked at our Warri depot. Bag sizes and prices are confirmed on request."
@@ -73,9 +74,8 @@ export function RiceProducts({ business }: { business: Business }) {
                 Request our current rice range and prices.
               </h2>
               <p className="mx-auto mt-4 max-w-xl leading-relaxed text-charcoal/60">
-                No rice products have been confirmed for publication yet. We will not guess at
-                types, bag sizes or prices. Send us your requirements and our team will reply
-                with the current range and pricing.
+                Bag sizes, rice types and prices are confirmed on request. Send us your
+                requirements and our team will reply with the current range and pricing.
               </p>
               <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" size="lg" className="mt-8">
                 Request a quote

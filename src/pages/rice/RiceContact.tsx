@@ -17,6 +17,7 @@ export function RiceContact({ business }: { business: Business }) {
     <>
       <PageHero
         tone="heritage"
+        omitHomeCrumb
         eyebrow="Contact"
         title="Talk to us about wholesale rice."
         description="Use this business's own contact details where available, or send a message below."

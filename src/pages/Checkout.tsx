@@ -245,12 +245,6 @@ export default function Checkout() {
         <nav aria-label="Breadcrumb" className="text-xs text-charcoal/45">
           <ol className="flex items-center gap-2">
             <li>
-              <Link to="/" className="transition-colors hover:text-charcoal">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
                 {bakery.shortName}
               </Link>

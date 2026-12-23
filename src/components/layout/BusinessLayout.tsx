@@ -47,12 +47,14 @@ export function BusinessLayout({ business }: { business: Business }) {
   const isMaster = isBakery || isRice
   const links = isBakery
     ? [
+        { label: 'Home', to: bakeryHref() },
         { label: 'Shop', to: bakeryHref('/shop') },
         { label: 'Gallery', to: bakeryHref('/gallery') },
         { label: 'Contact', to: bakeryHref('/contact') },
       ]
     : isRice
       ? [
+          { label: 'Home', to: riceHref(business) },
           { label: 'Our Rice Range', to: riceHref(business, '/products') },
           { label: 'Request a Quote', to: riceHref(business, '/request-quote') },
           { label: 'Contact', to: riceHref(business, '/contact') },
@@ -131,7 +133,7 @@ export function BusinessLayout({ business }: { business: Business }) {
             <Link
               to={businessHref(business)}
               className={cn(
-                'truncate font-display text-base font-semibold tracking-tight sm:text-lg',
+                'truncate rounded-full font-display text-base font-semibold tracking-tight sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory',
                 isMaster ? 'text-wine-900' : 'text-ink',
               )}
             >

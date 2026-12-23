@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 const steps = ['Requirements', 'Fulfilment', 'Your details']
 
 const fieldClass =
-  'mt-1.5 h-12 w-full rounded-xl border border-ink/10 bg-white px-4 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15'
+  'mt-1.5 h-12 w-full rounded-xl border border-charcoal/15 bg-white px-4 text-sm text-charcoal outline-none transition-colors placeholder:text-charcoal/35 focus:border-accent focus:ring-2 focus:ring-accent/15'
 
 interface FormState {
   businessName: string
@@ -123,16 +123,16 @@ export function QuoteForm({ business }: { business: Business }) {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-accent">
           <CheckCircle2 className="size-8" aria-hidden />
         </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h2 className="mt-6 font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-3xl">
           Your quote request is ready.
         </h2>
-        <p className="mx-auto mt-3 max-w-lg leading-relaxed text-ink/60">
+        <p className="mx-auto mt-3 max-w-lg leading-relaxed text-charcoal/60">
           {result.status === 'sent'
             ? 'We have received your request and will send the current rice range and prices.'
             : 'We could not send your request right now. Please try again.'}
         </p>
-        <div className="mx-auto mt-7 max-w-sm rounded-2xl bg-mist/70 p-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/45">
+        <div className="mx-auto mt-7 max-w-sm rounded-2xl bg-cream/60 p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal/45">
             Quote reference
           </p>
           <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-accent">
@@ -154,7 +154,7 @@ export function QuoteForm({ business }: { business: Business }) {
             )}
             <Button
               type="button"
-              variant="secondary"
+              variant="ivory"
               onClick={() => {
                 setStatus('idle')
                 setResult(null)
@@ -172,9 +172,9 @@ export function QuoteForm({ business }: { business: Business }) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="overflow-hidden rounded-[2rem] border border-ink/5 bg-white shadow-card"
+      className="overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white shadow-card"
     >
-      <div className="border-b border-ink/5 bg-mist/60 px-6 py-5 sm:px-8">
+      <div className="border-b border-charcoal/10 bg-cream/50 px-6 py-5 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           {steps.map((label, index) => (
             <div key={label} className="flex flex-1 items-center gap-2">
@@ -184,8 +184,8 @@ export function QuoteForm({ business }: { business: Business }) {
                   index < step
                     ? 'bg-accent text-white'
                     : index === step
-                      ? 'bg-ink text-white'
-                      : 'bg-white text-ink/40',
+                      ? 'bg-wine-900 text-white'
+                      : 'bg-white text-charcoal/40',
                 )}
               >
                 {index < step ? <Check className="size-4" aria-hidden /> : index + 1}
@@ -193,16 +193,16 @@ export function QuoteForm({ business }: { business: Business }) {
               <span
                 className={cn(
                   'hidden text-xs font-semibold sm:block',
-                  index === step ? 'text-ink' : 'text-ink/45',
+                  index === step ? 'text-charcoal' : 'text-charcoal/45',
                 )}
               >
                 {label}
               </span>
-              {index < steps.length - 1 && <span className="h-px flex-1 bg-ink/10" />}
+              {index < steps.length - 1 && <span className="h-px flex-1 bg-charcoal/10" />}
             </div>
           ))}
         </div>
-        <div className="mt-4 h-1 overflow-hidden rounded-full bg-ink/10">
+        <div className="mt-4 h-1 overflow-hidden rounded-full bg-charcoal/10">
           <motion.div
             animate={{ width: `${((step + 1) / steps.length) * 100}%` }}
             transition={{ duration: 0.4, ease: easeOut }}
@@ -221,15 +221,15 @@ export function QuoteForm({ business }: { business: Business }) {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3, ease: easeOut }}
             >
-              <h3 className="font-display text-xl font-semibold text-ink">
+              <h3 className="font-display text-xl font-semibold text-charcoal">
                 What do you need?
               </h3>
-              <p className="mt-1 text-sm text-ink/55">
+              <p className="mt-1 text-sm text-charcoal/55">
                 Pick a known product or describe your requirements in your own words.
               </p>
 
               <div className="mt-6">
-                <label htmlFor="quote-business" className="text-sm font-medium text-ink">
+                <label htmlFor="quote-business" className="text-sm font-medium text-charcoal">
                   Business name
                 </label>
                 <input
@@ -248,7 +248,7 @@ export function QuoteForm({ business }: { business: Business }) {
 
               {lines.length > 0 && (
                 <div className="mt-6">
-                  <p className="text-sm font-medium text-ink">Selected products</p>
+                  <p className="text-sm font-medium text-charcoal">Selected products</p>
                   <ul className="mt-3 space-y-2">
                     {lines.map((line) => {
                       const product = riceProducts.find((item) => item.id === line.productId)
@@ -256,15 +256,15 @@ export function QuoteForm({ business }: { business: Business }) {
                       return (
                         <li
                           key={line.productId}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/5 bg-mist/50 px-4 py-3"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-charcoal/10 bg-cream/40 px-4 py-3"
                         >
-                          <span className="text-sm font-medium text-ink">{product.name}</span>
+                          <span className="text-sm font-medium text-charcoal">{product.name}</span>
                           <span className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => setQuantity(line.productId, line.quantity - 1)}
                               aria-label={`Decrease quantity of ${product.name}`}
-                              className="grid size-8 place-items-center rounded-full border border-ink/10 text-ink/60"
+                              className="grid size-8 place-items-center rounded-full border border-charcoal/15 text-charcoal/60"
                             >
                               <Minus className="size-3.5" aria-hidden />
                             </button>
@@ -275,7 +275,7 @@ export function QuoteForm({ business }: { business: Business }) {
                               type="button"
                               onClick={() => setQuantity(line.productId, line.quantity + 1)}
                               aria-label={`Increase quantity of ${product.name}`}
-                              className="grid size-8 place-items-center rounded-full border border-ink/10 text-ink/60"
+                              className="grid size-8 place-items-center rounded-full border border-charcoal/15 text-charcoal/60"
                             >
                               <Plus className="size-3.5" aria-hidden />
                             </button>
@@ -283,7 +283,7 @@ export function QuoteForm({ business }: { business: Business }) {
                               type="button"
                               onClick={() => remove(line.productId)}
                               aria-label={`Remove ${product.name}`}
-                              className="grid size-8 place-items-center rounded-full text-ink/40 hover:text-flame"
+                              className="grid size-8 place-items-center rounded-full text-charcoal/40 hover:text-flame"
                             >
                               <Trash2 className="size-3.5" aria-hidden />
                             </button>
@@ -296,7 +296,7 @@ export function QuoteForm({ business }: { business: Business }) {
               )}
 
               <div className="mt-6">
-                <label htmlFor="quote-requirements" className="text-sm font-medium text-ink">
+                <label htmlFor="quote-requirements" className="text-sm font-medium text-charcoal">
                   Requirements
                 </label>
                 <textarea
@@ -307,7 +307,7 @@ export function QuoteForm({ business }: { business: Business }) {
                   aria-invalid={Boolean(errors.requirements)}
                   placeholder="Rice type, quantity, bag size, or anything else you need"
                   className={cn(
-                    'mt-1.5 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15',
+                    'mt-1.5 w-full rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-sm text-charcoal outline-none placeholder:text-charcoal/35 focus:border-accent focus:ring-2 focus:ring-accent/15',
                     errors.requirements && 'border-flame/60',
                   )}
                 />
@@ -326,7 +326,7 @@ export function QuoteForm({ business }: { business: Business }) {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3, ease: easeOut }}
             >
-              <h3 className="font-display text-xl font-semibold text-ink">
+              <h3 className="font-display text-xl font-semibold text-charcoal">
                 How should we handle it?
               </h3>
               <fieldset className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -337,7 +337,7 @@ export function QuoteForm({ business }: { business: Business }) {
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
                       form.method === method
                         ? 'border-accent bg-accent/[0.04]'
-                        : 'border-ink/10 bg-white',
+                        : 'border-charcoal/15 bg-white',
                     )}
                   >
                     <input
@@ -349,10 +349,10 @@ export function QuoteForm({ business }: { business: Business }) {
                       className="mt-1 accent-accent"
                     />
                     <span>
-                      <span className="block text-sm font-semibold capitalize text-ink">
+                      <span className="block text-sm font-semibold capitalize text-charcoal">
                         {method}
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                      <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                         {method === 'collection'
                           ? 'Collect by arrangement in Warri.'
                           : 'Tell us where you would like delivery.'}
@@ -364,7 +364,7 @@ export function QuoteForm({ business }: { business: Business }) {
 
               {form.method === 'delivery' && (
                 <div className="mt-5">
-                  <label htmlFor="quote-location" className="text-sm font-medium text-ink">
+                  <label htmlFor="quote-location" className="text-sm font-medium text-charcoal">
                     Delivery location
                   </label>
                   <input
@@ -382,8 +382,8 @@ export function QuoteForm({ business }: { business: Business }) {
               )}
 
               <div className="mt-5">
-                <label htmlFor="quote-notes" className="text-sm font-medium text-ink">
-                  Notes <span className="font-normal text-ink/40">(optional)</span>
+                <label htmlFor="quote-notes" className="text-sm font-medium text-charcoal">
+                  Notes <span className="font-normal text-charcoal/40">(optional)</span>
                 </label>
                 <textarea
                   id="quote-notes"
@@ -392,7 +392,7 @@ export function QuoteForm({ business }: { business: Business }) {
                   value={form.notes}
                   onChange={(event) => set('notes', event.target.value)}
                   placeholder="Delivery timing, preferred contact method, or anything else"
-                  className="mt-1.5 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:border-accent focus:ring-2 focus:ring-accent/15"
+                  className="mt-1.5 w-full rounded-xl border border-charcoal/15 bg-white px-4 py-3 text-sm text-charcoal outline-none placeholder:text-charcoal/35 focus:border-accent focus:ring-2 focus:ring-accent/15"
                 />
               </div>
             </motion.div>
@@ -406,12 +406,12 @@ export function QuoteForm({ business }: { business: Business }) {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3, ease: easeOut }}
             >
-              <h3 className="font-display text-xl font-semibold text-ink">
+              <h3 className="font-display text-xl font-semibold text-charcoal">
                 Where should we reply?
               </h3>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="quote-name" className="text-sm font-medium text-ink">
+                  <label htmlFor="quote-name" className="text-sm font-medium text-charcoal">
                     Your name
                   </label>
                   <input
@@ -428,7 +428,7 @@ export function QuoteForm({ business }: { business: Business }) {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="quote-phone" className="text-sm font-medium text-ink">
+                  <label htmlFor="quote-phone" className="text-sm font-medium text-charcoal">
                     Phone / WhatsApp
                   </label>
                   <input
@@ -444,8 +444,8 @@ export function QuoteForm({ business }: { business: Business }) {
                   {errors.phone && <p className="mt-1 text-xs text-flame">{errors.phone}</p>}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="quote-email" className="text-sm font-medium text-ink">
-                    Email <span className="font-normal text-ink/40">(optional)</span>
+                  <label htmlFor="quote-email" className="text-sm font-medium text-charcoal">
+                    Email <span className="font-normal text-charcoal/40">(optional)</span>
                   </label>
                   <input
                     id="quote-email"
@@ -461,8 +461,8 @@ export function QuoteForm({ business }: { business: Business }) {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-2xl bg-mist/70 p-5 text-sm text-ink/65">
-                <p className="font-semibold text-ink">Review</p>
+              <div className="mt-6 rounded-2xl bg-cream/60 p-5 text-sm text-charcoal/65">
+                <p className="font-semibold text-charcoal">Review</p>
                 <p className="mt-2">
                   {form.businessName} · {lines.length > 0 ? `${lines.length} product(s)` : 'Custom requirements'}
                 </p>
@@ -501,12 +501,12 @@ export function QuoteForm({ business }: { business: Business }) {
             <span />
           )}
           {step < 2 ? (
-            <Button type="button" onClick={advance} size="lg">
+            <Button type="button" variant="wine" onClick={advance} size="lg">
               Continue
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           ) : (
-            <Button type="submit" size="lg" disabled={status === 'sending'}>
+            <Button type="submit" variant="wine" size="lg" disabled={status === 'sending'}>
               {status === 'sending' ? 'Preparing...' : 'Request a quote'}
               {status !== 'sending' && <ArrowRight className="size-4" aria-hidden />}
             </Button>

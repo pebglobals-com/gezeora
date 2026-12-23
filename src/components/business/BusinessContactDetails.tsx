@@ -30,9 +30,11 @@ function branchesOf(business: Business): BusinessBranch[] {
 function BranchDetails({
   branch,
   satelliteMap,
+  cardClass,
 }: {
   branch: BusinessBranch
   satelliteMap: boolean
+  cardClass: string
 }) {
   const phoneHref = telHrefFor(branch.phone)
   const phone = formatPhone(branch.phone)
@@ -152,22 +154,39 @@ export function BusinessContactDetails({
   business,
   showMissingNote = false,
   satelliteMap = false,
+  tone = 'default',
 }: {
   business: Business
   showMissingNote?: boolean
   satelliteMap?: boolean
+  tone?: 'default' | 'cream'
 }) {
   const branches = branchesOf(business)
   const anyPhone = branches.some((branch) => telHrefFor(branch.phone) || waHrefFor(branch.whatsapp))
+  const resolvedCardClass =
+    tone === 'cream'
+      ? 'flex gap-4 rounded-2xl border border-charcoal/10 bg-cream/50 p-5'
+      : cardClass
 
   return (
     <div className="space-y-8">
       {branches.map((branch) => (
-        <BranchDetails key={branch.label} branch={branch} satelliteMap={satelliteMap} />
+        <BranchDetails
+          key={branch.label}
+          branch={branch}
+          satelliteMap={satelliteMap}
+          cardClass={resolvedCardClass}
+        />
       ))}
 
       {showMissingNote && !anyPhone && (
-        <p className="rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60">
+        <p
+          className={
+            tone === 'cream'
+              ? 'rounded-2xl border border-dashed border-charcoal/15 bg-cream/40 p-5 text-sm leading-relaxed text-charcoal/60'
+              : 'rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-5 text-sm leading-relaxed text-ink/60'
+          }
+        >
           Please use the form below.
         </p>
       )}

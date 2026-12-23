@@ -16,7 +16,7 @@ export default function NotFound() {
   return (
     <section
       className={
-        site === 'bakery'
+        site === 'bakery' || site === 'rice'
           ? 'relative overflow-hidden bg-ivory'
           : 'relative overflow-hidden bg-mist'
       }
@@ -44,7 +44,11 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink to="/" variant={site === 'bakery' ? 'wine' : undefined} size="lg">
+            <ButtonLink
+              to="/"
+              variant={site === 'bakery' || site === 'rice' ? 'wine' : undefined}
+              size="lg"
+            >
               <ArrowLeft className="size-4" aria-hidden />
               Back to home
             </ButtonLink>

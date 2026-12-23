@@ -26,17 +26,17 @@ function QuantityStepper({
   onChange: (quantity: number) => void
 }) {
   return (
-    <div className="inline-flex items-center rounded-full border border-ink/10 bg-white">
+    <div className="inline-flex items-center rounded-full border border-charcoal/15 bg-white">
       <button
         type="button"
         onClick={() => onChange(quantity - 1)}
         disabled={quantity <= 1}
         aria-label={`Decrease quantity of ${label}`}
-        className="grid size-9 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+        className="grid size-9 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
       >
         <Minus className="size-3.5" aria-hidden />
       </button>
-      <span aria-live="polite" className="w-8 text-center text-sm font-semibold text-ink">
+      <span aria-live="polite" className="w-8 text-center text-sm font-semibold text-charcoal">
         {quantity}
       </span>
       <button
@@ -44,7 +44,7 @@ function QuantityStepper({
         onClick={() => onChange(quantity + 1)}
         disabled={quantity >= 99}
         aria-label={`Increase quantity of ${label}`}
-        className="grid size-9 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+        className="grid size-9 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
       >
         <Plus className="size-3.5" aria-hidden />
       </button>
@@ -70,22 +70,22 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <section className="bg-mist">
+      <section className="bg-ivory">
         <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
           <div className="max-w-md text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-accent">
               <ShoppingBag className="size-7" aria-hidden />
             </span>
-            <p className="eyebrow mt-6 justify-center">Cart</p>
-            <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold tracking-[-0.03em] text-ink">
+            <p className="eyebrow-gold mt-6 justify-center">Cart</p>
+            <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold tracking-[-0.03em] text-charcoal">
               Your cart is empty.
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-ink/55">
+            <p className="mt-3 text-base leading-relaxed text-charcoal/55">
               Browse the range and add a few favourites. We will confirm availability,
               pack sizes and pricing with you directly.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink to={bakeryHref('/shop')} size="lg">
+              <ButtonLink to={bakeryHref('/shop')} variant="wine" size="lg">
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -94,7 +94,7 @@ export default function Cart() {
                   href={emptyWa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="secondary"
+                  variant="ivory"
                   size="lg"
                 >
                   <MessageCircle className="size-4" aria-hidden />
@@ -119,34 +119,34 @@ export default function Cart() {
   const waHref = bakeryWaLink(cartOrderMessage(lines))
 
   return (
-    <section className="bg-mist">
+    <section className="bg-ivory">
       <div className="container-x py-10 sm:py-14">
-        <nav aria-label="Breadcrumb" className="text-xs text-ink/45">
+        <nav aria-label="Breadcrumb" className="text-xs text-charcoal/45">
           <ol className="flex items-center gap-2">
             <li>
-              <Link to="/" className="transition-colors hover:text-ink">
+              <Link to="/" className="transition-colors hover:text-charcoal">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
                 {bakery.shortName}
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-ink/70">
+            <li aria-current="page" className="font-medium text-charcoal/70">
               Cart
             </li>
           </ol>
         </nav>
 
         <div className="mt-6 max-w-2xl">
-          <p className="eyebrow">Your cart</p>
-          <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+          <p className="eyebrow-gold">Your cart</p>
+          <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
             Review your order.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink/60">
+          <p className="mt-4 text-base leading-relaxed text-charcoal/60">
             Adjust quantities, then continue to checkout or send your order straight to
             our team on WhatsApp.
           </p>
@@ -158,7 +158,7 @@ export default function Cart() {
               {items.map(({ line, product }) => (
                 <li
                   key={`${line.productId}-${line.size ?? 'unspecified'}`}
-                  className="flex gap-4 rounded-3xl border border-ink/5 bg-white p-4 shadow-soft sm:p-5"
+                  className="flex gap-4 rounded-3xl border border-charcoal/10 bg-white p-4 shadow-soft sm:p-5"
                 >
                   <Link
                     to={bakeryHref(`/shop/${product.slug}`)}
@@ -175,10 +175,10 @@ export default function Cart() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/40">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal/40">
                           {product.brand} · {product.category}
                         </p>
-                        <h2 className="mt-1 font-display text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
+                        <h2 className="mt-1 font-display text-base font-semibold leading-snug tracking-tight text-charcoal sm:text-lg">
                           <Link
                             to={bakeryHref(`/shop/${product.slug}`)}
                             className="transition-colors hover:text-accent"
@@ -186,7 +186,7 @@ export default function Cart() {
                             {product.name}
                           </Link>
                         </h2>
-                        <p className="mt-1 text-sm font-semibold text-ink/70">
+                        <p className="mt-1 text-sm font-semibold text-charcoal/70">
                           {priceLabel(product.price)}
                         </p>
                         <p className="mt-1 text-xs font-semibold text-accent">
@@ -197,7 +197,7 @@ export default function Cart() {
                         type="button"
                         onClick={() => remove(product.id, line.size)}
                         aria-label={`Remove ${product.name} ${line.size ?? ''} from cart`}
-                        className="grid size-9 shrink-0 place-items-center rounded-full text-ink/35 transition-colors hover:bg-flame/10 hover:text-flame"
+                        className="grid size-9 shrink-0 place-items-center rounded-full text-charcoal/35 transition-colors hover:bg-flame/10 hover:text-flame"
                       >
                         <Trash2 className="size-4" aria-hidden />
                       </button>
@@ -209,7 +209,7 @@ export default function Cart() {
                         label={product.name}
                         onChange={(quantity) => setQuantity(product.id, quantity, line.size)}
                       />
-                      <p className="text-xs text-ink/40">
+                      <p className="text-xs text-charcoal/40">
                         {product.price === 0
                           ? 'Price confirmed on order'
                           : product.packSize ?? 'Per pack'}
@@ -226,7 +226,7 @@ export default function Cart() {
                 onClick={() => {
                   if (window.confirm('Remove all items from your cart?')) clear()
                 }}
-                className="text-xs font-semibold text-ink/45 transition-colors hover:text-flame"
+                className="text-xs font-semibold text-charcoal/45 transition-colors hover:text-flame"
               >
                 Clear cart
               </button>
@@ -239,32 +239,32 @@ export default function Cart() {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-ink/5 bg-white p-6 shadow-soft lg:sticky lg:top-28">
-            <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+          <aside className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-soft lg:sticky lg:top-28">
+            <h2 className="font-display text-xl font-semibold tracking-tight text-charcoal">
               Order summary
             </h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <dt className="text-ink/55">Items</dt>
-                <dd className="font-medium text-ink">{count}</dd>
+                <dt className="text-charcoal/55">Items</dt>
+                <dd className="font-medium text-charcoal">{count}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-ink/55">Subtotal</dt>
-                <dd className="font-semibold text-ink">
+                <dt className="text-charcoal/55">Subtotal</dt>
+                <dd className="font-semibold text-charcoal">
                   {hasOnRequest ? 'On request' : formatNaira(knownSubtotal)}
                 </dd>
               </div>
             </dl>
 
             {hasOnRequest && (
-              <p className="mt-3 rounded-2xl bg-mist px-4 py-3 text-xs leading-relaxed text-ink/55">
+              <p className="mt-3 rounded-2xl bg-cream/60 px-4 py-3 text-xs leading-relaxed text-charcoal/55">
                 Some items are priced on request. We will confirm the final total on
                 WhatsApp before your order is prepared.
               </p>
             )}
 
             <div className="mt-6 space-y-3">
-              <ButtonLink to={bakeryHref('/checkout')} size="lg" className="w-full">
+              <ButtonLink to={bakeryHref('/checkout')} variant="wine" size="lg" className="w-full">
                 Proceed to checkout
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -273,7 +273,7 @@ export default function Cart() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="secondary"
+                  variant="ivory"
                   className="w-full"
                 >
                   <MessageCircle className="size-4" aria-hidden />
@@ -282,7 +282,7 @@ export default function Cart() {
               )}
             </div>
 
-            <p className="mt-4 text-center text-[11px] leading-relaxed text-ink/40">
+            <p className="mt-4 text-center text-[11px] leading-relaxed text-charcoal/40">
               Price-on-request items are enquiry lines only and cannot be paid for by
               card. Our team confirms availability and pricing with you directly.
             </p>

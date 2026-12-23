@@ -24,7 +24,7 @@ export default function OrderConfirmation() {
   const cardPending = state?.card === true && !paid
 
   return (
-    <section className="section-y bg-mist">
+    <section className="section-y bg-ivory">
       <div className="container-x">
         <Breadcrumbs
           items={[
@@ -42,14 +42,14 @@ export default function OrderConfirmation() {
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-accent">
             <CheckCircle2 className="size-8" aria-hidden />
           </span>
-          <h1 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-semibold tracking-[-0.03em] text-ink">
+          <h1 className="mt-6 font-display text-[clamp(1.8rem,3.5vw,2.6rem)] font-semibold tracking-[-0.03em] text-charcoal">
             {paid
               ? 'Your order has been received.'
               : cardPending
                 ? 'We have your order.'
                 : 'Your order message is ready.'}
           </h1>
-          <p className="mx-auto mt-3 max-w-lg leading-relaxed text-ink/60">
+          <p className="mx-auto mt-3 max-w-lg leading-relaxed text-charcoal/60">
             {paid
               ? 'Your card payment was verified. Our team will contact you to confirm availability, pack sizes and delivery or collection.'
               : cardPending
@@ -58,14 +58,14 @@ export default function OrderConfirmation() {
           </p>
 
           {reference && (
-            <div className="mx-auto mt-8 max-w-sm rounded-2xl border border-ink/5 bg-mist/70 p-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
+            <div className="mx-auto mt-8 max-w-sm rounded-2xl border border-charcoal/10 bg-cream/60 p-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/45">
                 Your reference
               </p>
               <p className="mt-2 font-display text-2xl font-semibold tracking-tight text-accent">
                 {reference}
               </p>
-              <p className="mt-2 text-xs text-ink/50">
+              <p className="mt-2 text-xs text-charcoal/50">
                 {paid || cardPending
                   ? 'Our team will use this reference when they contact you.'
                   : 'Quote this reference when you send your WhatsApp message.'}
@@ -79,20 +79,21 @@ export default function OrderConfirmation() {
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
+                variant="wine"
                 size="lg"
               >
                 <MessageCircle className="size-4" aria-hidden />
                 Open WhatsApp
               </ButtonAnchor>
             )}
-            <ButtonLink to={bakeryHref('/shop')} variant="secondary" size="lg">
+            <ButtonLink to={bakeryHref('/shop')} variant="ivory" size="lg">
               Continue shopping
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
 
           {phoneHref && phone && (
-            <p className="mt-6 text-xs text-ink/50">
+            <p className="mt-6 text-xs text-charcoal/50">
               Need help? Call{' '}
               <a href={phoneHref} className="font-semibold text-accent hover:underline">
                 <Phone className="mr-1 inline size-3.5" aria-hidden />

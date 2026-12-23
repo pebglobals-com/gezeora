@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { getSite } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 const STORAGE_KEY = 'gezeora:loaded'
 
 export function Loader() {
+  const isBakery = getSite() === 'bakery'
   const [done, setDone] = useState(() => sessionStorage.getItem(STORAGE_KEY) === '1')
 
   useEffect(() => {
@@ -26,7 +29,10 @@ export function Loader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[200] grid place-items-center bg-mist"
+          className={cn(
+            'fixed inset-0 z-[200] grid place-items-center',
+            isBakery ? 'bg-ivory' : 'bg-mist',
+          )}
         >
           <div className="flex flex-col items-center">
             <div className="rounded-2xl border border-ink/5 bg-white px-6 py-4 shadow-soft">
@@ -38,9 +44,19 @@ export function Loader() {
                 className="h-10 w-auto"
               />
             </div>
-            <div className="mt-6 h-1 w-44 overflow-hidden rounded-full bg-royal-600/10">
+            <div
+              className={cn(
+                'mt-6 h-1 w-44 overflow-hidden rounded-full',
+                isBakery ? 'bg-wine/[0.12]' : 'bg-royal-600/10',
+              )}
+            >
               <motion.div
-                className="h-full w-full origin-left bg-gradient-to-r from-royal-600 via-royal-500 to-aqua"
+                className={cn(
+                  'h-full w-full origin-left',
+                  isBakery
+                    ? 'bg-gradient-to-r from-wine to-gold'
+                    : 'bg-gradient-to-r from-royal-600 via-royal-500 to-aqua',
+                )}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}

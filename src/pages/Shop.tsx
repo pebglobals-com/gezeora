@@ -41,7 +41,7 @@ function FilterPill({
         'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors',
         active
           ? 'border-accent bg-accent text-white'
-          : 'border-ink/10 bg-white text-ink/55 hover:border-accent/30 hover:text-ink',
+          : 'border-charcoal/15 bg-white text-charcoal/55 hover:border-accent/30 hover:text-charcoal',
       )}
     >
       {children}
@@ -119,23 +119,23 @@ export default function Shop() {
     Boolean(query) || brandId !== 'all' || category !== 'all' || sort !== 'featured'
 
   return (
-    <section className="bg-mist">
+    <section className="bg-ivory">
       <div className="container-x pt-10 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="text-xs text-ink/45">
+        <nav aria-label="Breadcrumb" className="text-xs text-charcoal/45">
           <ol className="flex items-center gap-2">
             <li>
-              <Link to="/" className="transition-colors hover:text-ink">
+              <Link to="/" className="transition-colors hover:text-charcoal">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
                 {bakery.shortName}
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-ink/70">
+            <li aria-current="page" className="font-medium text-charcoal/70">
               Shop
             </li>
           </ol>
@@ -143,11 +143,11 @@ export default function Shop() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow">Our range</p>
-            <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+            <p className="eyebrow-gold">Our range</p>
+            <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
               Breads baked in Warri.
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-ink/60">
+            <p className="mt-4 text-base leading-relaxed text-charcoal/60">
               Browse the full {bakery.name} range. Choose a size, add what you need, then
               send your order to our team on WhatsApp — we will confirm availability and
               pricing.
@@ -155,17 +155,17 @@ export default function Shop() {
           </div>
           <p
             aria-live="polite"
-            className="justify-self-start rounded-full border border-ink/10 bg-white px-4 py-2 text-xs font-semibold text-ink/60 shadow-soft lg:justify-self-end"
+            className="justify-self-start rounded-full border border-charcoal/15 bg-white px-4 py-2 text-xs font-semibold text-charcoal/60 shadow-soft lg:justify-self-end"
           >
             {filtered.length} of {products.length} products
           </p>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-ink/5 bg-white p-4 shadow-soft sm:p-5">
+        <div className="mt-8 rounded-3xl border border-charcoal/10 bg-white p-4 shadow-soft sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/35"
+                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-charcoal/35"
                 aria-hidden
               />
               <label htmlFor="product-search" className="sr-only">
@@ -178,14 +178,14 @@ export default function Shop() {
                 onChange={(event) => setParam('q', event.target.value)}
                 placeholder="Search breads"
                 enterKeyHint="search"
-                className="h-12 w-full rounded-full border border-ink/10 bg-mist/60 pl-11 pr-11 text-sm text-ink placeholder:text-ink/35 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50"
+                className="h-12 w-full rounded-full border border-charcoal/15 bg-cream/50 pl-11 pr-11 text-sm text-charcoal placeholder:text-charcoal/35 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setParam('q', '')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink/40 transition-colors hover:bg-ink/5 hover:text-ink"
+                  className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-charcoal/40 transition-colors hover:bg-charcoal/5 hover:text-charcoal"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
@@ -201,7 +201,7 @@ export default function Shop() {
                   id="product-sort"
                   value={sort}
                   onChange={(event) => setParam('sort', event.target.value)}
-                  className="h-12 w-full appearance-none rounded-full border border-ink/10 bg-mist/60 pl-4 pr-10 text-sm font-medium text-ink focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50 sm:w-auto"
+                  className="h-12 w-full appearance-none rounded-full border border-charcoal/15 bg-cream/50 pl-4 pr-10 text-sm font-medium text-charcoal focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50 sm:w-auto"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -210,7 +210,7 @@ export default function Shop() {
                   ))}
                 </select>
                 <ChevronDown
-                  className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/40"
+                  className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-charcoal/40"
                   aria-hidden
                 />
               </div>
@@ -222,13 +222,13 @@ export default function Shop() {
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 border-t border-ink/5 pt-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 border-t border-charcoal/10 pt-4 sm:grid-cols-2">
             <div
               className="flex flex-wrap items-center gap-2"
               role="group"
               aria-label="Filter by category"
             >
-              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/35">
+              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal/35">
                 Category
               </span>
               <FilterPill active={category === 'all'} onClick={() => setParam('category', 'all')}>
@@ -244,7 +244,7 @@ export default function Shop() {
               role="group"
               aria-label="Filter by brand"
             >
-              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/35">
+              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-charcoal/35">
                 Brand
               </span>
               <FilterPill active={brandId === 'all'} onClick={() => setParam('brand', 'all')}>
@@ -272,18 +272,18 @@ export default function Shop() {
             ))}
           </div>
         ) : (
-          <div className="rounded-3xl border border-ink/5 bg-white p-10 text-center shadow-soft sm:p-16">
+          <div className="rounded-3xl border border-charcoal/10 bg-white p-10 text-center shadow-soft sm:p-16">
             <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-accent/10 text-accent">
               <Search className="size-6" aria-hidden />
             </span>
-            <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">
+            <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-charcoal">
               No products match your filters.
             </h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink/55">
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-charcoal/55">
               Try a different search or clear the filters to see the full range.
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button onClick={reset}>Clear filters</Button>
+              <Button variant="wine" onClick={reset}>Clear filters</Button>
               {missingProductHref && (
                 <a
                   href={missingProductHref}
@@ -298,7 +298,7 @@ export default function Shop() {
           </div>
         )}
 
-        <p className="mt-10 text-center text-sm text-ink/50">
+        <p className="mt-10 text-center text-sm text-charcoal/50">
           Looking for a pack size or quantity that is not listed?{' '}
           {packSizeHref && (
             <a

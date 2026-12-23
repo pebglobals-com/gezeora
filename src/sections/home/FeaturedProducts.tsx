@@ -11,17 +11,17 @@ export function FeaturedProducts() {
   return (
     <section className="section-y bg-white">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading tone="heritage"
           eyebrow="Featured"
           title={
             <>
               Bakery favourites,{' '}
-              <span className="text-gradient">ready for your table.</span>
+              <span className="text-wine">ready for your table.</span>
             </>
           }
           description="A closer look at the breads we bake in Warri, with sizes for every order."
           action={
-            <ButtonLink to={bakeryHref('/shop')} variant="secondary">
+            <ButtonLink to={bakeryHref('/shop')} variant="ivory">
               View all products
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -42,7 +42,7 @@ export function FeaturedProducts() {
           ))}
         </motion.div>
 
-        <p className="mt-6 text-center text-xs text-ink/40">
+        <p className="mt-6 text-center text-xs text-charcoal/40">
           Pack sizes and pricing are confirmed when you order.
         </p>
       </div>

@@ -9,46 +9,46 @@ import { viewportOnce } from '@/lib/motion'
 export function RatingBlock() {
   const wa = bakeryWaLink('I would like to share feedback about my order.')
   return (
-    <section className="section-y bg-mist">
+    <section className="section-y bg-ivory">
       <div className="container-x">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2.5rem] border border-ink/5 bg-gradient-to-br from-royal-50 via-white to-white p-8 shadow-soft sm:p-12 lg:p-16"
+          className="relative overflow-hidden rounded-[2.5rem] border border-charcoal/10 bg-gradient-to-br from-cream/60 via-white to-white p-8 shadow-soft sm:p-12 lg:p-16"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full border border-royal-600/10"
+            className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full border border-gold/30"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full border border-royal-600/10"
+            className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full border border-gold/30"
           />
 
           <div className="relative grid gap-10 lg:grid-cols-[auto_1fr_auto] lg:items-center">
             <div className="text-center lg:text-left">
-              <p className="font-display text-7xl font-semibold leading-none tracking-tight text-ink">
+              <p className="font-display text-7xl font-semibold leading-none tracking-tight text-charcoal">
                 {site.rating}
-                <span className="text-2xl text-ink/40">/5</span>
+                <span className="text-2xl text-charcoal/40">/5</span>
               </p>
               <RatingStars
                 rating={site.rating}
                 starClassName="size-5"
                 className="mt-3 justify-center lg:justify-start"
               />
-              <p className="mt-2 text-sm text-ink/50">
+              <p className="mt-2 text-sm text-charcoal/50">
                 Based on {site.reviewCount} public reviews
               </p>
             </div>
 
             <div className="max-w-xl">
-              <p className="eyebrow">Customer rating</p>
-              <h2 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
+              <p className="eyebrow-gold">Customer rating</p>
+              <h2 className="mt-3 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-charcoal">
                 A 4.1 rating — and a team that keeps earning it.
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink/60">
+              <p className="mt-3 text-base leading-relaxed text-charcoal/60">
                 We are grateful to every customer who took the time to review us. Your
                 feedback helps us keep improving what we bake and how we serve.
               </p>
@@ -60,12 +60,13 @@ export function RatingBlock() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
+                  variant="wine"
                 >
                   <MessageCircle className="size-4" aria-hidden />
                   Share your feedback
                 </ButtonAnchor>
               )}
-              <ButtonLink to={bakeryHref('/contact')} variant="secondary">
+              <ButtonLink to={bakeryHref('/contact')} variant="ivory">
                 Visit the bakery
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>

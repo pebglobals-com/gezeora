@@ -30,6 +30,7 @@ export function Footer() {
   const business =
     businessFromPath(pathname) ??
     (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
+  const isBakery = business?.slug === 'big-dad-bakery-warri'
   const phoneHref = business ? telHref(business) : null
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
@@ -44,7 +45,7 @@ export function Footer() {
     <footer
       className={cn(
         'border-t border-white/10 text-white/70',
-        business ? 'bg-ink' : 'bg-charcoal',
+        isBakery ? 'bg-wine-900' : business ? 'bg-ink' : 'bg-charcoal',
       )}
     >
       <div className="container-x py-16 lg:py-20">
@@ -52,7 +53,12 @@ export function Footer() {
           <div className="mb-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:p-8">
             <div className="flex flex-wrap items-start justify-between gap-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-2">
+                <p
+                  className={cn(
+                    'text-[11px] font-bold uppercase tracking-[0.2em]',
+                    isBakery ? 'text-gold-light' : 'text-accent-2',
+                  )}
+                >
                   You are viewing
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-white">
@@ -128,7 +134,7 @@ export function Footer() {
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Gezeora
@@ -163,7 +169,7 @@ export function Footer() {
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Our Businesses
@@ -205,7 +211,7 @@ export function Footer() {
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Contact
@@ -228,7 +234,7 @@ export function Footer() {
               to="/contact"
               className={cn(
                 'mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors',
-                business
+                business && !isBakery
                   ? 'border-white/20 text-white hover:border-white/50'
                   : 'border-gold/30 text-ivory hover:border-gold-light',
               )}

@@ -19,17 +19,17 @@ export function GalleryPreview() {
   return (
     <section id="gallery" className="section-y bg-white">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading tone="heritage"
           eyebrow="Gallery"
           title={
             <>
-              A look inside <span className="text-gradient">our bakery.</span>
+              A look inside <span className="text-wine">our bakery.</span>
             </>
           }
           description={`${galleryImages.length} photos of the breads we bake, the packs we fill and the equipment behind them.`}
           action={
             <div className="flex flex-wrap gap-3">
-              <Button variant="secondary" onClick={() => setActive(0)}>
+              <Button variant="ivory" onClick={() => setActive(0)}>
                 Open gallery
                 <Maximize2 className="size-4" aria-hidden />
               </Button>
@@ -52,7 +52,7 @@ export function GalleryPreview() {
                 onClick={() => setActive(index)}
                 aria-label={`Open image: ${image.caption}`}
                 className={cn(
-                  'group relative h-full overflow-hidden rounded-2xl border border-ink/5 bg-mist text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2',
+                  'group relative h-full overflow-hidden rounded-2xl border border-charcoal/10 bg-cream/60 text-left shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2',
                   isFeature && 'col-span-2 lg:col-span-2 lg:row-span-2',
                   isWide && 'col-span-2 lg:col-span-1',
                 )}
@@ -91,7 +91,7 @@ export function GalleryPreview() {
 
         {galleryImages.length > PREVIEW_COUNT && (
           <div className="mt-8 flex justify-center">
-            <Button variant="secondary" onClick={() => setShowAll((value) => !value)}>
+            <Button variant="ivory" onClick={() => setShowAll((value) => !value)}>
               {showAll ? 'Show fewer photos' : `Show all ${galleryImages.length} photos`}
               {showAll ? (
                 <ChevronUp className="size-4" aria-hidden />

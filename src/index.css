@@ -8,8 +8,8 @@
 }
 
 [data-business='big-dad-bakery-warri'] {
-  --accent-rgb: 229 38 15;
-  --accent-2-rgb: 255 149 0;
+  --accent-rgb: 94 18 36;
+  --accent-2-rgb: 176 138 62;
 }
 
 [data-business='rice-wholesale-warri'] {
@@ -129,6 +129,16 @@
   }
 
   .gl-group ::selection {
+    @apply bg-wine text-ivory;
+  }
+
+  [data-business='big-dad-bakery-warri'] :focus-visible {
+    --tw-ring-color: #b08a3e !important;
+    --tw-ring-offset-color: #f7f0e4 !important;
+    @apply ring-gold ring-offset-ivory;
+  }
+
+  [data-business='big-dad-bakery-warri'] ::selection {
     @apply bg-wine text-ivory;
   }
 }

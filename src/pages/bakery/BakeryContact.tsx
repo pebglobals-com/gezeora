@@ -32,7 +32,7 @@ export default function BakeryContact() {
       <section className="section-y bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <BusinessContactDetails business={bakery} showMissingNote />
+            <BusinessContactDetails business={bakery} showMissingNote satelliteMap />
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink to={bakeryHref()} variant="wine">Back to the bakery</ButtonLink>
               {wa && (

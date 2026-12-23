@@ -4,6 +4,10 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { RatingStars } from '@/components/ui/RatingStars'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { bakeryHeroPhotos } from '@/data/bakery-hero-photos'
+import {
+  BAKERY_HEADER_H,
+  BAKERY_HEADER_H_NARROW,
+} from '@/components/layout/BusinessLayout'
 
 export function Hero() {
   const rating = bakery.rating
@@ -21,7 +25,7 @@ export function Hero() {
       }
       text="From Big Dad and D-Boss loaves to 12 Hours Rich Tea Bread, Whole Wheat and the Rich Dad range, we bake favourites for homes and retailers across Warri."
       actions={
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
           <ButtonLink
             to={bakeryHref('/shop')}
             variant="ivory"
@@ -66,6 +70,10 @@ export function Hero() {
       }
       sizes="(min-width: 1180px) 75vw, 100vw"
       mobileFit="cover"
+      headerOffsetPx={BAKERY_HEADER_H}
+      narrowHeaderOffsetPx={BAKERY_HEADER_H_NARROW}
+      minHeightPx={460}
+      panelGrow
     />
   )
 }

@@ -141,6 +141,27 @@
   [data-business='big-dad-bakery-warri'] ::selection {
     @apply bg-wine text-ivory;
   }
+
+  /* Business hero height: same formula as the group hero, with the
+     header offset and minimum height supplied as inline custom
+     properties by HeroGallery (bakery header is taller than 81px). */
+  .business-hero-height {
+    --hero-h: clamp(
+      var(--hero-h-min, 520px),
+      calc(100svh - var(--hero-header-offset, 81px)),
+      760px
+    );
+  }
+
+  @media (min-width: 1180px) and (max-width: 1279px) {
+    .business-hero-height {
+      --hero-h: clamp(
+        var(--hero-h-min, 520px),
+        calc(100svh - var(--hero-header-offset-narrow, var(--hero-header-offset, 81px))),
+        760px
+      );
+    }
+  }
 }
 
 @layer utilities {

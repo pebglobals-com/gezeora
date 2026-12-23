@@ -35,6 +35,13 @@ interface HeroGalleryProps {
   details?: ReactNode
   sizes?: string
   mobileFit?: 'contain' | 'cover'
+  /** Desktop hero height: clamp(minHeightPx, 100svh - headerOffsetPx, 760px). Defaults reproduce the group hero exactly. */
+  headerOffsetPx?: number
+  /** Header offset between 1180px and 1279px viewport width (e.g. when a pill row is visible). */
+  narrowHeaderOffsetPx?: number
+  minHeightPx?: number
+  /** Let the text panel grow past the photo height instead of fixing it to the photo height. */
+  panelGrow?: boolean
 }
 
 type SlideRole = 'current' | 'previous' | 'hidden'
@@ -183,6 +190,10 @@ export function HeroGallery({
   details,
   sizes = '100vw',
   mobileFit = 'contain',
+  headerOffsetPx = 81,
+  narrowHeaderOffsetPx,
+  minHeightPx = 520,
+  panelGrow = false,
 }: HeroGalleryProps) {
   const reduceMotion = useReducedMotion() ?? false
   const count = photos.length
@@ -412,8 +423,28 @@ export function HeroGallery({
 
   const activeIndex = gallery.pending ?? gallery.current
 
+  const usesCustomHeight =
+    headerOffsetPx !== 81 || minHeightPx !== 520 || narrowHeaderOffsetPx !== undefined
+
   return (
-    <section className="text-ivory min-[1180px]:flex min-[1180px]:w-full min-[1180px]:[--hero-h:clamp(520px,calc(100svh_-_81px),760px)]">
+    <section
+      className={
+        usesCustomHeight
+          ? 'text-ivory min-[1180px]:flex min-[1180px]:w-full business-hero-height'
+          : 'text-ivory min-[1180px]:flex min-[1180px]:w-full min-[1180px]:[--hero-h:clamp(520px,calc(100svh_-_81px),760px)]'
+      }
+      style={
+        usesCustomHeight
+          ? ({
+              '--hero-h-min': `${minHeightPx}px`,
+              '--hero-header-offset': `${headerOffsetPx}px`,
+              ...(narrowHeaderOffsetPx !== undefined
+                ? { '--hero-header-offset-narrow': `${narrowHeaderOffsetPx}px` }
+                : {}),
+            } as CSSProperties)
+          : undefined
+      }
+    >
       <div
         className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-900 min-[1180px]:h-[var(--hero-h)] min-[1180px]:w-[calc(var(--hero-h)/0.75)] min-[1180px]:flex-none"
         onPointerOver={(event) => {
@@ -514,7 +545,13 @@ export function HeroGallery({
         )}
       </div>
 
-      <div className="w-full bg-wine-900 min-[1180px]:flex min-[1180px]:h-[var(--hero-h)] min-[1180px]:min-w-0 min-[1180px]:flex-1 min-[1180px]:items-center min-[1180px]:px-12 min-[1180px]:py-12 min-[1600px]:px-16">
+      <div
+        className={
+          panelGrow
+            ? 'w-full bg-wine-900 min-[1180px]:flex min-[1180px]:min-h-[var(--hero-h)] min-[1180px]:min-w-0 min-[1180px]:flex-1 min-[1180px]:items-center min-[1180px]:px-12 min-[1180px]:py-12 min-[1600px]:px-16'
+            : 'w-full bg-wine-900 min-[1180px]:flex min-[1180px]:h-[var(--hero-h)] min-[1180px]:min-w-0 min-[1180px]:flex-1 min-[1180px]:items-center min-[1180px]:px-12 min-[1180px]:py-12 min-[1600px]:px-16'
+        }
+      >
         <div className="container-x min-[1180px]:max-w-none min-[1180px]:px-0">
           <div className="w-full rounded-[2rem] bg-wine-900 p-6 sm:p-8 min-[1180px]:rounded-none min-[1180px]:bg-transparent min-[1180px]:p-0">
             <motion.div

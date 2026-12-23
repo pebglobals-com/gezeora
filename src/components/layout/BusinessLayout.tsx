@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, ShoppingBag } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
@@ -18,6 +18,21 @@ import { useJsonLd } from '@/hooks/useJsonLd'
 import { businessJsonLd } from '@/lib/jsonld'
 import { siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
+
+/**
+ * Bakery two-tier header height at desktop widths, derived from the
+ * classes below (Tailwind generated-CSS order makes py-2/h-9 win over
+ * the conflicting py-1/h-6 passed to Logo, as built):
+ * - utility strip: logo row 54px (img h-9 36px + py-2 16px + border 2px)
+ *   + container py-1.5 (12px) = 66px, + border-b 1px = 67px
+ * - nav bar: min-h-16 (64px) + border-b 1px = 65px
+ * Total 132px. Between 1180px and 1279px the mobile pill row is also
+ * visible (pill 32px + pb-2 8px = 40px), totalling 172px.
+ * The bakery hero consumes these via HeroGallery's header offset props
+ * so the header and hero cannot drift apart.
+ */
+export const BAKERY_HEADER_H = 132
+export const BAKERY_HEADER_H_NARROW = 172
 
 export function BusinessLayout({ business }: { business: Business }) {
   const { pathname } = useLocation()
@@ -50,6 +65,14 @@ export function BusinessLayout({ business }: { business: Business }) {
     <div
       data-business={business.slug}
       className={cn('flex min-h-svh flex-col', isBakery && 'bg-ivory text-charcoal')}
+      style={
+        isBakery
+          ? ({
+              '--bakery-header-h': `${BAKERY_HEADER_H}px`,
+              '--bakery-header-h-narrow': `${BAKERY_HEADER_H_NARROW}px`,
+            } as CSSProperties)
+          : undefined
+      }
     >
       <div
         className={

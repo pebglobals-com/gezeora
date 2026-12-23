@@ -29,7 +29,7 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
         <SectionHeading
           tone="heritage"
           eyebrow="What we do"
-          title="Bakery and rice sales across the group."
+          title="Bakery And Rice Sales Across The Nation"
           description={group.natureOfBusiness}
         />
 

@@ -1,9 +1,11 @@
 import { useCallback, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
+import { RegionDialog } from '@/components/checkout/RegionDialog'
+import { Button, ButtonAnchor } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
-import type { Business } from '@/data/businesses'
+import { waHrefFor, type Business } from '@/data/businesses'
+import type { OrderRegion } from '@/data/regions'
 import { riceProducts } from '@/data/rice-products'
 import { lastRiceReference, nextRiceReference, riceWaLink } from '@/data/rice'
 import { riceQuoteMessage, submitRiceQuote, type QuoteResult } from '@/lib/orders'
@@ -43,6 +45,9 @@ export function QuoteForm({ business }: { business: Business }) {
   const [form, setForm] = useState<FormState>(emptyForm)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [showRegionDialog, setShowRegionDialog] = useState(false)
+  const [selectedRegionLabel, setSelectedRegionLabel] = useState<string | undefined>(undefined)
+  const [waSendUrl, setWaSendUrl] = useState<string | null>(null)
   const [result, setResult] = useState<QuoteResult | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
   const [website, setWebsite] = useState('')
@@ -83,9 +88,15 @@ export function QuoteForm({ business }: { business: Business }) {
 
   const back = () => setStep((value) => Math.max(0, value - 1) as 0 | 1 | 2)
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!validateStep(2)) return
+    setShowRegionDialog(true)
+  }
+
+  const finalSubmit = async (regionLabel: string) => {
+    setShowRegionDialog(false)
+    setSelectedRegionLabel(regionLabel)
     setStatus('sending')
     try {
       const outcome = await submitRiceQuote(business, {
@@ -96,6 +107,15 @@ export function QuoteForm({ business }: { business: Business }) {
       })
       setResult(outcome)
       setStatus('done')
+      const message = riceQuoteMessage(
+        business,
+        { ...form, lines },
+        outcome.reference,
+        regionLabel,
+      )
+      const href = waHrefFor(business.contact.whatsapp, message)
+      setWaSendUrl(href)
+      if (href) window.open(href, '_blank', 'noopener,noreferrer')
       // Only clear the basket once the depot has the request. On failure the
       // basket and form stay intact so the customer can retry or use WhatsApp.
       if (outcome.status === 'sent') clear()
@@ -104,14 +124,23 @@ export function QuoteForm({ business }: { business: Business }) {
         lastRiceReference(business) ?? nextRiceReference(business)
       setResult({ status: 'error', reference })
       setStatus('done')
+      setWaSendUrl(null)
     }
+  }
+
+  const handleRegionConfirm = (region: OrderRegion) => {
+    void finalSubmit(region.label)
   }
 
   if (status === 'done' && result) {
     const whatsappUrl =
-      result.status === 'error'
-        ? riceWaLink(business, riceQuoteMessage(business, { ...form, lines }, result.reference))
-        : null
+      waSendUrl ??
+      (result.status === 'error'
+        ? riceWaLink(
+            business,
+            riceQuoteMessage(business, { ...form, lines }, result.reference, selectedRegionLabel),
+          )
+        : null)
     return (
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -139,6 +168,20 @@ export function QuoteForm({ business }: { business: Business }) {
             {result.reference}
           </p>
         </div>
+        {result.status === 'sent' && whatsappUrl && (
+          <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
+            <ButtonAnchor
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="wine"
+              className="w-full"
+            >
+              Send on WhatsApp
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonAnchor>
+          </div>
+        )}
         {result.status === 'error' && (
           <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3">
             {whatsappUrl && (
@@ -169,11 +212,12 @@ export function QuoteForm({ business }: { business: Business }) {
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white shadow-card"
-    >
+    <>
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        className="overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white shadow-card"
+      >
       <div className="border-b border-charcoal/10 bg-cream/50 px-6 py-5 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           {steps.map((label, index) => (
@@ -507,12 +551,18 @@ export function QuoteForm({ business }: { business: Business }) {
             </Button>
           ) : (
             <Button type="submit" variant="wine" size="lg" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Preparing...' : 'Request a quote'}
+              {status === 'sending' ? 'Preparing...' : 'Continue'}
               {status !== 'sending' && <ArrowRight className="size-4" aria-hidden />}
             </Button>
           )}
         </div>
       </div>
-    </form>
+      </form>
+      <RegionDialog
+        open={showRegionDialog}
+        onClose={() => setShowRegionDialog(false)}
+        onConfirm={handleRegionConfirm}
+      />
+    </>
   )
 }

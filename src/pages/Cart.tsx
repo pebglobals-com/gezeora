@@ -6,14 +6,17 @@ import {
   ShoppingBag,
   Trash2,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ProductThumb } from '@/components/product/ProductThumb'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { RegionDialog } from '@/components/checkout/RegionDialog'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { products } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
 import { cartOrderMessage } from '@/lib/order'
+import type { OrderRegion } from '@/data/regions'
 import { useBakeryCartStore } from '@/store/cart'
 
 function QuantityStepper({
@@ -57,6 +60,8 @@ export default function Cart() {
     title: `Cart · ${bakery.name}`,
     description: `Review your ${bakery.name} enquiry list before checkout.`,
   })
+  const [showRegionDialog, setShowRegionDialog] = useState(false)
+  const [pendingWaKind, setPendingWaKind] = useState<'empty' | 'cart' | null>(null)
   const lines = useBakeryCartStore((state) => state.lines)
   const setQuantity = useBakeryCartStore((state) => state.setQuantity)
   const remove = useBakeryCartStore((state) => state.remove)
@@ -68,9 +73,29 @@ export default function Cart() {
   })
   const emptyWa = bakeryWaLink('I would like to place an order.')
 
+  const handleRegionConfirm = (region: OrderRegion) => {
+    setShowRegionDialog(false)
+    const message =
+      pendingWaKind === 'cart'
+        ? `${cartOrderMessage(lines)}\nRegion: ${region.label}`
+        : `I would like to place an order.\nRegion: ${region.label}`
+    const href = bakeryWaLink(message)
+    if (href) window.open(href, '_blank', 'noopener,noreferrer')
+    setPendingWaKind(null)
+  }
+
+  const regionDialog = (
+    <RegionDialog
+      open={showRegionDialog}
+      onClose={() => setShowRegionDialog(false)}
+      onConfirm={handleRegionConfirm}
+    />
+  )
+
   if (items.length === 0) {
     return (
-      <section className="bg-ivory">
+      <>
+        <section className="bg-ivory">
         <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
           <div className="max-w-md text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-accent">
@@ -90,21 +115,24 @@ export default function Cart() {
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               {emptyWa && (
-                <ButtonAnchor
-                  href={emptyWa}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Button
                   variant="ivory"
                   size="lg"
+                  onClick={() => {
+                    setPendingWaKind('empty')
+                    setShowRegionDialog(true)
+                  }}
                 >
                   <MessageCircle className="size-4" aria-hidden />
                   Order on WhatsApp
-                </ButtonAnchor>
+                </Button>
               )}
             </div>
           </div>
         </div>
-      </section>
+        </section>
+        {regionDialog}
+      </>
     )
   }
 
@@ -263,16 +291,17 @@ export default function Cart() {
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
               {waHref && (
-                <ButtonAnchor
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Button
                   variant="ivory"
                   className="w-full"
+                  onClick={() => {
+                    setPendingWaKind('cart')
+                    setShowRegionDialog(true)
+                  }}
                 >
                   <MessageCircle className="size-4" aria-hidden />
                   Request on WhatsApp
-                </ButtonAnchor>
+                </Button>
               )}
             </div>
 
@@ -283,6 +312,7 @@ export default function Cart() {
           </aside>
         </div>
       </div>
+      {regionDialog}
     </section>
   )
 }

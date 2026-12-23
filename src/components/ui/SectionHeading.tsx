@@ -44,7 +44,7 @@ export function SectionHeading({
           <motion.p
             variants={fadeUp}
             className={cn(
-              heritage ? 'eyebrow-gold' : 'eyebrow',
+              heritage ? (light ? 'eyebrow-gold-light' : 'eyebrow-gold') : 'eyebrow',
               light && !heritage && 'eyebrow-light',
             )}
           >

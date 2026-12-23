@@ -41,7 +41,7 @@ const windows: Record<CheckoutForm['window'], string> = {
 }
 
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-ink/10 bg-mist/40 px-4 text-sm text-ink placeholder:text-ink/30 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-aqua/50'
+  'mt-1.5 w-full rounded-xl border border-charcoal/15 bg-cream/40 px-4 text-sm text-charcoal placeholder:text-charcoal/30 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50'
 
 export default function Checkout() {
   useSeo({
@@ -94,20 +94,20 @@ export default function Checkout() {
 
   if (items.length === 0) {
     return (
-      <section className="bg-mist">
+      <section className="bg-ivory">
         <div className="container-x flex min-h-[65svh] items-center justify-center py-20">
           <div className="max-w-md text-center">
-            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-royal-700">
+            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-accent/10 text-wine">
               <ShoppingBag className="size-7" aria-hidden />
             </span>
-            <p className="eyebrow mt-6 justify-center">Checkout</p>
-            <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold tracking-[-0.03em] text-ink">
+            <p className="eyebrow-gold mt-6 justify-center">Checkout</p>
+            <h1 className="mt-3 font-display text-[clamp(2rem,4vw,2.8rem)] font-semibold tracking-[-0.03em] text-charcoal">
               Your cart is empty.
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-ink/55">
+            <p className="mt-3 text-base leading-relaxed text-charcoal/55">
               Add a few favourites to your cart before heading to checkout.
             </p>
-            <ButtonLink to={bakeryHref('/shop')} size="lg" className="mt-7">
+            <ButtonLink to={bakeryHref('/shop')} variant="wine" size="lg" className="mt-7">
               <ArrowLeft className="size-4" aria-hidden />
               Back to the shop
             </ButtonLink>
@@ -240,40 +240,40 @@ export default function Checkout() {
   }
 
   return (
-    <section className="bg-mist">
+    <section className="bg-ivory">
       <div className="container-x py-10 sm:py-14">
-        <nav aria-label="Breadcrumb" className="text-xs text-ink/45">
+        <nav aria-label="Breadcrumb" className="text-xs text-charcoal/45">
           <ol className="flex items-center gap-2">
             <li>
-              <Link to="/" className="transition-colors hover:text-ink">
+              <Link to="/" className="transition-colors hover:text-charcoal">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
                 {bakery.shortName}
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref('/cart')} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref('/cart')} className="transition-colors hover:text-charcoal">
                 Cart
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="font-medium text-ink/70">
+            <li aria-current="page" className="font-medium text-charcoal/70">
               Checkout
             </li>
           </ol>
         </nav>
 
         <div className="mt-6 max-w-2xl">
-          <p className="eyebrow">Checkout</p>
-          <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+          <p className="eyebrow-gold">Checkout</p>
+          <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
             Almost there.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink/60">
+          <p className="mt-4 text-base leading-relaxed text-charcoal/60">
             Share your details and send the order to our team on WhatsApp. We will
             confirm availability, pack sizes and pricing before anything is prepared.
           </p>
@@ -285,13 +285,13 @@ export default function Checkout() {
               role="status"
               className="rounded-3xl border border-accent/15 bg-white p-8 text-center shadow-soft sm:p-10"
             >
-              <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-royal-700">
+              <span className="mx-auto grid size-16 place-items-center rounded-full bg-accent/10 text-wine">
                 <CheckCircle2 className="size-8" aria-hidden />
               </span>
-              <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">
+              <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-charcoal">
                 Your order message is ready.
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink/55">
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal/55">
                 {waHref
                   ? 'We opened WhatsApp with your details and items. Send the message and our team will confirm availability, pack sizes and pricing.'
                   : 'Your order has been recorded. We will confirm availability, pack sizes and pricing with you.'}
@@ -302,22 +302,23 @@ export default function Checkout() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    variant="wine"
                     size="lg"
                   >
                     <MessageCircle className="size-4" aria-hidden />
                     Open WhatsApp again
                   </ButtonAnchor>
                 )}
-                <ButtonLink to={bakeryHref('/shop')} variant="secondary" size="lg">
+                <ButtonLink to={bakeryHref('/shop')} variant="ivory" size="lg">
                   Continue shopping
                 </ButtonLink>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-ink/40">
+              <p className="mt-4 text-xs leading-relaxed text-charcoal/40">
                 Your cart is still saved in this browser.
               </p>
               <Link
                 to={bakeryHref('/cart')}
-                className="mt-4 inline-block text-xs font-semibold text-royal-700 hover:underline"
+                className="mt-4 inline-block text-xs font-semibold text-wine hover:underline"
               >
                 Back to cart
               </Link>
@@ -326,18 +327,18 @@ export default function Checkout() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-ink/5 bg-white p-6 shadow-soft sm:p-8"
+              className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-soft sm:p-8"
             >
-              <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-charcoal">
                 Your details
               </h2>
-              <p className="mt-1 text-sm text-ink/50">
+              <p className="mt-1 text-sm text-charcoal/50">
                 We use these details only to confirm your order.
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label htmlFor="name" className="text-sm font-medium text-ink">
+                  <label htmlFor="name" className="text-sm font-medium text-charcoal">
                     Full name
                   </label>
                   <input
@@ -359,7 +360,7 @@ export default function Checkout() {
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="text-sm font-medium text-ink">
+                  <label htmlFor="phone" className="text-sm font-medium text-charcoal">
                     Phone number
                   </label>
                   <input
@@ -382,8 +383,8 @@ export default function Checkout() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="text-sm font-medium text-ink">
-                    Email <span className="font-normal text-ink/40">(optional)</span>
+                  <label htmlFor="email" className="text-sm font-medium text-charcoal">
+                    Email <span className="font-normal text-charcoal/40">(optional)</span>
                   </label>
                   <input
                     id="email"
@@ -405,7 +406,7 @@ export default function Checkout() {
               </div>
 
               <fieldset className="mt-6">
-                <legend className="text-sm font-medium text-ink">
+                <legend className="text-sm font-medium text-charcoal">
                   How would you like to receive your order?
                 </legend>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -414,7 +415,7 @@ export default function Checkout() {
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
                       form.method === 'pickup'
                         ? 'border-accent bg-accent/5/60'
-                        : 'border-ink/10 bg-white hover:border-accent/25',
+                        : 'border-charcoal/15 bg-white hover:border-accent/25',
                     )}
                   >
                     <input
@@ -426,11 +427,11 @@ export default function Checkout() {
                       className="mt-1 accent-accent"
                     />
                     <span>
-                      <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-charcoal">
                         <Store className="size-4 text-accent" aria-hidden />
                         Pickup at the bakery
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                      <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                         23 Gbiaye Street, off Marine Gate, Warri.
                       </span>
                     </span>
@@ -441,7 +442,7 @@ export default function Checkout() {
                       'flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors',
                       form.method === 'delivery'
                         ? 'border-accent bg-accent/5/60'
-                        : 'border-ink/10 bg-white hover:border-accent/25',
+                        : 'border-charcoal/15 bg-white hover:border-accent/25',
                     )}
                   >
                     <input
@@ -453,11 +454,11 @@ export default function Checkout() {
                       className="mt-1 accent-accent"
                     />
                     <span>
-                      <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-charcoal">
                         <Truck className="size-4 text-accent" aria-hidden />
                         Ask about delivery
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                      <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                         We will confirm whether delivery is available for your area.
                       </span>
                     </span>
@@ -467,7 +468,7 @@ export default function Checkout() {
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="slot-day" className="text-sm font-medium text-ink">
+                  <label htmlFor="slot-day" className="text-sm font-medium text-charcoal">
                     When should we prepare it?
                   </label>
                   <select
@@ -481,7 +482,7 @@ export default function Checkout() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="slot-window" className="text-sm font-medium text-ink">
+                  <label htmlFor="slot-window" className="text-sm font-medium text-charcoal">
                     Time window (8AM–6PM)
                   </label>
                   <select
@@ -501,7 +502,7 @@ export default function Checkout() {
 
               {form.method === 'delivery' && (
                 <div className="mt-4">
-                  <label htmlFor="address" className="text-sm font-medium text-ink">
+                  <label htmlFor="address" className="text-sm font-medium text-charcoal">
                     Delivery address
                   </label>
                   <input
@@ -523,7 +524,7 @@ export default function Checkout() {
                 </div>
               )}
 
-              <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-ink/10 bg-white p-4">
+              <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-charcoal/15 bg-white p-4">
                 <input
                   type="checkbox"
                   checked={form.wholesale}
@@ -531,10 +532,10 @@ export default function Checkout() {
                   className="mt-1 size-4 accent-accent"
                 />
                 <span>
-                  <span className="block text-sm font-semibold text-ink">
+                  <span className="block text-sm font-semibold text-charcoal">
                     This is a wholesale or bulk order
                   </span>
-                  <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                  <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                     We will confirm quantities, pack options and pricing with you.
                   </span>
                 </span>
@@ -549,10 +550,10 @@ export default function Checkout() {
                     className="mt-1 size-4 accent-accent"
                   />
                   <span>
-                    <span className="block text-sm font-semibold text-ink">
+                    <span className="block text-sm font-semibold text-charcoal">
                       Pay by card with Paystack
                     </span>
-                    <span className="mt-1 block text-xs leading-relaxed text-ink/50">
+                    <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                       Card details are handled by Paystack. Your payment is verified on our server
                       before the order is marked as paid.
                     </span>
@@ -561,8 +562,8 @@ export default function Checkout() {
               )}
 
               <div className="mt-6">
-                <label htmlFor="notes" className="text-sm font-medium text-ink">
-                  Notes <span className="font-normal text-ink/40">(optional)</span>
+                <label htmlFor="notes" className="text-sm font-medium text-charcoal">
+                  Notes <span className="font-normal text-charcoal/40">(optional)</span>
                 </label>
                 <textarea
                   id="notes"
@@ -593,25 +594,25 @@ export default function Checkout() {
                   {formError}
                 </p>
               )}
-              <Button type="submit" size="lg" className="mt-6 w-full">
+              <Button type="submit" variant="wine" size="lg" className="mt-6 w-full">
                 <MessageCircle className="size-4" aria-hidden />
                 Send order on WhatsApp
               </Button>
-              <p className="mt-3 text-center text-[11px] leading-relaxed text-ink/40">
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-charcoal/40">
                 Submitting opens WhatsApp with your order details. Price-on-request items
                 are enquiry lines only and cannot be paid for by card on this site.
               </p>
             </form>
           )}
 
-          <aside className="rounded-3xl border border-ink/5 bg-white p-6 shadow-soft lg:sticky lg:top-28">
+          <aside className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-soft lg:sticky lg:top-28">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-charcoal">
                 Order summary
               </h2>
               <Link
                 to={bakeryHref('/cart')}
-                className="text-xs font-semibold text-royal-700 hover:underline"
+                className="text-xs font-semibold text-wine hover:underline"
               >
                 Edit cart
               </Link>
@@ -622,24 +623,24 @@ export default function Checkout() {
                 <li key={line.productId} className="flex items-center gap-3">
                   <ProductThumb product={product} className="h-14 w-12 shrink-0" sizes="48px" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-ink">{product.name}</p>
-                    <p className="text-xs text-ink/45">Qty {line.quantity}</p>
+                    <p className="truncate text-sm font-medium text-charcoal">{product.name}</p>
+                    <p className="text-xs text-charcoal/45">Qty {line.quantity}</p>
                   </div>
-                  <p className="shrink-0 text-xs font-semibold text-ink/60">
+                  <p className="shrink-0 text-xs font-semibold text-charcoal/60">
                     {priceLabel(product.price)}
                   </p>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 flex items-center justify-between border-t border-ink/5 pt-4 text-sm">
-              <span className="text-ink/55">Subtotal ({count} items)</span>
-              <span className="font-semibold text-ink">
+            <div className="mt-5 flex items-center justify-between border-t border-charcoal/10 pt-4 text-sm">
+              <span className="text-charcoal/55">Subtotal ({count} items)</span>
+              <span className="font-semibold text-charcoal">
                 {hasOnRequest ? 'On request' : formatNaira(knownSubtotal)}
               </span>
             </div>
 
-            <p className="mt-4 rounded-2xl bg-mist px-4 py-3 text-xs leading-relaxed text-ink/55">
+            <p className="mt-4 rounded-2xl bg-cream/60 px-4 py-3 text-xs leading-relaxed text-charcoal/55">
               Prices are confirmed on WhatsApp before your order is prepared.
             </p>
           </aside>

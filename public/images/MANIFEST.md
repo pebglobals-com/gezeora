@@ -3,7 +3,7 @@
 Company: Gezeora Commercial Enterprises Nigeria — the only company name used on this site.
 
 All files in `public/images/` are **copies**. The originals in `images/` are untouched.
-Source set: 37 images (plus `gezeora pics.rar`, an archive, left untouched).
+Source set: 36 images (plus `gezeora pics.rar`, an archive, left untouched).
 
 No image in this set is blurry or low-resolution; all are clean product/mockup renders.
 Items in `unsorted/` are flagged as near-duplicates. `premises/` and `team/` are empty —
@@ -62,11 +62,9 @@ the source set contains no storefront/building photos and no photos of people.
 | production/baking-pans-warehouse-racks.png | Industrial Baking Pans in Warehouse Racks.png | Wheeled racks loaded with industrial baking pans | Baking pans on industrial racks | Production page | OK |
 | production/industrial-stand-mixer.png | Industrial Cream Stand Mixer with Emergency Stop.png | Cream-colored industrial stand mixer with emergency stop button | Industrial stand mixer | Production page | OK |
 | production/flow-wrapping-packaging-machine.png | Industrial Flow-Wrapping Packaging Machine.png | Stainless flow-wrapping packaging machine with conveyor | Flow-wrapping packaging machine | Production page | OK |
-| production/macadams-rotary-oven.png | Macadams Stainless Steel Bakery Oven.png | Macadams stainless rotary oven with yellow door | Macadams rotary bakery oven | Production page | OK |
 | production/spiral-dough-mixer.png | Refurbished Industrial Spiral Dough Mixer.png | Spiral dough mixer with stainless steel bowl | Spiral dough mixer | Production page | OK |
 | production/stainless-steel-rotary-oven.png | Refurbished Stainless Steel Industrial Oven.png | Stainless rotary oven labeled "OVEN 3" | Stainless steel rotary oven | Production page | OK |
 | production/bakery-mixers-with-flour.png | Spotless Industrial Bakery Mixer Workshop.png | Two mixers filled with flour, flour sacks stacked behind | Industrial mixers filled with flour | Hygiene/production page | OK |
-| production/macadams-oven-open-doors.png | Stainless Steel Commercial Bakery Oven.png | Macadams oven with doors open, racks loaded inside | Commercial bakery oven with loaded racks | Production page | OK |
 | production/sugar-bags-storage.png | Stacked Blue-and-Green Sugar Bags.png | Wall of blue and green "Sugar" bags stacked | Stacked sugar bags in storage | Ingredients/supply chain | OK |
 | production/flour-sacks-storage.png | Stacked Flour Sacks Display.png | Tall stack of white flour sacks | Stacked flour sacks | Ingredients/supply chain | OK |
 
@@ -79,6 +77,7 @@ the source set contains no storefront/building photos and no photos of people.
 | hero/big-dad-bread-crate-display.png | Big Dad Bread Crate Display.png | Red crate filled with Big Dad bread packs | Red crate filled with Big Dad bread | Hero/banner | OK |
 | hero/colorful-bakery-crates-display.png | Colorful Bakery Crates Display.png | Blue, yellow and red crates stacked with branded bread | Colorful bakery crates filled with bread | Hero/banner | OK |
 | hero/big-dad-bread-loaf-lineup.png | Big Dad Bread Loaf Lineup.png | Four Big Dad packs in increasing sizes on white | Big Dad bread loaf size lineup | Hero with text overlay | OK |
+| hero/stacked-designer-bread-packs.png | Stacked Designer Bread Packs.png | Two rows of D-Boss Family Bread, Big Dad, Big Dad Milk Bread and 12 Hours bread packs on white | D-Boss Family Bread, Big Dad, Big Dad Milk Bread and 12 Hours bread packs stacked in two rows | Group homepage bakery business card | OK (1927x816) |
 
 ## Gallery
 

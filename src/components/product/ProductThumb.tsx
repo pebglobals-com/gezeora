@@ -17,7 +17,7 @@ export function ProductThumb({ product, className, sizes = '96px' }: ProductThum
       {product.image ? (
         <SmartImage
           imageKey={product.image}
-          alt={product.name}
+          alt={product.alt ?? product.name}
           sizes={sizes}
           className="h-full w-full object-contain p-1"
         />

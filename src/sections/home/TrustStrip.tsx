@@ -18,7 +18,7 @@ const icons: Record<TrustIcon, LucideIcon> = {
 
 export function TrustStrip() {
   return (
-    <section aria-label="Our standards" className="border-y border-ink/5 bg-white py-5">
+    <section aria-label="Our standards" className="border-y border-charcoal/10 bg-white py-5">
       <div className="marquee mask-fade-x overflow-hidden">
         <div className="marquee-track flex w-max">
           {[0, 1].map((group) => (
@@ -32,11 +32,11 @@ export function TrustStrip() {
                 return (
                   <span
                     key={`${group}-${point.label}`}
-                    className="flex items-center gap-2.5 whitespace-nowrap text-sm font-medium text-ink/60"
+                    className="flex items-center gap-2.5 whitespace-nowrap text-sm font-medium text-charcoal/60"
                   >
-                    <Icon className="size-4 text-royal-600" aria-hidden />
+                    <Icon className="size-4 text-gold-dark" aria-hidden />
                     {point.label}
-                    <span className="ml-7 size-1 rounded-full bg-ink/15" aria-hidden />
+                    <span className="ml-7 size-1 rounded-full bg-charcoal/20" aria-hidden />
                   </span>
                 )
               })}

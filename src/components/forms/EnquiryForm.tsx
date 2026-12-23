@@ -16,10 +16,13 @@ const inputBase =
 export function EnquiryForm({
   compact = false,
   businessSlug,
+  general = false,
   tone = 'default',
 }: {
   compact?: boolean
   businessSlug?: string
+  /** General group enquiry: sends no business slug (Phase 3). */
+  general?: boolean
   tone?: 'default' | 'heritage'
 }) {
   const heritage = tone === 'heritage'
@@ -32,7 +35,7 @@ export function EnquiryForm({
     name: '',
     phone: '',
     email: '',
-    business: preset?.name ?? '',
+    business: preset?.name ?? (general ? 'Gezeora Group' : ''),
     businessSlug: preset?.slug ?? '',
     message: '',
   }
@@ -59,7 +62,7 @@ export function EnquiryForm({
     if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
       next.email = 'Enter a valid email address.'
     if (!values.message.trim()) next.message = 'Please tell us what you need.'
-    if (!values.businessSlug) next.businessSlug = 'Please choose a business.'
+    if (!general && !values.businessSlug) next.businessSlug = 'Please choose a business.'
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -71,6 +74,8 @@ export function EnquiryForm({
     try {
       const outcome = await submitContact({
         ...values,
+        // General group enquiries send no slug at all (host-enforced server-side).
+        businessSlug: values.businessSlug || undefined,
         cfTurnstile: turnstileToken,
         company_website: website,
       })
@@ -218,7 +223,7 @@ export function EnquiryForm({
               )}
             </div>
 
-            {!preset && (
+            {!preset && !general && (
               <div>
                 <label htmlFor="enquiry-business" className="text-xs font-semibold text-ink/70">
                   Which business? <span className={requiredClass}>*</span>

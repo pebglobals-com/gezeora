@@ -27,21 +27,7 @@ export const sectionVisuals = {
       alt: 'Rice bags stacked inside the Gezeora Warri rice depot',
       sizes: '64px',
     },
-    agriculture: {
-      kind: 'localImage',
-      src: '/section-visuals/fishery-thumb.webp',
-      width: 64,
-      height: 64,
-      alt: 'Fresh fish displayed at a market',
-    },
-    services: {
-      kind: 'localImage',
-      src: '/section-visuals/haulage-thumb.webp',
-      width: 64,
-      height: 64,
-      alt: 'A cargo truck driving along a road',
-    },
-  } satisfies Record<'baking' | 'trading' | 'agriculture' | 'services', SectionImage>,
+  } satisfies Record<'baking' | 'trading', SectionImage>,
   businessCards: {
     categoryReplacement: 'dot',
   },
@@ -61,6 +47,5 @@ export const sectionVisuals = {
   locations: {
     warriOfficePhotoIndex: 0,
     warriAlt: 'Gezeora office exterior in Warri',
-    portHarcourtReplacement: 'text-only',
   },
 } as const

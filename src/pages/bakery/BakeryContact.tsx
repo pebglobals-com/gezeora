@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { BusinessContactDetails } from '@/components/business/BusinessContactDetails'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { ButtonLink } from '@/components/ui/Button'
@@ -19,6 +18,7 @@ export default function BakeryContact() {
   return (
     <>
       <PageHero
+        tone="heritage"
         eyebrow="Contact the bakery"
         title="Come and see us in Warri."
         description="Find this business's own address, phone, WhatsApp and hours below."
@@ -33,7 +33,7 @@ export default function BakeryContact() {
           <div>
             <BusinessContactDetails business={bakery} showMissingNote />
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink to={bakeryHref()}>Back to the bakery</ButtonLink>
+              <ButtonLink to={bakeryHref()} variant="wine">Back to the bakery</ButtonLink>
               {wa && (
                 <a
                   href={wa}
@@ -47,23 +47,14 @@ export default function BakeryContact() {
             </div>
           </div>
           <div>
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-charcoal">
               Send an enquiry
             </h2>
-            <p className="mt-2 text-sm text-ink/55">This form records {bakery.name}.</p>
+            <p className="mt-2 text-sm text-charcoal/55">This form records {bakery.name}.</p>
             <div className="mt-5">
-              <EnquiryForm businessSlug={bakery.slug} />
+              <EnquiryForm businessSlug={bakery.slug} tone="heritage" />
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-mist py-10">
-        <div className="container-x">
-          <ButtonLink to="/contact" variant="secondary">
-            See all business contacts
-            <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
         </div>
       </section>
     </>

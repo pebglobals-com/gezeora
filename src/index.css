@@ -7,25 +7,13 @@
   --accent-2-rgb: 34 199 242;
 }
 
-[data-business='big-dad-bakery-warri'],
-[data-business='big-dad-bakery-port-harcourt'] {
-  --accent-rgb: 229 38 15;
-  --accent-2-rgb: 255 149 0;
+[data-business='big-dad-bakery-warri'] {
+  --accent-rgb: 94 18 36;
+  --accent-2-rgb: 176 138 62;
 }
 
-[data-business='rice-wholesale-warri'],
-[data-business='rice-wholesale-port-harcourt'] {
+[data-business='rice-wholesale-warri'] {
   --accent-rgb: 185 106 0;
-  --accent-2-rgb: 255 149 0;
-}
-
-[data-business='fishery'] {
-  --accent-rgb: 10 63 191;
-  --accent-2-rgb: 34 199 242;
-}
-
-[data-business='haulage'] {
-  --accent-rgb: 11 21 48;
   --accent-2-rgb: 255 149 0;
 }
 
@@ -142,6 +130,37 @@
 
   .gl-group ::selection {
     @apply bg-wine text-ivory;
+  }
+
+  [data-business='big-dad-bakery-warri'] :focus-visible {
+    --tw-ring-color: #b08a3e !important;
+    --tw-ring-offset-color: #f7f0e4 !important;
+    @apply ring-gold ring-offset-ivory;
+  }
+
+  [data-business='big-dad-bakery-warri'] ::selection {
+    @apply bg-wine text-ivory;
+  }
+
+  /* Business hero height: same formula as the group hero, with the
+     header offset and minimum height supplied as inline custom
+     properties by HeroGallery (bakery header is taller than 81px). */
+  .business-hero-height {
+    --hero-h: clamp(
+      var(--hero-h-min, 520px),
+      calc(100svh - var(--hero-header-offset, 81px)),
+      760px
+    );
+  }
+
+  @media (min-width: 1180px) and (max-width: 1279px) {
+    .business-hero-height {
+      --hero-h: clamp(
+        var(--hero-h-min, 520px),
+        calc(100svh - var(--hero-header-offset-narrow, var(--hero-header-offset, 81px))),
+        760px
+      );
+    }
   }
 }
 

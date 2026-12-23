@@ -18,17 +18,7 @@ const pillars: { id: BusinessPillar; title: string; body: string }[] = [
   {
     id: 'trading',
     title: 'Trading',
-    body: 'Wholesale trading, including our rice sales depots in Warri and Port Harcourt.',
-  },
-  {
-    id: 'agriculture',
-    title: 'Agricultural Products',
-    body: 'Agricultural products, including our fishery.',
-  },
-  {
-    id: 'services',
-    title: 'Services',
-    body: 'Haulage and related services.',
+    body: 'Wholesale trading through our rice sales depot in Warri.',
   },
 ]
 
@@ -39,7 +29,7 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
         <SectionHeading
           tone="heritage"
           eyebrow="What we do"
-          title="Four areas of work across the group."
+          title="Bakery and rice sales across the group."
           description={group.natureOfBusiness}
         />
 
@@ -58,24 +48,12 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                 transition={{ duration: 0.6, ease: easeOut, delay: index * 0.08 }}
                 className="flex h-full flex-col rounded-3xl border border-wine/10 bg-white p-7 shadow-soft transition-shadow hover:shadow-lifted motion-reduce:transform-none motion-reduce:transition-none"
               >
-                {visual.kind === 'smartImage' ? (
-                  <SmartImage
-                    imageKey={visual.imageKey}
-                    alt={visual.alt}
-                    sizes={visual.sizes}
-                    className="size-16 rounded-2xl object-cover"
-                  />
-                ) : (
-                  <img
-                    src={visual.src}
-                    alt={visual.alt}
-                    width={visual.width}
-                    height={visual.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-16 rounded-2xl object-cover"
-                  />
-                )}
+                <SmartImage
+                  imageKey={visual.imageKey}
+                  alt={visual.alt}
+                  sizes={visual.sizes}
+                  className="size-16 rounded-2xl object-cover"
+                />
                 <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-charcoal">
                   {pillar.title}
                 </h3>
@@ -90,11 +68,6 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
                       >
                         <span className="flex flex-wrap items-center gap-2">
                           {business.shortName}
-                          {business.status === 'coming-soon' && (
-                            <span className="rounded-full bg-sun/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#946000]">
-                              Coming Soon
-                            </span>
-                          )}
                         </span>
                         <ArrowRight
                           className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"

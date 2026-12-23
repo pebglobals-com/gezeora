@@ -1,30 +1,34 @@
-import { businesses } from '../src/data/businesses'
 import { products } from '../src/data/products'
+import { isPagesDevHostname, siteFromHostname, type SiteId } from '../src/lib/site'
 
-function staticPaths(): string[] {
-  return ['/', '/about', '/values', '/businesses', '/contact', '/privacy', '/terms']
-}
+const groupPaths = ['/', '/about', '/values', '/contact', '/privacy', '/terms']
 
-function businessPaths(): string[] {
-  const paths: string[] = []
-  for (const business of businesses.filter((item) => item.status === 'live')) {
-    const base = `/businesses/${business.slug}`
-    paths.push(base)
-    if (business.slug === 'big-dad-bakery-warri') {
-      paths.push(`${base}/shop`, `${base}/gallery`, `${base}/contact`)
-      for (const product of products) paths.push(`${base}/shop/${product.slug}`)
-    }
-    if (business.slug === 'rice-wholesale-warri') {
-      paths.push(`${base}/products`, `${base}/request-quote`, `${base}/contact`)
-    }
-  }
-  return paths
+const bakeryPaths = ['/', '/shop', '/gallery', '/contact', ...products.map((product) => `/shop/${product.slug}`)]
+
+const ricePaths = ['/', '/products', '/request-quote', '/contact']
+
+function pathsFor(site: SiteId | null): string[] {
+  if (site === 'bakery') return bakeryPaths
+  if (site === 'rice') return ricePaths
+  return groupPaths
 }
 
 export const onRequestGet = async ({ request }: { request: Request }): Promise<Response> => {
-  const origin = new URL(request.url).origin
+  const url = new URL(request.url)
+  if (isPagesDevHostname(url.hostname)) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    })
+  }
+  const origin = url.origin
+  const site = siteFromHostname(url.hostname)
   const today = new Date().toISOString().slice(0, 10)
-  const urls = [...staticPaths(), ...businessPaths()]
+  const urls = pathsFor(site)
     .map(
       (path) =>
         `  <url><loc>${origin}${path}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq></url>`,

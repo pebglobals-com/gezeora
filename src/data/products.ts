@@ -34,6 +34,7 @@ export interface Product {
   category: Category
   description: string
   image?: string
+  alt?: string
   badges?: string[]
   price: number
   packSize: string | null
@@ -93,7 +94,8 @@ export const brands: Brand[] = [
     name: 'Rich Dad',
     tagline: 'Speciality breads',
     description: 'Special, coconut, fruit and potato breads baked in Warri.',
-    alt: 'Rich Dad speciality bread',
+    image: 'products/rich-dad/rich-dad-bread-package',
+    alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     accent: '#7A3E00',
   },
 ]
@@ -177,6 +179,8 @@ export const products: Product[] = [
     brand: 'Rich Dad',
     category: 'Bread',
     description: 'Large sliced special bread.',
+    image: 'products/rich-dad/rich-dad-bread-package',
+    alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     price: 0,
     packSize: null,
     sizes: [BREAD_SIZES.LARGE_SLICED],
@@ -188,6 +192,8 @@ export const products: Product[] = [
     brand: 'Rich Dad',
     category: 'Bread',
     description: 'Large unsliced coconut bread.',
+    image: 'products/rich-dad/rich-dad-bread-package',
+    alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     price: 0,
     packSize: null,
     sizes: [BREAD_SIZES.LARGE_UNSLICED],
@@ -199,6 +205,8 @@ export const products: Product[] = [
     brand: 'Rich Dad',
     category: 'Bread',
     description: 'Large unsliced fruit bread.',
+    image: 'products/rich-dad/rich-dad-bread-package',
+    alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     price: 0,
     packSize: null,
     sizes: [BREAD_SIZES.LARGE_UNSLICED],
@@ -210,6 +218,8 @@ export const products: Product[] = [
     brand: 'Rich Dad',
     category: 'Bread',
     description: 'Large unsliced potato bread.',
+    image: 'products/rich-dad/rich-dad-bread-package',
+    alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     price: 0,
     packSize: null,
     sizes: [BREAD_SIZES.LARGE_UNSLICED],

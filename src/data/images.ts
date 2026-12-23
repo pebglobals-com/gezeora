@@ -18,6 +18,8 @@ const catalogue = imageData as Record<string, ImageRecord>
 
 const keyAlt: Record<string, string> = {
   'hero/colorful-bakery-crates-display': 'Colorful bakery crates filled with bread',
+  'hero/stacked-designer-bread-packs':
+    'D-Boss Family Bread, Big Dad, Big Dad Milk Bread and 12 Hours bread packs stacked in two rows',
   'hero/bread-brand-collection-banner': 'Gezeora bread brand collection',
   'hero/big-dad-dboss-bread-display': 'Display of Big Dad and D-Boss bread packs',
   'hero/big-dad-bread-crate-display': 'Red crate filled with Big Dad bread',

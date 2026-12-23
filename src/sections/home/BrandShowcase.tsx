@@ -10,18 +10,18 @@ import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
 export function BrandShowcase() {
   return (
-    <section className="section-y bg-mist">
+    <section className="section-y bg-ivory">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading tone="heritage"
           eyebrow="Our brands"
           title={
             <>
-              Five names. <span className="text-gradient">One standard.</span>
+              Five names. <span className="text-wine">One standard.</span>
             </>
           }
           description="Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad — a family of breads baked with the same care in Warri."
           action={
-            <ButtonLink to={bakeryHref('/shop')} variant="secondary">
+            <ButtonLink to={bakeryHref('/shop')} variant="ivory">
               View all products
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -42,10 +42,10 @@ export function BrandShowcase() {
             className="h-auto w-full"
           />
           <div className="absolute bottom-4 left-4 rounded-2xl border border-white/70 bg-white/85 px-4 py-2 backdrop-blur">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal-700">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-wine">
               The full range
             </p>
-            <p className="text-xs text-ink/55">Breads, baked in Warri</p>
+            <p className="text-xs text-charcoal/55">Breads, baked in Warri</p>
           </div>
         </motion.div>
 
@@ -60,7 +60,7 @@ export function BrandShowcase() {
             <motion.div key={brand.id} variants={fadeUp} className="h-full">
               <Link
                 to={bakeryHref(`/shop?brand=${brand.id}`)}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-charcoal/10 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-white">
                   {brand.image ? (
@@ -78,10 +78,10 @@ export function BrandShowcase() {
                       >
                         {brand.name.charAt(0)}
                       </span>
-                      <span className="mt-4 text-xs text-ink/45">Brand photos coming soon</span>
+                      <span className="mt-4 text-xs text-charcoal/45">Brand photos unavailable</span>
                     </span>
                   )}
-                  <span className="absolute left-4 top-4 text-[10px] font-bold uppercase tracking-[0.2em] text-ink/30">
+                  <span className="absolute left-4 top-4 text-[10px] font-bold uppercase tracking-[0.2em] text-charcoal/30">
                     0{index + 1}
                   </span>
                 </div>
@@ -92,17 +92,17 @@ export function BrandShowcase() {
                       style={{ backgroundColor: brand.accent }}
                       aria-hidden
                     />
-                    <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-charcoal">
                       {brand.name}
                     </h3>
                   </div>
-                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-royal-700">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-wine">
                     {brand.tagline}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/55">
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal/55">
                     {brand.description}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-royal-700">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-wine">
                     Shop {brand.name}
                     <ArrowUpRight className="size-4" aria-hidden />
                   </span>

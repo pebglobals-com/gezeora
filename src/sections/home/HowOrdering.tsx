@@ -43,12 +43,12 @@ export function HowOrdering() {
   return (
     <section className="section-y bg-white">
       <div className="container-x">
-        <SectionHeading
+        <SectionHeading tone="heritage"
           eyebrow="How to order"
           title={
             <>
               From our ovens to your table,{' '}
-              <span className="text-gradient">in four simple steps.</span>
+              <span className="text-wine">in four simple steps.</span>
             </>
           }
           description="No complicated checkout — just a straightforward conversation with our team."
@@ -67,20 +67,20 @@ export function HowOrdering() {
               <motion.li
                 key={step.title}
                 variants={fadeUp}
-                className="relative rounded-3xl border border-ink/5 bg-mist/60 p-6 transition-colors duration-300 hover:bg-white hover:shadow-soft"
+                className="relative rounded-3xl border border-charcoal/10 bg-cream/50 p-6 transition-colors duration-300 hover:bg-white hover:shadow-soft"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-royal-600/10 text-royal-700">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-wine/[0.07] text-wine">
                     <Icon className="size-5" aria-hidden />
                   </span>
-                  <span className="font-display text-3xl font-semibold text-ink/10">
+                  <span className="font-display text-3xl font-semibold text-charcoal/10">
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">
+                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-charcoal">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/55">{step.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/55">{step.body}</p>
               </motion.li>
             )
           })}
@@ -92,6 +92,7 @@ export function HowOrdering() {
               href={orderHref}
               target="_blank"
               rel="noopener noreferrer"
+              variant="wine"
               size="lg"
             >
               <MessageCircle className="size-4" aria-hidden />
@@ -101,9 +102,9 @@ export function HowOrdering() {
           {phoneHref && phone && (
             <a
               href={phoneHref}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-ink/60 transition-colors hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-charcoal/60 transition-colors hover:text-charcoal"
             >
-              <Phone className="size-4 text-royal-600" aria-hidden />
+              <Phone className="size-4 text-gold-dark" aria-hidden />
               Or call {phone}
             </a>
           )}

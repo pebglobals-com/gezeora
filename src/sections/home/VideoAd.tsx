@@ -20,9 +20,9 @@ export function VideoAd() {
   }
 
   return (
-    <section className="section-y relative overflow-hidden bg-ink text-white">
+    <section className="section-y relative overflow-hidden bg-wine-900 text-white">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[32rem] rounded-full bg-accent/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 size-[26rem] rounded-full bg-aqua/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 size-[26rem] rounded-full bg-gold/10 blur-3xl" />
 
       <div className="container-x relative">
         <motion.div
@@ -33,7 +33,7 @@ export function VideoAd() {
           className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
         >
           <motion.div variants={fadeUp}>
-            <p className="eyebrow eyebrow-light">Watch the range</p>
+            <p className="eyebrow-gold-light">Watch the range</p>
             <h2 className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
               See our breads in motion.
             </h2>
@@ -42,7 +42,7 @@ export function VideoAd() {
               bake in Warri.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink to={bakeryHref('/shop')} variant="white" size="lg">
+              <ButtonLink to={bakeryHref('/shop')} variant="ivory" size="lg">
                 Shop the range
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -50,7 +50,7 @@ export function VideoAd() {
                 Explore Big Dad
               </ButtonLink>
             </div>
-            <p className="mt-5 text-xs text-white/40">
+            <p className="mt-5 text-xs text-white/65">
               The video stays paused until you press play.
             </p>
           </motion.div>
@@ -76,7 +76,7 @@ export function VideoAd() {
                 type="button"
                 onClick={play}
                 aria-label="Play the bakery advert"
-                className="absolute inset-0 grid place-items-center bg-ink/25 transition-colors hover:bg-ink/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                className="absolute inset-0 grid place-items-center bg-ink/25 transition-colors hover:bg-ink/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               >
                 <motion.span
                   animate={{ scale: [1, 1.06, 1] }}

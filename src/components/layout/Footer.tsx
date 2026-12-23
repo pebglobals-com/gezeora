@@ -4,13 +4,15 @@ import { Logo } from '@/components/brand/Logo'
 import {
   addressLines,
   businessFromPath,
-  businessHref,
   businesses,
   formatPhone,
   telHref,
   waHref,
 } from '@/data/businesses'
+import { bakery } from '@/data/bakery'
 import { group } from '@/data/group'
+import { riceBusiness } from '@/data/rice'
+import { getSite, siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const groupLinks = [
@@ -24,7 +26,11 @@ const groupLinks = [
 
 export function Footer() {
   const { pathname } = useLocation()
-  const business = businessFromPath(pathname)
+  const site = getSite()
+  const business =
+    businessFromPath(pathname) ??
+    (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
+  const isBakery = business?.slug === 'big-dad-bakery-warri'
   const phoneHref = business ? telHref(business) : null
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
@@ -39,7 +45,7 @@ export function Footer() {
     <footer
       className={cn(
         'border-t border-white/10 text-white/70',
-        business ? 'bg-ink' : 'bg-charcoal',
+        isBakery ? 'bg-wine-900' : business ? 'bg-ink' : 'bg-charcoal',
       )}
     >
       <div className="container-x py-16 lg:py-20">
@@ -47,7 +53,12 @@ export function Footer() {
           <div className="mb-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 lg:p-8">
             <div className="flex flex-wrap items-start justify-between gap-6">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-2">
+                <p
+                  className={cn(
+                    'text-[11px] font-bold uppercase tracking-[0.2em]',
+                    isBakery ? 'text-gold-light' : 'text-accent-2',
+                  )}
+                >
                   You are viewing
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-white">
@@ -105,7 +116,12 @@ export function Footer() {
           </div>
         )}
 
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.9fr]">
+        <div
+          className={cn(
+            'grid gap-12',
+            business ? 'lg:grid-cols-[1.3fr_0.8fr_1fr]' : 'lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.9fr]',
+          )}
+        >
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">{group.mission}</p>
@@ -118,64 +134,92 @@ export function Footer() {
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Gezeora
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {groupLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
+              {business ? (
+                <li>
+                  <a
+                    href={siteUrl('group', '/')}
                     className="text-sm text-white/65 transition-colors hover:text-white"
                   >
-                    {link.label}
-                  </Link>
+                    Gezeora Group
+                  </a>
                 </li>
-              ))}
+              ) : (
+                groupLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="text-sm text-white/65 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))
+              )}
             </ul>
           </nav>
 
+          {!business && (
           <nav aria-label="Footer businesses navigation">
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Our Businesses
             </h3>
             <ul className="mt-4 grid gap-2.5">
-              {businesses.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    to={businessHref(item)}
-                    className="text-sm text-white/65 transition-colors hover:text-white"
-                  >
-                    {item.shortName}
-                    {item.status === 'coming-soon' && (
-                      <span className="ml-2 text-[10px] uppercase tracking-wide text-white/35">
-                        Coming Soon
-                      </span>
+              {businesses.map((item) => {
+                // Business sites live on their own subdomains; link there
+                // directly (on preview hosts siteUrl keeps it same-origin).
+                const href = siteUrl(
+                  item.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
+                  '/',
+                )
+                const label = item.shortName
+                return (
+                  <li key={item.slug}>
+                    {href.startsWith('http') ? (
+                      <a
+                        href={href}
+                        className="text-sm text-white/65 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={href}
+                        className="text-sm text-white/65 transition-colors hover:text-white"
+                      >
+                        {label}
+                      </Link>
                     )}
-                  </Link>
-                </li>
-              ))}
+                  </li>
+                )
+              })}
             </ul>
           </nav>
+          )}
 
           <div>
             <h3
               className={cn(
                 'text-xs font-semibold uppercase tracking-[0.2em]',
-                business ? 'text-white/40' : 'text-gold-light/80',
+                business && !isBakery ? 'text-white/40' : 'text-gold-light/80',
               )}
             >
               Contact
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-white/60">
-              Find contact details for every Gezeora business or send a general enquiry.
+              {business
+                ? 'Contact this business or send it an enquiry.'
+                : 'Find contact details for every Gezeora business or send a general enquiry.'}
             </p>
             {!business && (
               <a
@@ -190,7 +234,7 @@ export function Footer() {
               to="/contact"
               className={cn(
                 'mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors',
-                business
+                business && !isBakery
                   ? 'border-white/20 text-white hover:border-white/50'
                   : 'border-gold/30 text-ivory hover:border-gold-light',
               )}
@@ -217,12 +261,25 @@ export function Footer() {
             <p className="mt-1 text-white/30">{group.footerLine}</p>
           </div>
           <nav aria-label="Legal navigation" className="flex flex-wrap gap-4">
-            <Link to="/privacy" className="transition-colors hover:text-white">
-              Privacy policy
-            </Link>
-            <Link to="/terms" className="transition-colors hover:text-white">
-              Terms and conditions
-            </Link>
+            {business ? (
+              <>
+                <a href={siteUrl('group', '/privacy')} className="transition-colors hover:text-white">
+                  Privacy policy
+                </a>
+                <a href={siteUrl('group', '/terms')} className="transition-colors hover:text-white">
+                  Terms and conditions
+                </a>
+              </>
+            ) : (
+              <>
+                <Link to="/privacy" className="transition-colors hover:text-white">
+                  Privacy policy
+                </Link>
+                <Link to="/terms" className="transition-colors hover:text-white">
+                  Terms and conditions
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       </div>

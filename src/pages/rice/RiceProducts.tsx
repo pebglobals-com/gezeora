@@ -24,11 +24,7 @@ export function RiceProducts({ business }: { business: Business }) {
         eyebrow="Our rice range"
         title="Only confirmed products are listed here."
         description="We publish details once they are verified. Everything else is available by enquiry."
-        crumbs={[
-          { label: 'Our businesses', to: '/businesses' },
-          { label: business.shortName, to: riceHref(business) },
-          { label: 'Our rice range' },
-        ]}
+        crumbs={[{ label: business.shortName, to: riceHref(business) }]}
       />
 
       <section className="section-y bg-white">

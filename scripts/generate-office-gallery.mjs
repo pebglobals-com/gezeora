@@ -9,7 +9,35 @@ const outDir = path.join(root, 'public', 'office')
 const dataOut = path.join(root, 'src', 'data', 'office-photos.json')
 
 const WIDTHS = [640, 1200, 1600]
+const HERO_MIN_WIDTH = 1200
 const IMAGE_RE = /\.(png|jpe?g|webp|avif)$/i
+const PHOTO_DETAILS = {
+  1: {
+    name: 'Bakery loading yard',
+    alt: 'Gezeora bakery loading yard with workers handling bread crates beside delivery vans',
+    focalPoint: '50% 38%',
+  },
+  2: {
+    name: 'Rice depot exterior',
+    alt: 'Gezeora rice depot exterior with yellow security gates and stacked rice sacks',
+    focalPoint: '50% 40%',
+  },
+  3: {
+    name: 'Bakery courtyard',
+    alt: 'Gezeora bakery premises exterior with orange gates and a covered entrance courtyard',
+    focalPoint: '50% 30%',
+  },
+  4: {
+    name: 'Rice depot frontage',
+    alt: 'Gezeora rice depot frontage with yellow storage gates, upper balcony and stacked rice sacks',
+    focalPoint: '50% 40%',
+  },
+}
+
+const photoNumber = (name) => {
+  const match = path.basename(name, path.extname(name)).match(/^(\d+)/)
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER
+}
 
 const slugify = (name) =>
   name
@@ -24,7 +52,7 @@ async function main() {
   const files = (await readdir(sourceDir, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && IMAGE_RE.test(entry.name))
     .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .sort((a, b) => photoNumber(a) - photoNumber(b) || a.localeCompare(b))
 
   await rm(outDir, { recursive: true, force: true })
   await mkdir(outDir, { recursive: true })
@@ -37,6 +65,8 @@ async function main() {
     const meta = await sharp(source).metadata()
     if (!meta.width || !meta.height) continue
 
+    const stemNumber = path.basename(file, path.extname(file)).match(/^(\d+)/)?.[1]
+    const details = stemNumber ? PHOTO_DETAILS[Number(stemNumber)] : undefined
     const base = slugify(file)
     const seen = used.get(base) ?? 0
     used.set(base, seen + 1)
@@ -52,7 +82,11 @@ async function main() {
       const filename = `${stem}-${width}.webp`
       await sharp(source)
         .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 80, effort: 4 })
+        .webp({
+          quality: width >= HERO_MIN_WIDTH ? 88 : 80,
+          smartSubsample: width >= HERO_MIN_WIDTH,
+          effort: 4,
+        })
         .toFile(path.join(outDir, filename))
       variants.push({ w: width, h: height, src: `/office/${filename}` })
     }
@@ -61,12 +95,13 @@ async function main() {
     if (!largest) continue
 
     photos.push({
-      name: file.replace(IMAGE_RE, ''),
+      name: details?.name ?? `Gezeora premises exterior ${stemNumber ?? base}`,
       src: largest.src,
       srcSet: variants.map((variant) => `${variant.src} ${variant.w}w`).join(', '),
       width: meta.width,
       height: meta.height,
-      alt: 'Gezeora office exterior',
+      alt: details?.alt ?? 'Gezeora premises exterior view',
+      ...(details?.focalPoint ? { focalPoint: details.focalPoint } : {}),
     })
   }
 

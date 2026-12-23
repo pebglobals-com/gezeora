@@ -4,15 +4,23 @@ import { ButtonLink } from '@/components/ui/Button'
 import { group } from '@/data/group'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
+import { getSite } from '@/lib/site'
 
 export default function NotFound() {
+  const site = getSite()
   useSeo({
     title: `Page not found · ${group.name}`,
     description: 'The page you were looking for could not be found.',
   })
 
   return (
-    <section className="relative overflow-hidden bg-mist">
+    <section
+      className={
+        site === 'bakery'
+          ? 'relative overflow-hidden bg-ivory'
+          : 'relative overflow-hidden bg-mist'
+      }
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
@@ -36,14 +44,16 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink to="/" size="lg">
+            <ButtonLink to="/" variant={site === 'bakery' ? 'wine' : undefined} size="lg">
               <ArrowLeft className="size-4" aria-hidden />
               Back to home
             </ButtonLink>
-            <ButtonLink to="/businesses" variant="secondary" size="lg">
-              Our businesses
-              <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
+            {site === 'group' && (
+              <ButtonLink to="/businesses" variant="secondary" size="lg">
+                Our businesses
+                <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+            )}
           </div>
         </motion.div>
       </div>

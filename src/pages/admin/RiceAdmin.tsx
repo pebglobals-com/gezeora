@@ -239,7 +239,7 @@ function AdminHeader({ onLogout }: { onLogout?: () => void }) {
         </div>
         <div className="flex items-center gap-2">
           <Link
-            to="/businesses/rice-wholesale-warri"
+            to="/"
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="size-3.5" aria-hidden />

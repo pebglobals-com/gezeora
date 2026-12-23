@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Tone = 'royal' | 'white' | 'ember' | 'aqua'
+type Tone = 'wine' | 'white' | 'ember' | 'gold'
 
 const tones: Record<Tone, string> = {
-  royal: 'bg-royal-50/90 text-royal-800 backdrop-blur-sm',
-  white: 'bg-white/90 text-ink/70 backdrop-blur',
+  wine: 'bg-wine-50/90 text-wine-800 backdrop-blur-sm',
+  white: 'bg-white/90 text-charcoal/70 backdrop-blur',
   ember: 'bg-flame text-white',
-  aqua: 'bg-aqua/15 text-royal-900',
+  gold: 'bg-gold-light/25 text-wine-800',
 }
 
 export function Badge({
   children,
-  tone = 'royal',
+  tone = 'wine',
   className,
 }: {
   children: ReactNode

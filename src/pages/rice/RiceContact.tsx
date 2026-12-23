@@ -20,7 +20,6 @@ export function RiceContact({ business }: { business: Business }) {
         title="Talk to us about wholesale rice."
         description="Use this business's own contact details where available, or send a message below."
         crumbs={[
-          { label: 'Our businesses', to: '/businesses' },
           { label: business.shortName, to: riceHref(business) },
           { label: 'Contact' },
         ]}

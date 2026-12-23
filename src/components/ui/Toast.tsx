@@ -3,9 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useUIStore } from '@/store/ui'
+import { getSite } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 export function ToastViewport() {
   const toast = useUIStore((state) => state.toast)
+  const isBakery = getSite() === 'bakery'
   const dismiss = useUIStore((state) => state.dismissToast)
 
   useEffect(() => {
@@ -27,7 +30,12 @@ export function ToastViewport() {
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-x-4 bottom-24 z-[90] mx-auto flex max-w-sm items-center gap-3 rounded-2xl border border-white/60 bg-white/90 p-4 shadow-lifted backdrop-blur-xl sm:bottom-8"
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-royal-600/10 text-royal-700">
+          <span
+            className={cn(
+              'grid size-10 shrink-0 place-items-center rounded-full',
+              isBakery ? 'bg-wine/[0.07] text-wine' : 'bg-royal-600/10 text-royal-700',
+            )}
+          >
             <Check className="size-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
@@ -39,7 +47,10 @@ export function ToastViewport() {
           <Link
             to="/cart"
             onClick={dismiss}
-            className="shrink-0 text-xs font-semibold text-royal-700 hover:underline"
+            className={cn(
+              'shrink-0 text-xs font-semibold hover:underline',
+              isBakery ? 'text-wine' : 'text-royal-700',
+            )}
           >
             View cart
           </Link>

@@ -44,17 +44,17 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <section className="bg-mist">
+      <section className="bg-ivory">
         <div className="container-x flex min-h-[60svh] items-center justify-center py-20 text-center">
           <div className="max-w-md">
-            <p className="eyebrow justify-center">Product</p>
-            <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">
+            <p className="eyebrow-gold justify-center">Product</p>
+            <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-charcoal">
               We couldn&apos;t find that product.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-ink/55">
+            <p className="mt-3 text-sm leading-relaxed text-charcoal/55">
               It may have been renamed or removed from the range.
             </p>
-            <ButtonLink to={bakeryHref('/shop')} className="mt-6">
+            <ButtonLink to={bakeryHref('/shop')} variant="wine" className="mt-6">
               <ArrowLeft className="size-4" aria-hidden />
               Back to the shop
             </ButtonLink>
@@ -99,29 +99,29 @@ export default function ProductDetail() {
   const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
 
   return (
-    <section className="bg-mist">
+    <section className="bg-ivory">
       <div className="container-x py-10 sm:py-14">
-        <nav aria-label="Breadcrumb" className="text-xs text-ink/45">
+        <nav aria-label="Breadcrumb" className="text-xs text-charcoal/45">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link to="/" className="transition-colors hover:text-ink">
+              <Link to="/" className="transition-colors hover:text-charcoal">
                 Home
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref()} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
                 {bakery.shortName}
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to={bakeryHref('/shop')} className="transition-colors hover:text-ink">
+              <Link to={bakeryHref('/shop')} className="transition-colors hover:text-charcoal">
                 Shop
               </Link>
             </li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="max-w-[16rem] truncate font-medium text-ink/70">
+            <li aria-current="page" className="max-w-[16rem] truncate font-medium text-charcoal/70">
               {product.name}
             </li>
           </ol>
@@ -132,7 +132,7 @@ export default function ProductDetail() {
             {product.image ? (
               <SmartImage
                 imageKey={product.image}
-                alt={product.name}
+                alt={product.alt ?? product.name}
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="aspect-[4/5] w-full object-contain p-6 sm:p-10"
@@ -148,10 +148,10 @@ export default function ProductDetail() {
                 >
                   {product.brand.charAt(0)}
                 </span>
-                <span className="font-display text-xl font-semibold text-ink/80">
+                <span className="font-display text-xl font-semibold text-charcoal/80">
                   {product.brand}
                 </span>
-                <span className="text-xs text-ink/45">Product photo coming soon</span>
+                <span className="text-xs text-charcoal/45">Photo unavailable</span>
               </div>
             )}
 
@@ -166,28 +166,28 @@ export default function ProductDetail() {
 
           <div className="lg:pt-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="royal">{product.brand}</Badge>
+              <Badge tone="wine">{product.brand}</Badge>
               <Badge tone="white" className="shadow-soft">
                 {product.category}
               </Badge>
             </div>
 
-            <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+            <h1 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
               {product.name}
             </h1>
-            <p className="mt-3 max-w-lg text-base leading-relaxed text-ink/60">
+            <p className="mt-3 max-w-lg text-base leading-relaxed text-charcoal/60">
               {product.description}
             </p>
 
-            <div className="mt-6 rounded-2xl border border-ink/5 bg-white p-5 shadow-soft">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40">
+            <div className="mt-6 rounded-2xl border border-charcoal/10 bg-white p-5 shadow-soft">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal/40">
                 Price
               </p>
-              <p className="mt-1 font-display text-2xl font-semibold text-ink">
+              <p className="mt-1 font-display text-2xl font-semibold text-charcoal">
                 {priceLabel(product.price)}
               </p>
               {product.price > 0 ? (
-                <p className="mt-1 text-xs leading-relaxed text-ink/45">
+                <p className="mt-1 text-xs leading-relaxed text-charcoal/45">
                   {product.packSize ?? 'Per pack'}
                 </p>
               ) : (
@@ -206,7 +206,7 @@ export default function ProductDetail() {
 
             <div className="mt-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-ink/70">
+                <p className="text-xs font-semibold text-charcoal/70">
                   Choose a size <span className="text-flame">*</span>
                 </p>
                 {!size && (
@@ -230,7 +230,7 @@ export default function ProductDetail() {
                       className={`min-h-11 rounded-xl border px-3 text-sm font-semibold transition-colors ${
                         active
                           ? 'border-accent bg-accent text-white'
-                          : 'border-ink/10 bg-white text-ink/60 hover:border-accent/40 hover:text-ink'
+                          : 'border-charcoal/15 bg-white text-charcoal/60 hover:border-accent/40 hover:text-charcoal'
                       }`}
                     >
                       {option.label}
@@ -238,23 +238,23 @@ export default function ProductDetail() {
                   )
                 })}
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink/45">
+              <p className="mt-2 text-xs leading-relaxed text-charcoal/45">
                 Prices are confirmed for the selected size when you order.
               </p>
             </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="inline-flex h-14 shrink-0 items-center rounded-full border border-ink/10 bg-white">
+              <div className="inline-flex h-14 shrink-0 items-center rounded-full border border-charcoal/15 bg-white">
                 <button
                   type="button"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                   disabled={quantity <= 1}
                   aria-label="Decrease quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
                 >
                   <Minus className="size-4" aria-hidden />
                 </button>
-                <span aria-live="polite" className="w-10 text-center text-base font-semibold text-ink">
+                <span aria-live="polite" className="w-10 text-center text-base font-semibold text-charcoal">
                   {quantity}
                 </span>
                 <button
@@ -262,12 +262,12 @@ export default function ProductDetail() {
                   onClick={() => setQuantity((value) => Math.min(99, value + 1))}
                   disabled={quantity >= 99}
                   aria-label="Increase quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-ink/60 transition-colors hover:text-ink disabled:opacity-40 disabled:hover:text-ink/60"
+                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
                 >
                   <Plus className="size-4" aria-hidden />
                 </button>
               </div>
-              <Button size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
+              <Button variant="wine" size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
                 {!size ? 'Select a size' : product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
               </Button>
@@ -278,7 +278,7 @@ export default function ProductDetail() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="secondary"
+                variant="ivory"
                 size="lg"
                 className="mt-3 w-full"
               >
@@ -286,12 +286,12 @@ export default function ProductDetail() {
               Order this on WhatsApp
             </ButtonAnchor>
             ) : (
-              <p className="mt-3 text-center text-xs text-ink/45">
+              <p className="mt-3 text-center text-xs text-charcoal/45">
                 Select a size to order this on WhatsApp.
               </p>
             )}
 
-            <ul className="mt-7 space-y-3 border-t border-ink/5 pt-6 text-sm text-ink/60">
+            <ul className="mt-7 space-y-3 border-t border-charcoal/10 pt-6 text-sm text-charcoal/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                 Pick up at our bakery in Warri
@@ -312,8 +312,8 @@ export default function ProductDetail() {
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow">More from {bakery.shortName}</p>
-                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
+                <p className="eyebrow-gold">More from {bakery.shortName}</p>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-charcoal">
                   You may also like
                 </h2>
               </div>

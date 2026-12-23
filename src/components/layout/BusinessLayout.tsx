@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, ShoppingBag } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
@@ -6,30 +6,39 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { ToastViewport } from '@/components/ui/Toast'
 import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
-import { BusinessSwitcher } from '@/components/layout/BusinessSwitcher'
 import { bakeryHref } from '@/data/bakery'
 import {
-  businessFromPath,
   businessHref,
   waHref,
+  type Business,
 } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useBakeryCartCount } from '@/store/cart'
 import { useJsonLd } from '@/hooks/useJsonLd'
 import { businessJsonLd } from '@/lib/jsonld'
+import { siteUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-export function BusinessLayout() {
-  const { pathname } = useLocation()
-  const business = businessFromPath(pathname)
-  const cartCount = useBakeryCartCount()
-  const structured = useMemo(
-    () => (business ? businessJsonLd(business) : {}),
-    [business],
-  )
-  useJsonLd(structured)
+/**
+ * Bakery two-tier header height at desktop widths, derived from the
+ * classes below (Tailwind generated-CSS order makes py-2/h-9 win over
+ * the conflicting py-1/h-6 passed to Logo, as built):
+ * - utility strip: logo row 54px (img h-9 36px + py-2 16px + border 2px)
+ *   + container py-1.5 (12px) = 66px, + border-b 1px = 67px
+ * - nav bar: min-h-16 (64px) + border-b 1px = 65px
+ * Total 132px. Between 1180px and 1279px the mobile pill row is also
+ * visible (pill 32px + pb-2 8px = 40px), totalling 172px.
+ * The bakery hero consumes these via HeroGallery's header offset props
+ * so the header and hero cannot drift apart.
+ */
+export const BAKERY_HEADER_H = 132
+export const BAKERY_HEADER_H_NARROW = 172
 
-  if (!business) return <Outlet />
+export function BusinessLayout({ business }: { business: Business }) {
+  const { pathname } = useLocation()
+  const cartCount = useBakeryCartCount()
+  const structured = useMemo(() => businessJsonLd(business), [business])
+  useJsonLd(structured)
 
   const isBakery = business.slug === 'big-dad-bakery-warri'
   const isRice = business.slug === 'rice-wholesale-warri'
@@ -53,39 +62,78 @@ export function BusinessLayout() {
   const ctaLabel = isBakery ? 'Order Now' : 'Request a Quote'
 
   return (
-    <div data-business={business.slug} className="flex min-h-svh flex-col">
-      <div className="border-b border-ink/5 bg-ink text-white">
+    <div
+      data-business={business.slug}
+      className={cn('flex min-h-svh flex-col', isBakery && 'bg-ivory text-charcoal')}
+      style={
+        isBakery
+          ? ({
+              '--bakery-header-h': `${BAKERY_HEADER_H}px`,
+              '--bakery-header-h-narrow': `${BAKERY_HEADER_H_NARROW}px`,
+            } as CSSProperties)
+          : undefined
+      }
+    >
+      <div
+        className={
+          isBakery
+            ? 'border-b border-gold/20 bg-wine-900 text-ivory'
+            : 'border-b border-ink/5 bg-ink text-white'
+        }
+      >
         <div className="container-x flex min-h-11 flex-wrap items-center justify-between gap-2 py-1.5">
           <div className="flex items-center gap-3">
             <Logo
               className="border-white/10 bg-white px-2 py-1 shadow-none"
               imgClassName="h-5 sm:h-6"
             />
-            <span className="hidden text-xs text-white/40 sm:inline">|</span>
-            <span className="hidden text-xs text-white/55 sm:inline">
+            <span
+              className={cn(
+                'hidden text-xs sm:inline',
+                isBakery ? 'text-gold-light/60' : 'text-white/40',
+              )}
+            >
+              |
+            </span>
+            <span
+              className={cn(
+                'hidden text-xs sm:inline',
+                isBakery ? 'text-ivory/70' : 'text-white/55',
+              )}
+            >
               {business.category} · {business.city ?? 'Gezeora Group'}
             </span>
           </div>
-          <Link
-            to="/"
-            className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          <a
+            href={siteUrl('group', '/')}
+            className={cn(
+              'inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-xs font-semibold transition-colors hover:bg-white/10',
+              isBakery ? 'text-ivory/85 hover:text-gold-light' : 'text-white/80 hover:text-white',
+            )}
           >
             <ArrowLeft className="size-3.5" aria-hidden />
-            Back to Gezeora Group
-          </Link>
+            Gezeora Group
+          </a>
         </div>
       </div>
 
-      <div className="sticky top-0 z-40 border-b border-ink/5 bg-white/90 backdrop-blur-xl">
+      <div
+        className={cn(
+          'sticky top-0 z-40 border-b backdrop-blur-xl',
+          isBakery ? 'border-gold/30 bg-ivory/95' : 'border-ink/5 bg-white/90',
+        )}
+      >
         <div className="container-x flex min-h-16 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to={businessHref(business)}
-              className="truncate font-display text-base font-semibold tracking-tight text-ink sm:text-lg"
+              className={cn(
+                'truncate font-display text-base font-semibold tracking-tight sm:text-lg',
+                isBakery ? 'text-wine-900' : 'text-ink',
+              )}
             >
               {business.name}
             </Link>
-            <BusinessSwitcher current={business} />
           </div>
 
           <nav aria-label={`${business.shortName} navigation`} className="hidden items-center gap-1 xl:flex">
@@ -94,34 +142,18 @@ export function BusinessLayout() {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
-                  pathname === link.to && 'bg-accent/[0.08] font-semibold text-accent',
+                  isBakery
+                    ? 'rounded-full px-3 py-2 text-sm font-medium text-charcoal/65 transition-colors hover:bg-wine/[0.07] hover:text-wine'
+                    : 'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
+                  pathname === link.to &&
+                    (isBakery
+                      ? 'bg-wine/[0.08] font-semibold text-wine'
+                      : 'bg-accent/[0.08] font-semibold text-accent'),
                 )}
               >
                 {link.label}
               </Link>
             ))}
-            <span aria-hidden className="mx-2 h-4 w-px bg-ink/10" />
-            <Link
-              to="/about"
-              state={{ fromBusiness: business.slug }}
-              className={cn(
-                'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
-                pathname === '/about' && 'text-accent',
-              )}
-            >
-              About Gezeora
-            </Link>
-            <Link
-              to="/values"
-              state={{ fromBusiness: business.slug }}
-              className={cn(
-                'rounded-full px-3 py-2 text-sm font-medium text-ink/60 transition-colors hover:bg-accent/[0.06] hover:text-accent',
-                pathname === '/values' && 'text-accent',
-              )}
-            >
-              Our Values
-            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -129,11 +161,20 @@ export function BusinessLayout() {
               <Link
                 to={bakeryHref('/cart')}
                 aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-                className="relative grid size-11 place-items-center rounded-full border border-ink/10 bg-white text-ink/70 transition-colors hover:border-accent/30 hover:text-accent"
+                className={
+                  isBakery
+                    ? 'relative grid size-11 place-items-center rounded-full border border-gold/40 bg-white text-wine transition-colors hover:border-wine/40 hover:text-wine-800'
+                    : 'relative grid size-11 place-items-center rounded-full border border-ink/10 bg-white text-ink/70 transition-colors hover:border-accent/30 hover:text-accent'
+                }
               >
                 <ShoppingBag className="size-5" aria-hidden />
                 {cartCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-flame px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+                  <span
+                    className={cn(
+                      'absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none',
+                      isBakery ? 'bg-wine text-ivory' : 'bg-flame text-white',
+                    )}
+                  >
                     {cartCount}
                   </span>
                 )}
@@ -141,7 +182,7 @@ export function BusinessLayout() {
             )}
 
             {isBakery ? (
-              <ButtonLink to={bakeryHref('/shop')} variant="primary" size="sm" className="hidden sm:inline-flex">
+              <ButtonLink to={bakeryHref('/shop')} variant="wine" size="sm" className="hidden sm:inline-flex">
                 {ctaLabel}
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
@@ -183,18 +224,18 @@ export function BusinessLayout() {
               to={link.to}
               className={cn(
                 'shrink-0 rounded-full px-3 py-2 text-xs font-semibold',
-                pathname === link.to ? 'bg-accent/10 text-accent' : 'bg-mist text-ink/60',
+                pathname === link.to
+                  ? isBakery
+                    ? 'bg-wine text-ivory'
+                    : 'bg-accent/10 text-accent'
+                  : isBakery
+                    ? 'bg-cream text-charcoal/70'
+                    : 'bg-mist text-ink/60',
               )}
             >
               {link.label}
             </Link>
           ))}
-          <Link to="/about" state={{ fromBusiness: business.slug }} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
-            About Gezeora
-          </Link>
-          <Link to="/values" state={{ fromBusiness: business.slug }} className="shrink-0 rounded-full bg-mist px-3 py-2 text-xs font-semibold text-ink/60">
-            Our Values
-          </Link>
         </div>
       </div>
 

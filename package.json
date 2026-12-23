@@ -7,11 +7,12 @@
   "scripts": {
     "predev": "node scripts/generate-image-manifest.mjs && node scripts/generate-office-gallery.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/generate-image-manifest.mjs && node scripts/generate-office-gallery.mjs && node scripts/check-text.mjs",
+    "prebuild": "node scripts/generate-image-manifest.mjs && node scripts/generate-office-gallery.mjs && node scripts/check-text.mjs && node scripts/check-gallery-images.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check:content": "node scripts/check-content.mjs",
     "check:text": "node scripts/check-text.mjs",
+    "check:gallery": "node scripts/check-gallery-images.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

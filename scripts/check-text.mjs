@@ -32,7 +32,6 @@ walk(path.join(root, 'src'))
 publicFiles.push(path.join(root, 'index.html'))
 
 const findings = []
-const allowedStockLines = new Set(['// STOCK PLACEHOLDER - replace with real photo'])
 for (const file of publicFiles) {
   const relative = path.relative(root, file).replace(/\\/g, '/')
   const content = fs.readFileSync(file, 'utf8')
@@ -41,11 +40,8 @@ for (const file of publicFiles) {
       .replace(/placeholder\s*=\s*"[^"]*"/g, '')
       .replace(/placeholder\s*=\s*\{[^}]*\}/g, '')
       .replace(/placeholder:[^\s"']+/g, '')
-    const allowed =
-      relative === 'src/data/stock-photos.ts' &&
-      (allowedStockLines.has(line.trim()) || line.includes('/images/placeholders/'))
     for (const rule of banned) {
-      if (rule.term.test(cleaned) && !allowed) {
+      if (rule.term.test(cleaned)) {
         findings.push({
           file: relative,
           line: index + 1,

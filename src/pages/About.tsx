@@ -18,7 +18,6 @@ import { useSeo } from '@/hooks/useSeo'
 import { WhatWeDo } from '@/sections/group/WhatWeDo'
 
 function TreeCard({ business }: { business: Business }) {
-  const live = business.status === 'live'
   const content = (
     <>
       <span
@@ -31,12 +30,8 @@ function TreeCard({ business }: { business: Business }) {
         {business.shortName}
       </span>
       <span className="mt-1 block text-xs text-ink/50">{business.category}</span>
-      <span
-        className={`mt-3 inline-block rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
-          live ? 'bg-accent/10 text-accent' : 'bg-ink/[0.06] text-ink/50'
-        }`}
-      >
-        {live ? 'Live' : 'Coming Soon'}
+      <span className="mt-3 inline-block rounded-full bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-accent">
+        Live
       </span>
     </>
   )
@@ -50,13 +45,9 @@ function TreeCard({ business }: { business: Business }) {
         aria-hidden
         className="mx-auto hidden h-6 w-px origin-top bg-accent/30 lg:block"
       />
-      {live ? (
-        <Link to={businessHref(business)} className={`${className} hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none`}>
-          {content}
-        </Link>
-      ) : (
-        <div className={className}>{content}</div>
-      )}
+      <Link to={businessHref(business)} className={`${className} hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none`}>
+        {content}
+      </Link>
     </div>
   )
 }
@@ -123,7 +114,7 @@ export default function About() {
     <>
       <PageHero
         eyebrow="About Gezeora"
-        title="One company, six businesses."
+        title="One company, two businesses."
         description={`${group.shortDescription} We serve customers nationwide.`}
         crumbs={[{ label: 'About' }]}
       >
@@ -206,7 +197,7 @@ export default function About() {
           <SectionHeading
             eyebrow="Our family"
             title="The Gezeora family tree."
-            description="Six businesses under one group. Live businesses link through; the rest will open soon."
+            description="Two businesses under one group. Each links through to its own site."
           />
           <FamilyTree />
         </div>

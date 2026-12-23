@@ -1,20 +1,19 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { BusinessLayout } from '@/components/layout/BusinessLayout'
 import { GroupLayout } from '@/components/layout/GroupLayout'
 import { Loader } from '@/components/layout/Loader'
 import { ScrollManager } from '@/components/layout/ScrollManager'
-import { bakeryHref } from '@/data/bakery'
+import { bakery } from '@/data/bakery'
 import { getBusiness } from '@/data/businesses'
 import { riceBusiness } from '@/data/rice'
+import { SITE_ORIGINS, getSite, siteFromHostname, type SiteId } from '@/lib/site'
 import { easeOut } from '@/lib/motion'
 
 const Home = lazy(() => import('@/pages/Home'))
 const About = lazy(() => import('@/pages/About'))
 const Values = lazy(() => import('@/pages/Values'))
-const BusinessesDirectory = lazy(() => import('@/pages/BusinessesDirectory'))
-const ComingSoon = lazy(() => import('@/pages/ComingSoon'))
 const Contact = lazy(() => import('@/pages/Contact'))
 const Privacy = lazy(() => import('@/pages/Privacy'))
 const Terms = lazy(() => import('@/pages/Terms'))
@@ -54,19 +53,42 @@ function BusinessLandingRoute() {
   const business = getBusiness(slug)
 
   if (!business) return <NotFound />
-  if (business.status === 'coming-soon') return <ComingSoon />
   return <BusinessLanding business={business} />
 }
 
-function LegacyRedirect({ suffix }: { suffix: string }) {
-  const { search } = useLocation()
-  return <Navigate to={`${bakeryHref(suffix)}${search}`} replace />
+/**
+ * Full-page redirect to a path on another site (used for legacy
+ * /businesses/<slug>/… URLs clicked inside the group SPA; direct hits are
+ * 301ed server-side by functions/_middleware.ts).
+ */
+function HardRedirectTo({ site, path }: { site: SiteId; path: string }) {
+  const { search, hash } = useLocation()
+
+  useEffect(() => {
+    const realHost = siteFromHostname(window.location.hostname)
+    let url: string
+    if (realHost) {
+      url = `${SITE_ORIGINS[site]}${path}${search}${hash}`
+    } else {
+      const params = new URLSearchParams(search)
+      params.set('site', site)
+      url = `${path}?${params.toString()}${hash}`
+    }
+    window.location.replace(url)
+  }, [site, path, search, hash])
+
+  return <PageFallback />
 }
 
-function LegacyProductRedirect() {
+function LegacyPrefixRedirect({ site }: { site: SiteId }) {
+  const params = useParams()
+  const rest = params['*'] ?? ''
+  return <HardRedirectTo site={site} path={rest ? `/${rest}` : '/'} />
+}
+
+function LegacyProductHardRedirect() {
   const { slug } = useParams()
-  const { search } = useLocation()
-  return <Navigate to={`${bakeryHref(`/shop/${slug ?? ''}`)}${search}`} replace />
+  return <HardRedirectTo site="bakery" path={`/shop/${slug ?? ''}`} />
 }
 
 function PageFallback() {
@@ -83,6 +105,7 @@ function PageFallback() {
 
 export default function App() {
   const location = useLocation()
+  const site = getSite()
 
   return (
     <MotionConfig reducedMotion="user">
@@ -103,28 +126,11 @@ export default function App() {
         transition={{ duration: 0.35, ease: easeOut }}
       >
         <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route path="admin" element={<Navigate to="/admin/orders" replace />} />
-            <Route path="admin/orders" element={<AdminOrders />} />
-            <Route path="admin/rice" element={<RiceAdmin />} />
-
-            <Route element={<GroupLayout />}>
-              <Route index element={<Home />} />
-              <Route path="about" element={<About />} />
-              <Route path="values" element={<Values />} />
-              <Route path="businesses" element={<BusinessesDirectory />} />
-              <Route path="contact" element={<Contact />} />
-              <Route path="privacy" element={<Privacy />} />
-              <Route path="terms" element={<Terms />} />
-              <Route path="shop" element={<LegacyRedirect suffix="/shop" />} />
-              <Route path="product/:slug" element={<LegacyProductRedirect />} />
-              <Route path="cart" element={<LegacyRedirect suffix="/cart" />} />
-              <Route path="checkout" element={<LegacyRedirect suffix="/checkout" />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-
-            <Route element={<BusinessLayout />}>
-              <Route path="businesses/big-dad-bakery-warri">
+          {site === 'bakery' ? (
+            <Routes>
+              <Route path="admin" element={<Navigate to="/admin/orders" replace />} />
+              <Route path="admin/orders" element={<AdminOrders />} />
+              <Route element={<BusinessLayout business={bakery} />}>
                 <Route index element={<BakeryHome />} />
                 <Route path="shop" element={<Shop />} />
                 <Route path="shop/:slug" element={<ProductDetail />} />
@@ -133,17 +139,119 @@ export default function App() {
                 <Route path="order-confirmation" element={<OrderConfirmation />} />
                 <Route path="gallery" element={<BakeryGallery />} />
                 <Route path="contact" element={<BakeryContact />} />
+                <Route
+                  path="businesses/big-dad-bakery-warri/*"
+                  element={<LegacyPrefixRedirect site="bakery" />}
+                />
+                <Route
+                  path="businesses/big-dad-bakery-warri"
+                  element={<HardRedirectTo site="bakery" path="/" />}
+                />
+                <Route
+                  path="businesses/rice-wholesale-warri/*"
+                  element={<LegacyPrefixRedirect site="rice" />}
+                />
+                <Route
+                  path="businesses/rice-wholesale-warri"
+                  element={<HardRedirectTo site="rice" path="/" />}
+                />
+                <Route path="*" element={<NotFound />} />
               </Route>
-              <Route path="businesses/rice-wholesale-warri">
+            </Routes>
+          ) : site === 'rice' ? (
+            <Routes>
+              <Route path="admin" element={<Navigate to="/admin/rice" replace />} />
+              <Route path="admin/rice" element={<RiceAdmin />} />
+              <Route element={<BusinessLayout business={riceBusiness} />}>
                 <Route index element={<RiceLanding business={riceBusiness} />} />
                 <Route path="products" element={<RiceProducts business={riceBusiness} />} />
-                <Route path="request-quote" element={<RequestQuote business={riceBusiness} />} />
+                <Route
+                  path="request-quote"
+                  element={<RequestQuote business={riceBusiness} />}
+                />
                 <Route path="contact" element={<RiceContactPage business={riceBusiness} />} />
+                <Route
+                  path="businesses/rice-wholesale-warri/*"
+                  element={<LegacyPrefixRedirect site="rice" />}
+                />
+                <Route
+                  path="businesses/rice-wholesale-warri"
+                  element={<HardRedirectTo site="rice" path="/" />}
+                />
+                <Route
+                  path="businesses/big-dad-bakery-warri/*"
+                  element={<LegacyPrefixRedirect site="bakery" />}
+                />
+                <Route
+                  path="businesses/big-dad-bakery-warri"
+                  element={<HardRedirectTo site="bakery" path="/" />}
+                />
+                <Route path="*" element={<NotFound />} />
               </Route>
-              <Route path="businesses/:slug/contact" element={<BusinessContact />} />
-              <Route path="businesses/:slug" element={<BusinessLandingRoute />} />
-            </Route>
-          </Routes>
+            </Routes>
+          ) : (
+            <Routes>
+              <Route element={<GroupLayout />}>
+                <Route index element={<Home />} />
+                <Route path="about" element={<About />} />
+                <Route path="values" element={<Values />} />
+                <Route
+                  path="businesses"
+                  element={<Navigate to="/#businesses" replace />}
+                />
+                <Route path="contact" element={<Contact />} />
+                <Route path="privacy" element={<Privacy />} />
+                <Route path="terms" element={<Terms />} />
+                <Route path="shop" element={<HardRedirectTo site="bakery" path="/shop" />} />
+                <Route path="product/:slug" element={<LegacyProductHardRedirect />} />
+                <Route path="cart" element={<HardRedirectTo site="bakery" path="/cart" />} />
+                <Route
+                  path="checkout"
+                  element={<HardRedirectTo site="bakery" path="/checkout" />}
+                />
+                <Route path="businesses/big-dad-bakery-warri">
+                  <Route index element={<HardRedirectTo site="bakery" path="/" />} />
+                  <Route path="shop" element={<HardRedirectTo site="bakery" path="/shop" />} />
+                  <Route path="shop/:slug" element={<LegacyProductHardRedirect />} />
+                  <Route path="cart" element={<HardRedirectTo site="bakery" path="/cart" />} />
+                  <Route
+                    path="checkout"
+                    element={<HardRedirectTo site="bakery" path="/checkout" />}
+                  />
+                  <Route
+                    path="order-confirmation"
+                    element={<HardRedirectTo site="bakery" path="/order-confirmation" />}
+                  />
+                  <Route
+                    path="gallery"
+                    element={<HardRedirectTo site="bakery" path="/gallery" />}
+                  />
+                  <Route
+                    path="contact"
+                    element={<HardRedirectTo site="bakery" path="/contact" />}
+                  />
+                </Route>
+                <Route path="businesses/rice-wholesale-warri">
+                  <Route index element={<HardRedirectTo site="rice" path="/" />} />
+                  <Route
+                    path="products"
+                    element={<HardRedirectTo site="rice" path="/products" />}
+                  />
+                  <Route
+                    path="request-quote"
+                    element={<HardRedirectTo site="rice" path="/request-quote" />}
+                  />
+                  <Route
+                    path="contact"
+                    element={<HardRedirectTo site="rice" path="/contact" />}
+                  />
+                </Route>
+                <Route path="businesses/:slug/contact" element={<BusinessContact />} />
+                <Route path="businesses/:slug" element={<BusinessLandingRoute />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          )}
         </Suspense>
       </motion.div>
     </MotionConfig>

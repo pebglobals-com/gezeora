@@ -15,6 +15,7 @@ export default function Gallery() {
   return (
     <>
       <PageHero
+        tone="heritage"
         eyebrow="Gallery"
         title="Inside our bakery."
         description={`${galleryImages.length} photos of the breads we bake, the packs we fill and the equipment behind them.`}

@@ -14,7 +14,7 @@ const stats = [
 
 export function AboutTeaser() {
   return (
-    <section id="about" className="section-y bg-mist">
+    <section id="about" className="section-y bg-ivory">
       <div className="container-x">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.div
@@ -26,13 +26,13 @@ export function AboutTeaser() {
           >
             <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-lifted">
               <SmartImage
-                imageKey="production/macadams-rotary-oven"
-                alt="Rotary oven inside the bakery in Warri"
+                imageKey="production/stainless-steel-rotary-oven"
+                alt="Stainless steel rotary oven inside the bakery in Warri"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-8 -right-3 hidden w-56 overflow-hidden rounded-3xl border-4 border-mist shadow-lifted sm:block">
+            <div className="absolute -bottom-8 -right-3 hidden w-56 overflow-hidden rounded-3xl border-4 border-ivory shadow-lifted sm:block">
               <SmartImage
                 imageKey="production/bakery-mixers-with-flour"
                 alt="Industrial mixers filled with flour"
@@ -40,18 +40,18 @@ export function AboutTeaser() {
                 className="aspect-square w-full object-cover"
               />
             </div>
-            <div className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-royal-800 backdrop-blur">
+            <div className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-wine-800 backdrop-blur">
               Inside the bakery
             </div>
           </motion.div>
 
           <div>
-            <SectionHeading
+            <SectionHeading tone="heritage"
               eyebrow="About Gezeora"
               title={
                 <>
                   A Warri bakery built on{' '}
-                  <span className="text-gradient">respect and quality.</span>
+                  <span className="text-wine">respect and quality.</span>
                 </>
               }
             />
@@ -60,7 +60,7 @@ export function AboutTeaser() {
               initial="hidden"
               whileInView="show"
               viewport={viewportOnce}
-              className="mt-5 space-y-4 text-base leading-relaxed text-ink/60"
+              className="mt-5 space-y-4 text-base leading-relaxed text-charcoal/60"
             >
               <p>
                 {bakery.name} is part of Gezeora Commercial Enterprises Nigeria, a food
@@ -79,14 +79,14 @@ export function AboutTeaser() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-ink/5 bg-white px-4 py-4 text-center shadow-soft"
+                  className="rounded-2xl border border-charcoal/10 bg-white px-4 py-4 text-center shadow-soft"
                 >
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="block font-display text-2xl font-semibold text-ink">
+                    <span className="block font-display text-2xl font-semibold text-charcoal">
                       {stat.value}
                     </span>
-                    <span className="mt-0.5 block text-[11px] font-medium uppercase tracking-[0.12em] text-ink/45">
+                    <span className="mt-0.5 block text-[11px] font-medium uppercase tracking-[0.12em] text-charcoal/45">
                       {stat.label}
                     </span>
                   </dd>
@@ -95,15 +95,7 @@ export function AboutTeaser() {
             </dl>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink to="/values" state={{ fromBusiness: bakery.slug }} variant="secondary">
-                What we stand for
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink to="/about" state={{ fromBusiness: bakery.slug }} variant="ghost">
-                About Gezeora
-                <ArrowUpRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink to={bakeryHref('/shop')} variant="ghost">
+              <ButtonLink to={bakeryHref('/shop')} variant="ivory">
                 Explore products
                 <ArrowUpRight className="size-4" aria-hidden />
               </ButtonLink>

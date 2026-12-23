@@ -8,7 +8,7 @@ export const group = {
   description:
     'Gezeora Commercial Enterprises Nigeria is a registered Nigerian business engaged in baking and confectioneries, trading, and agricultural products and services. Guided by our mission of using innovative resources in producing healthy food products and offering exceptional services to our customers, and by our culture of Respect and Quality, we operate a group of businesses serving customers nationwide.',
   metaDescription:
-    'Gezeora Commercial Enterprises Nigeria: baking and confectioneries, trading, and agricultural products and services across Nigeria.',
+    'Gezeora Commercial Enterprises Nigeria: Gezeora Commercial Enterprise Bakery Warri and Gezeora Commercial Enterprise Rice Sales Depot Warri.',
   footerLine:
     'Registered business name. Baking and confectioneries, trading, agricultural products and services.',
   email: 'info@gezeora.com',

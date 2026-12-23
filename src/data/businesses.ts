@@ -34,6 +34,8 @@ export interface Business {
   id: string
   name: string
   shortName: string
+  /** Short label used only by the group About page "What we do" cards. */
+  cardLabel: string
   slug: string
   city: BusinessCity | null
   tagline: string
@@ -98,6 +100,7 @@ export const businesses: Business[] = [
     id: 'big-dad-bakery-warri',
     name: 'Gezeora Commercial Enterprise Bakery Warri',
     shortName: 'Bakery Warri',
+    cardLabel: 'Bakery',
     slug: 'big-dad-bakery-warri',
     city: 'Warri',
     tagline: 'Fresh bread, baked in Warri every day.',
@@ -131,6 +134,7 @@ export const businesses: Business[] = [
     id: 'rice-wholesale-warri',
     name: 'Gezeora Commercial Enterprise Rice Sales Depot Warri',
     shortName: 'Rice Depot Warri',
+    cardLabel: 'Rice Depot',
     slug: 'rice-wholesale-warri',
     city: 'Warri',
     tagline: 'Rice sales, handled with care.',

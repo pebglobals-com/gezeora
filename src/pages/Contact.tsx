@@ -1,7 +1,7 @@
+import { ArrowRight } from 'lucide-react'
 import { BusinessContactCard } from '@/components/business/BusinessContactCard'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageHero } from '@/components/ui/PageHero'
-import { ButtonAnchor } from '@/components/ui/Button'
 import { businesses } from '@/data/businesses'
 import { group } from '@/data/group'
 import { siteUrl } from '@/lib/site'
@@ -46,19 +46,24 @@ export default function Contact() {
               Send a general message to Gezeora Group below. For a specific business, use its own
               contact page instead.
             </p>
-            <div className="mt-6 flex flex-col items-start gap-3">
-              {businesses.map((business) => (
-                <ButtonAnchor
-                  key={business.slug}
-                  href={siteUrl(
-                    business.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
-                    '/contact',
-                  )}
-                  variant="secondary"
-                >
-                  Contact {business.shortName}
-                </ButtonAnchor>
-              ))}
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              {businesses.map((business) => {
+                const isBakery = business.slug === 'big-dad-bakery-warri'
+                return (
+                  <a
+                    key={business.slug}
+                    href={siteUrl(isBakery ? 'bakery' : 'rice', '/contact')}
+                    className={`inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full px-7 text-base font-bold shadow-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${
+                      isBakery
+                        ? 'bg-wine text-ivory shadow-[0_10px_30px_-12px_rgba(94,18,36,0.55)] hover:bg-wine-800'
+                        : 'bg-gold text-charcoal shadow-[0_10px_30px_-12px_rgba(122,90,36,0.6)] hover:bg-gold-light'
+                    }`}
+                  >
+                    {isBakery ? 'Bakery And Confectioneries' : 'Rice Depot'}
+                    <ArrowRight className="size-5" aria-hidden />
+                  </a>
+                )
+              })}
             </div>
             <p className="mt-4 text-sm text-ink/60">
               Prefer email?{' '}

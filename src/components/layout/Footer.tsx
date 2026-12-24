@@ -266,7 +266,10 @@ export function Footer() {
                   item.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
                   '/',
                 )
-                const label = item.shortName
+                const label =
+                  item.slug === 'big-dad-bakery-warri'
+                    ? 'Bakery and Confectioneries'
+                    : 'Rice Depot'
                 return (
                   <li key={item.slug}>
                     {href.startsWith('http') ? (

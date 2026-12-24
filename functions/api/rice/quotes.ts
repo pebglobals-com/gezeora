@@ -96,6 +96,9 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   const requirements = validText(body.requirements, 2000)
   const notes = validText(body.notes, 1000)
+  const region = validText(body.region, 80)
+  const storedNotes =
+    [notes, region ? `Region: ${region}` : null].filter(Boolean).join('\n') || null
   const lines = parseLines(body.lines)
   if (lines === null) return fail('Quote items are invalid.')
   if (lines.length === 0 && !requirements) {
@@ -163,7 +166,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
           fulfilment,
           fulfilment === 'delivery' ? deliveryLocation : null,
           requirements,
-          notes,
+          storedNotes,
           totalKobo,
           createdAt,
           createdAt,
@@ -233,6 +236,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
             `Phone: ${customerPhone}`,
             customerEmail ? `Email: ${customerEmail}` : null,
             `Fulfilment: ${fulfilment}`,
+            region ? `Region: ${region}` : null,
             fulfilment === 'delivery' && deliveryLocation
               ? `Delivery location: ${deliveryLocation}`
               : null,

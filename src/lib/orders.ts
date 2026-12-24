@@ -12,6 +12,7 @@ export interface RiceQuotePayload {
   deliveryLocation: string
   requirements: string
   notes: string
+  region?: string
   lines: QuoteLine[]
   cfTurnstile?: string
   company_website?: string
@@ -36,6 +37,8 @@ export interface BakeryOrderPayload {
   reference?: string
   slot: string
   wholesale: boolean
+  fulfilment?: string
+  region?: string
   notes: string
   items: OrderItemPayload[]
   paid?: boolean

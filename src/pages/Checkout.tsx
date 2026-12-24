@@ -14,7 +14,12 @@ import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { bakery, bakeryHref, bakeryWaLink, nextBakeryReference } from '@/data/bakery'
-import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
+import {
+  businessDisplayName,
+  businessShortDisplayName,
+  regionsForBusiness,
+  waHrefFor,
+} from '@/data/businesses'
 import { products } from '@/data/products'
 import type { OrderRegion } from '@/data/regions'
 import { useSeo } from '@/hooks/useSeo'
@@ -73,7 +78,7 @@ export default function Checkout() {
   const [formError, setFormError] = useState('')
   const [payByCard, setPayByCard] = useState(false)
   const [showRegionDialog, setShowRegionDialog] = useState(false)
-  const [selectedRegionLabel, setSelectedRegionLabel] = useState<string | null>(null)
+  const [selectedRegion, setSelectedRegion] = useState<OrderRegion | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
   const [website, setWebsite] = useState('')
   const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
@@ -148,10 +153,11 @@ export default function Checkout() {
     }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
+    if (!selectedRegion) return
     setShowRegionDialog(true)
   }
 
-  const proceedWithRegion = (regionLabel: string) => {
+  const proceedWithRegion = (region: OrderRegion) => {
     setShowRegionDialog(false)
 
     if (payByCard) {
@@ -176,7 +182,10 @@ export default function Checkout() {
               reference,
               slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
               wholesale: form.wholesale,
-              notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
+              region: region.label,
+              fulfilment:
+                form.method === 'pickup' ? 'Pickup at the bakery' : 'Delivery enquiry',
+              notes: form.notes.trim(),
               items: orderItems,
               paid: true,
               paymentReference: paidReference,
@@ -216,7 +225,7 @@ export default function Checkout() {
       `Phone: ${form.phone.trim()}`,
       form.email.trim() ? `Email: ${form.email.trim()}` : null,
       `Fulfilment: ${fulfilment}`,
-      `Region: ${regionLabel}`,
+      `Region: ${region.label}`,
       `Slot: ${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
       `Order type: ${form.wholesale ? 'Wholesale / bulk enquiry' : 'Regular order'}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : null,
@@ -229,7 +238,12 @@ export default function Checkout() {
       .filter((line): line is string => line !== null)
       .join('\n')
 
-    const href = bakeryWaLink(message)
+    const regionBranch = regionsForBusiness(bakery).find(
+      (entry) => entry.slug === region.id,
+    )?.branch
+    const href = regionBranch
+      ? waHrefFor(regionBranch.whatsapp, message)
+      : bakeryWaLink(message)
     setWaHref(href)
     setSubmitted(true)
     if (href) window.open(href, '_blank', 'noopener,noreferrer')
@@ -241,7 +255,9 @@ export default function Checkout() {
       reference,
       slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
       wholesale: form.wholesale,
-      notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
+      region: region.label,
+      fulfilment: form.method === 'pickup' ? 'Pickup at the bakery' : 'Delivery enquiry',
+      notes: form.notes.trim(),
       items: orderItems,
       paid: false,
       cfTurnstile: turnstileToken,
@@ -252,9 +268,13 @@ export default function Checkout() {
   }
 
   const handleRegionConfirm = (region: OrderRegion) => {
-    setSelectedRegionLabel(region.label)
-    proceedWithRegion(region.label)
+    setSelectedRegion(region)
+    proceedWithRegion(region)
   }
+
+  const selectedBranch = selectedRegion
+    ? regionsForBusiness(bakery).find((entry) => entry.slug === selectedRegion.id)?.branch
+    : undefined
 
   return (
     <section className="bg-ivory">
@@ -434,7 +454,10 @@ export default function Checkout() {
                       name="method"
                       value="pickup"
                       checked={form.method === 'pickup'}
-                      onChange={() => update('method', 'pickup')}
+                      onChange={() => {
+                        update('method', 'pickup')
+                        setSelectedRegion(null)
+                      }}
                       className="mt-1 accent-accent"
                     />
                     <span>
@@ -442,9 +465,9 @@ export default function Checkout() {
                         <Store className="size-4 text-accent" aria-hidden />
                         Pickup at the bakery
                       </span>
-                      {selectedRegionLabel && (
+                      {selectedBranch && (
                         <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
-                          23 Gbiaye Street, off Marine Gate, Warri.
+                          {selectedBranch.address}
                         </span>
                       )}
                     </span>
@@ -463,7 +486,10 @@ export default function Checkout() {
                       name="method"
                       value="delivery"
                       checked={form.method === 'delivery'}
-                      onChange={() => update('method', 'delivery')}
+                      onChange={() => {
+                        update('method', 'delivery')
+                        setSelectedRegion(null)
+                      }}
                       className="mt-1 accent-accent"
                     />
                     <span>
@@ -476,6 +502,34 @@ export default function Checkout() {
                       </span>
                     </span>
                   </label>
+                </div>
+
+                <div className="mt-4">
+                  <label htmlFor="checkout-region" className="text-sm font-medium text-charcoal">
+                    Region
+                  </label>
+                  <select
+                    id="checkout-region"
+                    value={selectedRegion?.id ?? ''}
+                    onChange={(event) => {
+                      const found = regionsForBusiness(bakery).find(
+                        (entry) => entry.slug === event.target.value,
+                      )
+                      setSelectedRegion(
+                        found ? { id: found.slug, label: found.branch.city } : null,
+                      )
+                    }}
+                    className={cn(fieldClass, 'mt-1.5 h-12')}
+                  >
+                    <option value="" disabled>
+                      Select a region
+                    </option>
+                    {regionsForBusiness(bakery).map(({ branch, slug }) => (
+                      <option key={slug} value={slug}>
+                        {branch.city}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </fieldset>
 
@@ -607,7 +661,13 @@ export default function Checkout() {
                   {formError}
                 </p>
               )}
-              <Button type="submit" variant="wine" size="lg" className="mt-6 w-full">
+              <Button
+                type="submit"
+                variant="wine"
+                size="lg"
+                disabled={!selectedRegion}
+                className="mt-6 w-full"
+              >
                 Continue
                 <ArrowRight className="size-4" aria-hidden />
               </Button>
@@ -664,6 +724,7 @@ export default function Checkout() {
           open={showRegionDialog}
           onClose={() => setShowRegionDialog(false)}
           onConfirm={handleRegionConfirm}
+          initialSelectedId={selectedRegion?.id ?? null}
         />
     </section>
   )

@@ -140,6 +140,8 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       `Phone: ${customerPhone}`,
       customerEmail ? `Email: ${customerEmail}` : null,
       `Slot: ${validText(body.slot, 120) ?? 'Not provided'}`,
+      `Region: ${validText(body.region, 80) ?? 'Not provided'}`,
+      `Fulfilment: ${validText(body.fulfilment, 80) ?? 'Not provided'}`,
       `Wholesale: ${body.wholesale === true ? 'Yes' : 'No'}`,
       `Payment: ${
         confirmedPaid

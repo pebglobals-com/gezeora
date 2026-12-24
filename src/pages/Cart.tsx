@@ -11,7 +11,12 @@ import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
+import {
+  businessDisplayName,
+  businessShortDisplayName,
+  regionsForBusiness,
+  waHrefFor,
+} from '@/data/businesses'
 import { products } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
@@ -42,8 +47,9 @@ export default function Cart() {
     const message =
       pendingWaKind === 'cart'
         ? `${cartOrderMessage(lines)}\nRegion: ${region.label}`
-        : `I would like to place an order.\nRegion: ${region.label}`
-    const href = bakeryWaLink(message)
+        : `Hello ${businessDisplayName(bakery)}, I would like to place an order.\nRegion: ${region.label}`
+    const branch = regionsForBusiness(bakery).find((entry) => entry.slug === region.id)?.branch
+    const href = branch ? waHrefFor(branch.whatsapp, message) : bakeryWaLink(message)
     if (href) window.open(href, '_blank', 'noopener,noreferrer')
     setPendingWaKind(null)
   }

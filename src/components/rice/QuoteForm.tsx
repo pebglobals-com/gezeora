@@ -5,7 +5,7 @@ import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor } from '@/components/ui/Button'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
-import { waHrefFor, type Business } from '@/data/businesses'
+import { regionsForBusiness, waHrefFor, type Business } from '@/data/businesses'
 import type { OrderRegion } from '@/data/regions'
 import { riceProducts } from '@/data/rice-products'
 import { lastRiceReference, nextRiceReference, riceWaLink } from '@/data/rice'
@@ -47,7 +47,7 @@ export function QuoteForm({ business }: { business: Business }) {
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle')
   const [showRegionDialog, setShowRegionDialog] = useState(false)
-  const [selectedRegionLabel, setSelectedRegionLabel] = useState<string | undefined>(undefined)
+  const [selectedRegion, setSelectedRegion] = useState<OrderRegion | null>(null)
   const [waSendUrl, setWaSendUrl] = useState<string | null>(null)
   const [result, setResult] = useState<QuoteResult | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
@@ -84,8 +84,13 @@ export function QuoteForm({ business }: { business: Business }) {
   }
 
   const advance = () => {
+    if (step === 1 && !selectedRegion) return
     if (validateStep(step)) setStep((value) => Math.min(2, value + 1) as 0 | 1 | 2)
   }
+
+  const selectedBranch = selectedRegion
+    ? regionsForBusiness(business).find((entry) => entry.slug === selectedRegion.id)?.branch
+    : undefined
 
   const back = () => setStep((value) => Math.max(0, value - 1) as 0 | 1 | 2)
 
@@ -95,14 +100,15 @@ export function QuoteForm({ business }: { business: Business }) {
     setShowRegionDialog(true)
   }
 
-  const finalSubmit = async (regionLabel: string) => {
+  const finalSubmit = async (region: OrderRegion) => {
     setShowRegionDialog(false)
-    setSelectedRegionLabel(regionLabel)
+    setSelectedRegion(region)
     setStatus('sending')
     try {
       const outcome = await submitRiceQuote(business, {
         ...form,
         lines,
+        region: region.label,
         cfTurnstile: turnstileToken,
         company_website: website,
       })
@@ -112,9 +118,14 @@ export function QuoteForm({ business }: { business: Business }) {
         business,
         { ...form, lines },
         outcome.reference,
-        regionLabel,
+        region.label,
       )
-      const href = waHrefFor(business.contact.whatsapp, message)
+      const branch = regionsForBusiness(business).find(
+        (entry) => entry.slug === region.id,
+      )?.branch
+      const href = branch
+        ? waHrefFor(branch.whatsapp, message)
+        : waHrefFor(business.contact.whatsapp, message)
       setWaSendUrl(href)
       if (href) window.open(href, '_blank', 'noopener,noreferrer')
       // Only clear the basket once the depot has the request. On failure the
@@ -130,7 +141,8 @@ export function QuoteForm({ business }: { business: Business }) {
   }
 
   const handleRegionConfirm = (region: OrderRegion) => {
-    void finalSubmit(region.label)
+    setSelectedRegion(region)
+    void finalSubmit(region)
   }
 
   if (status === 'done' && result) {
@@ -139,7 +151,7 @@ export function QuoteForm({ business }: { business: Business }) {
       (result.status === 'error'
         ? riceWaLink(
             business,
-            riceQuoteMessage(business, { ...form, lines }, result.reference, selectedRegionLabel),
+            riceQuoteMessage(business, { ...form, lines }, result.reference, selectedRegion?.label),
           )
         : null)
     return (
@@ -377,7 +389,10 @@ export function QuoteForm({ business }: { business: Business }) {
                       name="quote-method"
                       value={method}
                       checked={form.method === method}
-                      onChange={() => set('method', method)}
+                      onChange={() => {
+                        set('method', method)
+                        setSelectedRegion(null)
+                      }}
                       className="mt-1 accent-accent"
                     />
                     <span>
@@ -386,13 +401,46 @@ export function QuoteForm({ business }: { business: Business }) {
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
                         {method === 'collection'
-                          ? 'Collect by arrangement in Warri.'
+                          ? 'Collect by arrangement at your chosen region.'
                           : 'Tell us where you would like delivery.'}
                       </span>
                     </span>
                   </label>
                 ))}
               </fieldset>
+
+              <div className="mt-5">
+                <label htmlFor="quote-region" className="text-sm font-medium text-charcoal">
+                  Region
+                </label>
+                <select
+                  id="quote-region"
+                  value={selectedRegion?.id ?? ''}
+                  onChange={(event) => {
+                    const found = regionsForBusiness(business).find(
+                      (entry) => entry.slug === event.target.value,
+                    )
+                    setSelectedRegion(
+                      found ? { id: found.slug, label: found.branch.city } : null,
+                    )
+                  }}
+                  className={cn(fieldClass, 'mt-1.5')}
+                >
+                  <option value="" disabled>
+                    Select a region
+                  </option>
+                  {regionsForBusiness(business).map(({ branch, slug }) => (
+                    <option key={slug} value={slug}>
+                      {branch.city}
+                    </option>
+                  ))}
+                </select>
+                {form.method === 'collection' && selectedBranch && (
+                  <p className="mt-2 text-xs leading-relaxed text-charcoal/50">
+                    {selectedBranch.address}
+                  </p>
+                )}
+              </div>
 
               {form.method === 'delivery' && (
                 <div className="mt-5">
@@ -533,7 +581,13 @@ export function QuoteForm({ business }: { business: Business }) {
             <span />
           )}
           {step < 2 ? (
-            <Button type="button" variant="wine" onClick={advance} size="lg">
+            <Button
+              type="button"
+              variant="wine"
+              onClick={advance}
+              disabled={step === 1 && !selectedRegion}
+              size="lg"
+            >
               Continue
               <ArrowRight className="size-4" aria-hidden />
             </Button>
@@ -550,6 +604,7 @@ export function QuoteForm({ business }: { business: Business }) {
         open={showRegionDialog}
         onClose={() => setShowRegionDialog(false)}
         onConfirm={handleRegionConfirm}
+        initialSelectedId={selectedRegion?.id ?? null}
       />
     </>
   )

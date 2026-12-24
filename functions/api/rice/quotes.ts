@@ -212,7 +212,14 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   if (riceRecipients.length === 0) {
     console.warn('RICE_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
   }
-  const recipients = riceRecipients.length > 0 ? riceRecipients : groupRecipients
+  const phRecipients =
+    region === 'Port Harcourt' ? parseRecipients(env.RICE_PH_NOTIFY_TO) : []
+  const recipients =
+    phRecipients.length > 0
+      ? phRecipients
+      : riceRecipients.length > 0
+        ? riceRecipients
+        : groupRecipients
 
   let notified = false
   const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)

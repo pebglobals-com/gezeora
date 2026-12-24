@@ -101,6 +101,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   )
   const customerPhone = validPhone(body.phone)
   const customerEmail = validEmail(body.email)
+  const region = validText(body.region, 80)
   if (!customerName || !customerPhone) return fail('Name and phone number are required.')
 
   let prefix = 'GEZ'
@@ -231,7 +232,14 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   if (bakeryRecipients.length === 0) {
     console.warn('BAKERY_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
   }
-  const recipients = bakeryRecipients.length > 0 ? bakeryRecipients : groupRecipients
+  const phRecipients =
+    region === 'Port Harcourt' ? parseRecipients(env.BAKERY_PH_NOTIFY_TO) : []
+  const recipients =
+    phRecipients.length > 0
+      ? phRecipients
+      : bakeryRecipients.length > 0
+        ? bakeryRecipients
+        : groupRecipients
 
   let notified = false
   const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)

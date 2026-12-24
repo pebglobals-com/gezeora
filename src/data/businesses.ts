@@ -86,7 +86,7 @@ const bakeryPortHarcourtBranch: BusinessBranch = {
   phone: portHarcourtNumber,
   whatsapp: portHarcourtNumber,
   hours: null,
-  email: null,
+  email: 'phbakery@gezeora.com',
 }
 
 const ricePortHarcourtBranch: BusinessBranch = {
@@ -98,7 +98,7 @@ const ricePortHarcourtBranch: BusinessBranch = {
   phone: portHarcourtNumber,
   whatsapp: portHarcourtNumber,
   hours: null,
-  email: null,
+  email: 'ricedepotph@gezeora.com',
 }
 
 const riceDepotWarriBranch: BusinessBranch = {

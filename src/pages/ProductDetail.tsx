@@ -7,10 +7,10 @@ import {
   MessageCircle,
   ShoppingBag,
 } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Badge } from '@/components/ui/Badge'
-import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
@@ -35,6 +35,8 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1)
   const [size, setSize] = useState<BreadSizeOption | undefined>()
   const add = useBakeryCartStore((state) => state.add)
+  const lines = useBakeryCartStore((state) => state.lines)
+  const navigate = useNavigate()
   const showToast = useUIStore((state) => state.showToast)
 
   useEffect(() => {
@@ -91,12 +93,21 @@ export default function ProductDetail() {
     })
   }
 
-  const waHref = size
-    ? bakeryWaLink(
-        `I would like to order:\n- ${product.name} (${size.label}) x${quantity}\n\nPlease confirm availability and pricing.`,
-      )
-    : null
   const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
+
+  const handleCheckout = () => {
+    if (!size) {
+      showToast({ title: 'Choose a size', description: 'Select a bread size before adding.' })
+      return
+    }
+    const inCart = lines.some(
+      (line) => line.productId === product.id && line.size?.id === size.id,
+    )
+    if (!inCart) {
+      add(product.id, quantity, size)
+    }
+    navigate(bakeryHref('/checkout'))
+  }
 
   return (
     <section className="bg-ivory">
@@ -246,25 +257,23 @@ export default function ProductDetail() {
               />
               <Button variant="wine" size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
-                {!size ? 'Select a size' : product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
+                {!size ? 'Select a size' : 'Add to Cart'}
               </Button>
             </div>
 
-            {waHref ? (
-              <ButtonAnchor
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ivory"
-                size="lg"
-                className="mt-3 w-full"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-              Order this on WhatsApp
-            </ButtonAnchor>
-            ) : (
+            <Button
+              variant="ivory"
+              size="lg"
+              onClick={handleCheckout}
+              disabled={!size}
+              className="mt-3 w-full"
+            >
+              <ArrowRight className="size-4" aria-hidden />
+              Checkout
+            </Button>
+            {!size && (
               <p className="mt-3 text-center text-xs text-charcoal/45">
-                Select a size to order this on WhatsApp.
+                Select a size to continue to checkout.
               </p>
             )}
 
@@ -275,7 +284,7 @@ export default function ProductDetail() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                Open Monday to Sunday, 8AM–6PM
+                Warri: Open Monday to Sunday, 8AM–6PM
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />

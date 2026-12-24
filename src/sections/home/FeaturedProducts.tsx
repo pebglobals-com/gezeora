@@ -19,7 +19,7 @@ export function FeaturedProducts() {
               <span className="text-wine">ready for your table.</span>
             </>
           }
-          description="A closer look at the breads we bake across Nigeria, with sizes for every order."
+          description="A closer look at the breads we bake fresh every day, with sizes for every order."
           action={
             <ButtonLink to={bakeryHref('/shop')} variant="ivory">
               View all products

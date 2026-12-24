@@ -140,7 +140,7 @@ export default function Shop() {
           <div className="max-w-2xl">
             <p className="eyebrow-gold">Our range</p>
             <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
-              Breads baked across Nigeria.
+              Breads baked fresh every day.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-charcoal/60">
               Browse the full {bakery.name} range. Choose a size, add what you need, then

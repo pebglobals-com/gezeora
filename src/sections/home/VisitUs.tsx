@@ -9,7 +9,7 @@ export function VisitUs() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow-gold">Visit us</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-charcoal">
-            Find us in Warri.
+            Get in touch.
           </h2>
           <p className="mt-4 leading-relaxed text-charcoal/60">
             You can find our address, phone, opening hours and email on our contact page.

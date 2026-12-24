@@ -53,13 +53,13 @@ export default function Contact() {
                   <a
                     key={business.slug}
                     href={siteUrl(isBakery ? 'bakery' : 'rice', '/contact')}
-                    className={`inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full px-7 text-base font-bold shadow-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${
+                    className={`inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full px-7 text-center text-base font-bold leading-snug shadow-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2 focus-visible:ring-offset-mist motion-reduce:transition-none ${
                       isBakery
                         ? 'bg-wine text-ivory shadow-[0_10px_30px_-12px_rgba(94,18,36,0.55)] hover:bg-wine-800'
                         : 'bg-gold text-charcoal shadow-[0_10px_30px_-12px_rgba(122,90,36,0.6)] hover:bg-gold-light'
                     }`}
                   >
-                    {isBakery ? 'Bakery And Confectioneries' : 'Rice Depot'}
+                    {isBakery ? 'Contact Bakery And Confectioneries' : 'Contact Rice Depot'}
                     <ArrowRight className="size-5" aria-hidden />
                   </a>
                 )

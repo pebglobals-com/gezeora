@@ -4,7 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Button } from '@/components/ui/Button'
 import { brands, products, type Category } from '@/data/products'
-import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { cn } from '@/lib/utils'
@@ -55,10 +56,8 @@ export default function Shop() {
     title: `Shop · ${businessDisplayName(bakery)}`,
     description: `Browse breads from ${businessDisplayName(bakery)}. Choose your size, add items to your enquiry list and confirm pricing on WhatsApp.`,
   })
-  const missingProductHref = bakeryWaLink(
-    'I am looking for a product that is not listed on your website.',
-  )
-  const packSizeHref = bakeryWaLink('I would like to ask about a pack size or quantity.')
+  const missingProductMessage = `Hello ${businessDisplayName(bakery)}, I am looking for a product that is not listed on your website.`
+  const packSizeMessage = `Hello ${businessDisplayName(bakery)}, I would like to ask about a pack size or quantity.`
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query = searchParams.get('q') ?? ''
@@ -279,32 +278,26 @@ export default function Shop() {
             </p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button variant="wine" onClick={reset}>Clear filters</Button>
-              {missingProductHref && (
-                <a
-                  href={missingProductHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-accent hover:underline"
-                >
-                  Ask us on WhatsApp
-                </a>
-              )}
+              <WhatsAppRegionButton
+                business={bakery}
+                message={missingProductMessage}
+                className="cursor-pointer text-sm font-semibold text-accent hover:underline"
+              >
+                Ask us on WhatsApp
+              </WhatsAppRegionButton>
             </div>
           </div>
         )}
 
         <p className="mt-10 text-center text-sm text-charcoal/50">
           Looking for a pack size or quantity that is not listed?{' '}
-          {packSizeHref && (
-            <a
-              href={packSizeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-accent hover:underline"
-            >
-              Message us on WhatsApp
-            </a>
-          )}
+          <WhatsAppRegionButton
+            business={bakery}
+            message={packSizeMessage}
+            className="cursor-pointer font-semibold text-accent hover:underline"
+          >
+            Message us on WhatsApp
+          </WhatsAppRegionButton>
           .
         </p>
       </div>

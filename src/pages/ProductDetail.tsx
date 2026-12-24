@@ -12,8 +12,9 @@ import { ProductCard } from '@/components/product/ProductCard'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { QuantityStepper } from '@/components/ui/QuantityStepper'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
 import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { brands, products, type BreadSizeOption } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
@@ -93,7 +94,7 @@ export default function ProductDetail() {
     })
   }
 
-  const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
+  const askMessage = `Hello ${businessDisplayName(bakery)}, I would like to ask about ${product.name}.`
 
   const handleCheckout = () => {
     if (!size) {
@@ -196,16 +197,13 @@ export default function ProductDetail() {
                   {product.packSize ?? 'Per pack'}
                 </p>
               ) : (
-                askHref && (
-                  <a
-                    href={askHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
-                  >
-                    Ask on WhatsApp
-                  </a>
-                )
+                <WhatsAppRegionButton
+                  business={bakery}
+                  message={askMessage}
+                  className="mt-2 inline-flex min-h-10 cursor-pointer items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
+                >
+                  Ask on WhatsApp
+                </WhatsAppRegionButton>
               )}
             </div>
 

@@ -6,9 +6,11 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from 'lucide-react'
-import { ButtonAnchor } from '@/components/ui/Button'
+import { buttonStyles } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryWaLink } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion'
 
 const steps: { title: string; body: string; icon: LucideIcon }[] = [
@@ -35,7 +37,7 @@ const steps: { title: string; body: string; icon: LucideIcon }[] = [
 ]
 
 export function HowOrdering() {
-  const orderHref = bakeryWaLink('I would like to start an order.')
+  const orderMessage = `Hello ${businessDisplayName(bakery)}, I would like to start an order.`
   return (
     <section className="section-y bg-white">
       <div className="container-x">
@@ -83,18 +85,14 @@ export function HowOrdering() {
         </motion.ol>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {orderHref && (
-            <ButtonAnchor
-              href={orderHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="wine"
-              size="lg"
-            >
-              <MessageCircle className="size-4" aria-hidden />
-              Start an order on WhatsApp
-            </ButtonAnchor>
-          )}
+          <WhatsAppRegionButton
+            business={bakery}
+            message={orderMessage}
+            className={buttonStyles('wine', 'lg')}
+          >
+            <MessageCircle className="size-4" aria-hidden />
+            Start an order on WhatsApp
+          </WhatsAppRegionButton>
         </div>
       </div>
     </section>

@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
-import { bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { viewportOnce } from '@/lib/motion'
 
 export function FinalCTA() {
-  const orderHref = bakeryWaLink('I would like to place an order.')
+  const orderMessage = `Hello ${businessDisplayName(bakery)}, I would like to place an order.`
   return (
     <section className="section-y bg-ivory">
       <div className="container-x">
@@ -40,18 +42,14 @@ export function FinalCTA() {
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              {orderHref && (
-                <ButtonAnchor
-                  href={orderHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="outlineLight"
-                  size="lg"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  Order on WhatsApp
-                </ButtonAnchor>
-              )}
+              <WhatsAppRegionButton
+                business={bakery}
+                message={orderMessage}
+                className={buttonStyles('outlineLight', 'lg')}
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Order on WhatsApp
+              </WhatsAppRegionButton>
             </div>
           </div>
         </motion.div>

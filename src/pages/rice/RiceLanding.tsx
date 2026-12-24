@@ -8,7 +8,8 @@ import {
   BUSINESS_HEADER_H,
   BUSINESS_HEADER_H_NARROW,
 } from '@/components/layout/BusinessLayout'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -16,7 +17,6 @@ import {
   businessDisplayDescription,
   businessDisplayName,
   businessShortDisplayName,
-  waHref,
   type Business,
 } from '@/data/businesses'
 import { riceHeroPhotos } from '@/data/rice-hero-photos'
@@ -56,11 +56,6 @@ export function RiceLanding({ business }: { business: Business }) {
   })
 
   const [lightbox, setLightbox] = useState<{ items: GalleryImage[]; index: number } | null>(null)
-  const whatsappHref = waHref(
-    business,
-    `Hello ${businessShortDisplayName(business)}, I would like to request a quote.`,
-  )
-
   return (
     <>
       <HeroGallery
@@ -85,19 +80,18 @@ export function RiceLanding({ business }: { business: Business }) {
               Request a quote
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            {whatsappHref && (
-              <ButtonAnchor
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlineLight"
-                size="lg"
-                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Chat on WhatsApp
-              </ButtonAnchor>
-            )}
+            <WhatsAppRegionButton
+              business={business}
+              message={`Hello ${businessShortDisplayName(business)}, I would like to request a quote.`}
+              className={buttonStyles(
+                'outlineLight',
+                'lg',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light',
+              )}
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Chat on WhatsApp
+            </WhatsAppRegionButton>
           </div>
         }
         sizes="(min-width: 1180px) 75vw, 100vw"

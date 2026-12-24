@@ -1,6 +1,7 @@
 import { Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import {
   addressLinesFor,
+  branchRegionSlug,
   formatPhone,
   mapDirectionsHrefFor,
   mapEmbedSrcFor,
@@ -155,13 +156,17 @@ export function BusinessContactDetails({
   showMissingNote = false,
   satelliteMap = false,
   tone = 'default',
+  onlyRegionSlug,
 }: {
   business: Business
   showMissingNote?: boolean
   satelliteMap?: boolean
   tone?: 'default' | 'cream'
+  onlyRegionSlug?: string
 }) {
-  const branches = branchesOf(business)
+  const branches = branchesOf(business).filter(
+    (branch) => !onlyRegionSlug || branchRegionSlug(branch) === onlyRegionSlug,
+  )
   const anyPhone = branches.some((branch) => telHrefFor(branch.phone) || waHrefFor(branch.whatsapp))
   const resolvedCardClass =
     tone === 'cream'

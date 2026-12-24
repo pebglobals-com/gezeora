@@ -8,6 +8,7 @@ import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { bakeryHref } from '@/data/bakery'
 import {
+  branchRegionSlug,
   businessDisplayName,
   businessHref,
   businessShortDisplayName,
@@ -41,7 +42,16 @@ export const BAKERY_HEADER_H_NARROW = BUSINESS_HEADER_H_NARROW
 export function BusinessLayout({ business }: { business: Business }) {
   const { pathname } = useLocation()
   const cartCount = useBakeryCartCount()
-  const structured = useMemo(() => businessJsonLd(business), [business])
+  const regionSlug = pathname.startsWith('/contact/')
+    ? pathname.split('/')[2]
+    : undefined
+  const regionBranch = regionSlug
+    ? business.branches.find((branch) => branchRegionSlug(branch) === regionSlug)
+    : undefined
+  const structured = useMemo(
+    () => businessJsonLd(business, regionBranch),
+    [business, regionBranch],
+  )
   useJsonLd(structured)
 
   const isBakery = business.slug === 'big-dad-bakery-warri'

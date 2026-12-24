@@ -5,6 +5,7 @@ import {
   businesses,
   formatPhone,
   type Business,
+  type BusinessBranch,
 } from '@/data/businesses'
 import { group } from '@/data/group'
 import { SITE_ORIGINS, type SiteId } from '@/lib/site'
@@ -17,8 +18,8 @@ export function businessHomeUrl(business: Business): string {
   return `${SITE_ORIGINS[businessSite(business)]}/`
 }
 
-function address(business: Business) {
-  const branch = business.branches[0]
+function address(business: Business, selectedBranch?: BusinessBranch) {
+  const branch = selectedBranch ?? business.branches[0]
   if (!branch?.address) return undefined
   return {
     '@type': 'PostalAddress',
@@ -30,7 +31,7 @@ function address(business: Business) {
   }
 }
 
-function baseBusiness(business: Business) {
+function baseBusiness(business: Business, branch?: BusinessBranch) {
   const phone = formatPhone(business.contact.phone)
   return {
     '@type': business.category === 'Bakery' ? 'Bakery' : 'LocalBusiness',
@@ -39,7 +40,7 @@ function baseBusiness(business: Business) {
     url: businessHomeUrl(business),
     ...(phone ? { telephone: phone.replace(/\s/g, '') } : {}),
     ...(business.contact.email ? { email: business.contact.email } : {}),
-    ...(address(business) ? { address: address(business) } : {}),
+    ...(address(business, branch) ? { address: address(business, branch) } : {}),
     ...(business.contact.hours
       ? {
           openingHoursSpecification: {
@@ -92,9 +93,9 @@ export function organizationJsonLd() {
   }
 }
 
-export function businessJsonLd(business: Business) {
+export function businessJsonLd(business: Business, branch?: BusinessBranch) {
   return {
     '@context': 'https://schema.org',
-    ...baseBusiness(business),
+    ...baseBusiness(business, branch),
   }
 }

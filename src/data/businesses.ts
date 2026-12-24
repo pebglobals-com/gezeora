@@ -197,6 +197,25 @@ export function businessDisplayDescription(business: Business): string {
   return business.description
 }
 
+/** URL slug for a branch's region, derived from its city (e.g. /contact/warri). */
+export function branchRegionSlug(branch: BusinessBranch): string {
+  return branch.city
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+/**
+ * Live contact regions for a business: one entry per branch in its
+ * `branches` list. Adding a branch entry automatically adds its
+ * region card, region page, sitemap entry and structured-data address.
+ */
+export function regionsForBusiness(
+  business: Business,
+): { branch: BusinessBranch; slug: string }[] {
+  return business.branches.map((branch) => ({ branch, slug: branchRegionSlug(branch) }))
+}
+
 export function businessHref(business: Business): string {
   // Live businesses are served from their own subdomain root. On the group
   // site we keep the legacy in-app path; the group router hard-redirects it

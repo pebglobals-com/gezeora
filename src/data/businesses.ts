@@ -168,6 +168,35 @@ export function getBusiness(slug: string | undefined): Business | undefined {
   return businesses.find((business) => business.slug === slug)
 }
 
+/** Region-less display name for the business subdomains (group pages keep `name`). */
+export function businessDisplayName(business: Business): string {
+  return business.name.replace(/ Warri$/, '')
+}
+
+/** Region-less short name for subdomain navigation, breadcrumbs and WhatsApp labels. */
+export function businessShortDisplayName(business: Business): string {
+  return business.shortName.replace(/ Warri$/, '')
+}
+
+export function businessDisplayTagline(business: Business): string {
+  return business.slug === 'big-dad-bakery-warri'
+    ? 'Fresh bread, baked every day.'
+    : business.tagline
+}
+
+export function businessDisplayDescription(business: Business): string {
+  if (business.slug === 'big-dad-bakery-warri') {
+    return business.description.replace('Our Warri bakery produces', 'Our bakery produces')
+  }
+  if (business.slug === 'rice-wholesale-warri') {
+    return business.description.replace(
+      'Rice sales in Warri with',
+      'Rice sales across Nigeria with',
+    )
+  }
+  return business.description
+}
+
 export function businessHref(business: Business): string {
   // Live businesses are served from their own subdomain root. On the group
   // site we keep the legacy in-app path; the group router hard-redirects it

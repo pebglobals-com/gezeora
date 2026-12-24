@@ -1,4 +1,4 @@
-import { getBusiness, waHref, type Business } from '@/data/businesses'
+import { businessDisplayName, getBusiness, waHref, type Business } from '@/data/businesses'
 import { getSite, siteUrl } from '@/lib/site'
 
 export const RICE_SLUG = 'rice-wholesale-warri'
@@ -20,7 +20,7 @@ export function riceHref(business: Business, path = ''): string {
 
 export function riceWaLink(business: Business, message?: string): string | null {
   const text = message && !message.startsWith('Hello')
-    ? `Hello ${business.name},\n\n${message}`
+    ? `Hello ${businessDisplayName(business)},\n\n${message}`
     : message
   return waHref(business, text)
 }

@@ -1,4 +1,11 @@
-import { addressLinesFor, businesses, formatPhone, type Business } from '@/data/businesses'
+import {
+  addressLinesFor,
+  businessDisplayDescription,
+  businessDisplayName,
+  businesses,
+  formatPhone,
+  type Business,
+} from '@/data/businesses'
 import { group } from '@/data/group'
 import { SITE_ORIGINS, type SiteId } from '@/lib/site'
 
@@ -27,8 +34,8 @@ function baseBusiness(business: Business) {
   const phone = formatPhone(business.contact.phone)
   return {
     '@type': business.category === 'Bakery' ? 'Bakery' : 'LocalBusiness',
-    name: business.name,
-    description: business.description,
+    name: businessDisplayName(business),
+    description: businessDisplayDescription(business),
     url: businessHomeUrl(business),
     ...(phone ? { telephone: phone.replace(/\s/g, '') } : {}),
     ...(business.contact.email ? { email: business.contact.email } : {}),

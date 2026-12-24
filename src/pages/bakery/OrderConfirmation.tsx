@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { bakery, bakeryHref, bakeryWaLink, lastBakeryReference } from '@/data/bakery'
+import { businessShortDisplayName } from '@/data/businesses'
 import { formatPhone, telHref } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
@@ -29,7 +30,7 @@ export default function OrderConfirmation() {
         <Breadcrumbs
           omitHome
           items={[
-            { label: bakery.shortName, to: bakeryHref() },
+            { label: businessShortDisplayName(bakery), to: bakeryHref() },
             { label: 'Order confirmation' },
           ]}
         />

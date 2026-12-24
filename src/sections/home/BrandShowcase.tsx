@@ -19,7 +19,7 @@ export function BrandShowcase() {
               Five names. <span className="text-wine">One standard.</span>
             </>
           }
-          description="Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad — a family of breads baked with the same care in Warri."
+          description="Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad — a family of breads baked with the same care across Nigeria."
           action={
             <ButtonLink to={bakeryHref('/shop')} variant="ivory">
               View all products
@@ -45,7 +45,7 @@ export function BrandShowcase() {
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-wine">
               The full range
             </p>
-            <p className="text-xs text-charcoal/55">Breads, baked in Warri</p>
+            <p className="text-xs text-charcoal/55">Baked across Nigeria</p>
           </div>
         </motion.div>
 

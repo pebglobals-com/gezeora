@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <HeroGallery
       photos={bakeryHeroPhotos}
-      eyebrow="Warri, Delta State · Gezeora Bakery"
+      eyebrow="Gezeora Bakery"
       headline={
         <>
           Good bread.
@@ -23,7 +23,7 @@ export function Hero() {
           <span className="text-gold-light">Honest standards.</span>
         </>
       }
-      text="From Big Dad and D-Boss loaves to 12 Hours Rich Tea Bread, Whole Wheat and the Rich Dad range, we bake favourites for homes and retailers across Warri."
+      text="From Big Dad and D-Boss loaves to 12 Hours Rich Tea Bread, Whole Wheat and the Rich Dad range, we bake favourites for homes and retailers across Nigeria."
       actions={
         <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
           <ButtonLink

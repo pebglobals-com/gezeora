@@ -93,7 +93,7 @@ export const brands: Brand[] = [
     id: 'rich-dad',
     name: 'Rich Dad',
     tagline: 'Speciality breads',
-    description: 'Special, coconut, fruit and potato breads baked in Warri.',
+    description: 'Special, coconut, fruit and potato breads baked across Nigeria.',
     image: 'products/rich-dad/rich-dad-bread-package',
     alt: 'Rich Dad Bread sliced loaf in clear packaging with a blue and gold label',
     accent: '#7A3E00',

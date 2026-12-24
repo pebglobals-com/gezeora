@@ -12,6 +12,7 @@ import { ProductThumb } from '@/components/product/ProductThumb'
 import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { businessShortDisplayName } from '@/data/businesses'
 import { products } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
@@ -153,7 +154,7 @@ export default function Cart() {
           <ol className="flex items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>

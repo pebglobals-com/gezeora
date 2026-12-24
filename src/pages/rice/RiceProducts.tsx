@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { SmartImage } from '@/components/ui/SmartImage'
-import type { Business } from '@/data/businesses'
+import { businessShortDisplayName, type Business } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { riceBrands } from '@/data/rice-gallery'
 import { confirmedRiceProducts } from '@/data/rice-products'
@@ -26,8 +26,8 @@ export function RiceProducts({ business }: { business: Business }) {
         omitHomeCrumb
         eyebrow="Our rice range"
         title="Brands we supply."
-        description="The rice brands stocked at our Warri depot. Bag sizes and prices are confirmed on request."
-        crumbs={[{ label: business.shortName, to: riceHref(business) }]}
+        description="The rice brands stocked at our depot. Bag sizes and prices are confirmed on request."
+        crumbs={[{ label: businessShortDisplayName(business), to: riceHref(business) }]}
       />
 
       <section className="section-y bg-white">

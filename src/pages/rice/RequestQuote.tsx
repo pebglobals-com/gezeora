@@ -1,14 +1,14 @@
 import { ArrowRight } from 'lucide-react'
 import { QuoteForm } from '@/components/rice/QuoteForm'
 import { PageHero } from '@/components/ui/PageHero'
-import type { Business } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName, type Business } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useSeo } from '@/hooks/useSeo'
 
 export function RequestQuote({ business }: { business: Business }) {
   useSeo({
     title: `Request a quote · ${business.name}`,
-    description: `Tell ${business.name} what rice you need and receive the current range, quantities and prices.`,
+    description: `Tell ${businessDisplayName(business)} what rice you need and receive the current range, quantities and prices.`,
   })
 
   return (
@@ -20,7 +20,7 @@ export function RequestQuote({ business }: { business: Business }) {
         title="Tell us what you need."
         description="Build your quote basket, choose collection or delivery, and share your contact details. We will reply with the current rice range, quantities and prices."
         crumbs={[
-          { label: business.shortName, to: riceHref(business) },
+          { label: businessShortDisplayName(business), to: riceHref(business) },
           { label: 'Request a quote' },
         ]}
       />

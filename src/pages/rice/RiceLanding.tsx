@@ -12,7 +12,12 @@ import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { waHref, type Business } from '@/data/businesses'
+import {
+  businessDisplayDescription,
+  businessDisplayName,
+  waHref,
+  type Business,
+} from '@/data/businesses'
 import { riceHeroPhotos } from '@/data/rice-hero-photos'
 import type { GalleryImage } from '@/data/gallery'
 import { riceHref } from '@/data/rice'
@@ -45,8 +50,8 @@ const steps = [
 
 export function RiceLanding({ business }: { business: Business }) {
   useSeo({
-    title: `${business.name} — Rice wholesale in Warri`,
-    description: `Rice wholesale enquiries in Warri. Request the current range, quantities and prices from ${business.name}.`,
+    title: `${businessDisplayName(business)} — Rice wholesale across Nigeria`,
+    description: `Rice wholesale enquiries across Nigeria. Request the current range, quantities and prices from ${businessDisplayName(business)}.`,
   })
 
   const [lightbox, setLightbox] = useState<{ items: GalleryImage[]; index: number } | null>(null)
@@ -59,7 +64,7 @@ export function RiceLanding({ business }: { business: Business }) {
     <>
       <HeroGallery
         photos={riceHeroPhotos}
-        eyebrow="Rice wholesale · Warri"
+        eyebrow="Rice wholesale"
         headline={
           <>
             Rice wholesale,
@@ -67,7 +72,7 @@ export function RiceLanding({ business }: { business: Business }) {
             <span className="text-gold-light">handled with care.</span>
           </>
         }
-        text={business.description}
+        text={businessDisplayDescription(business)}
         actions={
           <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
             <ButtonLink
@@ -124,7 +129,7 @@ export function RiceLanding({ business }: { business: Business }) {
       <section className="bg-cream py-14 sm:py-20">
         <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ['Warri based', 'Serving customers in Warri'],
+            ['Nationwide service', 'Serving customers across Nigeria'],
             ['Quote first', 'Range and prices confirmed with you'],
             ['Respect and Quality', 'The culture behind our work'],
           ].map(([title, body]) => (
@@ -212,7 +217,7 @@ export function RiceLanding({ business }: { business: Business }) {
           <SectionHeading tone="heritage"
             eyebrow="Our warehouse"
             title="Inside the rice depot."
-            description="A look at the rice stacks held at our Warri depot, from single-brand stock to mixed warehouse aisles."
+            description="A look at the rice stacks held at our depot, from single-brand stock to mixed warehouse aisles."
           />
           <div className="mt-10">
             <CircularGallery
@@ -267,7 +272,7 @@ export function RiceLanding({ business }: { business: Business }) {
           <div>
             <p className="eyebrow-gold-light">Get in touch</p>
             <h2 className="mt-4 max-w-2xl text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
-              Need a quote for rice in Warri?
+              Need a quote for rice?
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-white/60">
               Use the quote form to tell us what you need, or see this business&apos;s contact page

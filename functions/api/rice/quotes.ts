@@ -70,7 +70,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   const businessSlug = validText(body.business, 80)
   if (businessSlug !== null && businessSlug !== RICE_BUSINESS_SLUG) {
-    return fail('This endpoint only accepts Rice Depot Warri quote requests.')
+    return fail('This endpoint only accepts Rice Depot quote requests.')
   }
 
   const customerName = validText(body.contactName ?? body.customerName, 120)

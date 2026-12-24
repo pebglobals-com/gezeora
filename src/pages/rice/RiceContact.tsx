@@ -3,14 +3,14 @@ import { BusinessContactDetails } from '@/components/business/BusinessContactDet
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
-import type { Business } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName, type Business } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useSeo } from '@/hooks/useSeo'
 
 export function RiceContact({ business }: { business: Business }) {
   useSeo({
     title: `Contact · ${business.name}`,
-    description: `Find contact details for ${business.name} or send a wholesale rice enquiry.`,
+    description: `Find contact details for ${businessDisplayName(business)} or send a wholesale rice enquiry.`,
   })
 
   return (
@@ -22,7 +22,7 @@ export function RiceContact({ business }: { business: Business }) {
         title="Talk to us about wholesale rice."
         description="Use this business's own contact details where available, or send a message below."
         crumbs={[
-          { label: business.shortName, to: riceHref(business) },
+          { label: businessShortDisplayName(business), to: riceHref(business) },
           { label: 'Contact' },
         ]}
       />
@@ -45,7 +45,7 @@ export function RiceContact({ business }: { business: Business }) {
             <h2 className="font-display text-2xl font-semibold tracking-tight text-charcoal">
               Send an enquiry
             </h2>
-            <p className="mt-2 text-sm text-charcoal/55">This form records {business.name}.</p>
+            <p className="mt-2 text-sm text-charcoal/55">This form records {businessDisplayName(business)}.</p>
             <div className="mt-5">
               <EnquiryForm businessSlug={business.slug} tone="heritage" />
             </div>

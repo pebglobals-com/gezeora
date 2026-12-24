@@ -8,7 +8,9 @@ import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { bakeryHref } from '@/data/bakery'
 import {
+  businessDisplayName,
   businessHref,
+  businessShortDisplayName,
   waHref,
   type Business,
 } from '@/data/businesses'
@@ -106,7 +108,7 @@ export function BusinessLayout({ business }: { business: Business }) {
                 isMaster ? 'text-ivory/70' : 'text-white/55',
               )}
             >
-              {business.category} · {business.city ?? 'Gezeora Group'}
+              {isMaster ? business.category : `${business.category} · ${business.city ?? 'Gezeora Group'}`}
             </span>
           </div>
           <a
@@ -137,11 +139,11 @@ export function BusinessLayout({ business }: { business: Business }) {
                 isMaster ? 'text-wine-900' : 'text-ink',
               )}
             >
-              {business.name}
+              {businessDisplayName(business)}
             </Link>
           </div>
 
-          <nav aria-label={`${business.shortName} navigation`} className="hidden items-center gap-1 xl:flex">
+          <nav aria-label={`${businessShortDisplayName(business)} navigation`} className="hidden items-center gap-1 xl:flex">
             {links.map((link) => (
               <Link
                 key={link.to}

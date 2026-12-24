@@ -39,7 +39,7 @@ export function VideoAd() {
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
               A 30-second look at the Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad favourites we
-              bake in Warri.
+              baked across Nigeria.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink to={bakeryHref('/shop')} variant="ivory" size="lg">

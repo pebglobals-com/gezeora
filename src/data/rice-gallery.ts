@@ -1,7 +1,7 @@
 import type { GalleryImage } from '@/data/gallery'
 
 function brandAlt(name: string) {
-  return `${name} rice bag stocked at the Gezeora Commercial Enterprise Rice Depot in Warri`
+  return `${name} rice bag stocked at the Gezeora Commercial Enterprise Rice Depot`
 }
 
 export const riceBrands: GalleryImage[] = [
@@ -95,22 +95,22 @@ export const riceBrands: GalleryImage[] = [
 export const riceWarehouse: GalleryImage[] = [
   {
     image: 'rice-depot-warri/warehouse/warehouse-maya-stockpile',
-    alt: 'Maya parboiled rice bags stacked in the Gezeora rice depot warehouse in Warri',
+    alt: 'Maya parboiled rice bags stacked in the Gezeora rice depot warehouse',
     caption: 'Maya rice stockpile',
   },
   {
     image: 'rice-depot-warri/warehouse/warehouse-organized-stacks',
-    alt: 'Stacks of Savannah Premium and Maya parboiled rice bags in the Gezeora rice depot warehouse in Warri',
+    alt: 'Stacks of Savannah Premium and Maya parboiled rice bags in the Gezeora rice depot warehouse',
     caption: 'Savannah Premium and Maya stacks',
   },
   {
     image: 'rice-depot-warri/warehouse/warehouse-four-panels',
-    alt: 'Four views of Golden Harvest, Amarava and FaL Gold rice bag stacks in the Gezeora rice depot warehouse in Warri',
+    alt: 'Four views of Golden Harvest, Amarava and FaL Gold rice bag stacks in the Gezeora rice depot warehouse',
     caption: 'Four warehouse views',
   },
   {
     image: 'rice-depot-warri/warehouse/warehouse-towering-aisle',
-    alt: 'Towering stacks of Pride of Africa and KWIK rice bags in the Gezeora rice depot warehouse in Warri',
+    alt: 'Towering stacks of Pride of Africa and KWIK rice bags in the Gezeora rice depot warehouse',
     caption: 'Pride of Africa and KWIK aisle',
   },
 ]

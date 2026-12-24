@@ -3,6 +3,7 @@ import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { formatPhone } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 
@@ -12,7 +13,7 @@ export default function BakeryContact() {
 
   useSeo({
     title: `Contact · ${bakery.name}`,
-    description: `Visit or contact ${bakery.name} in Warri.${phone ? ` Phone and WhatsApp ${phone}.` : ''}${bakery.contact.hours ? ` Hours: ${bakery.contact.hours}.` : ''}`,
+    description: `Visit or contact ${businessDisplayName(bakery)}.${phone ? ` Phone and WhatsApp ${phone}.` : ''}${bakery.contact.hours ? ` Hours: ${bakery.contact.hours}.` : ''}`,
   })
 
   return (
@@ -24,7 +25,7 @@ export default function BakeryContact() {
         title="Come and see us in Warri."
         description="Find this business's own address, phone, WhatsApp and hours below."
         crumbs={[
-          { label: bakery.shortName, to: bakeryHref() },
+          { label: businessShortDisplayName(bakery), to: bakeryHref() },
           { label: 'Contact' },
         ]}
       />

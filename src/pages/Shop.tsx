@@ -5,6 +5,7 @@ import { ProductCard } from '@/components/product/ProductCard'
 import { Button } from '@/components/ui/Button'
 import { brands, products, type Category } from '@/data/products'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { cn } from '@/lib/utils'
 
@@ -52,7 +53,7 @@ function FilterPill({
 export default function Shop() {
   useSeo({
     title: `Shop · ${bakery.name}`,
-    description: `Browse breads from ${bakery.name} in Warri. Choose your size, add items to your enquiry list and confirm pricing on WhatsApp.`,
+    description: `Browse breads from ${businessDisplayName(bakery)}. Choose your size, add items to your enquiry list and confirm pricing on WhatsApp.`,
   })
   const missingProductHref = bakeryWaLink(
     'I am looking for a product that is not listed on your website.',
@@ -125,7 +126,7 @@ export default function Shop() {
           <ol className="flex items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -139,7 +140,7 @@ export default function Shop() {
           <div className="max-w-2xl">
             <p className="eyebrow-gold">Our range</p>
             <h1 className="mt-3 text-[clamp(2.1rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-charcoal">
-              Breads baked in Warri.
+              Breads baked across Nigeria.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-charcoal/60">
               Browse the full {bakery.name} range. Choose a size, add what you need, then

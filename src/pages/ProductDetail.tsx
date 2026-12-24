@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { brands, products, type BreadSizeOption } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { priceLabel } from '@/lib/format'
@@ -28,7 +29,7 @@ export default function ProductDetail() {
   useSeo({
     title: product ? `${product.name} · ${bakery.name}` : `Product not found · ${bakery.name}`,
     description: product
-      ? `${product.name} from ${bakery.name} in Warri. Choose a size and confirm pricing on WhatsApp.`
+      ? `${product.name} from ${businessDisplayName(bakery)}. Choose a size and confirm pricing on WhatsApp.`
       : `Product not found at ${bakery.name}.`,
   })
 
@@ -105,7 +106,7 @@ export default function ProductDetail() {
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -288,7 +289,7 @@ export default function ProductDetail() {
             <ul className="mt-7 space-y-3 border-t border-charcoal/10 pt-6 text-sm text-charcoal/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                Pick up at our bakery in Warri
+                Pick up at our bakery
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
@@ -306,7 +307,7 @@ export default function ProductDetail() {
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow-gold">More from {bakery.shortName}</p>
+                <p className="eyebrow-gold">More from {businessShortDisplayName(bakery)}</p>
                 <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-charcoal">
                   You may also like
                 </h2>

@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
 import { fadeUp, viewportOnce } from '@/lib/motion'
 
 const stats = [
@@ -27,7 +28,7 @@ export function AboutTeaser() {
             <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-lifted">
               <SmartImage
                 imageKey="production/stainless-steel-rotary-oven"
-                alt="Stainless steel rotary oven inside the bakery in Warri"
+                alt="Stainless steel rotary oven inside the bakery"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
@@ -50,7 +51,7 @@ export function AboutTeaser() {
               eyebrow="About Gezeora"
               title={
                 <>
-                  A Warri bakery built on{' '}
+                  A bakery built on{' '}
                   <span className="text-wine">respect and quality.</span>
                 </>
               }
@@ -63,8 +64,8 @@ export function AboutTeaser() {
               className="mt-5 space-y-4 text-base leading-relaxed text-charcoal/60"
             >
               <p>
-                {bakery.name} is part of Gezeora Commercial Enterprises Nigeria, a food
-                producer based in Warri, Delta State. We bake bread under five brands —
+                {businessDisplayName(bakery)} is part of Gezeora Commercial Enterprises Nigeria, a food
+                producer based in Nigeria. We bake bread under five brands —
                 Big Dad, D-Boss, Gezeora, 12 Hours and Rich Dad.
               </p>
               <p>

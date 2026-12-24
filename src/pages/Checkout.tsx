@@ -14,6 +14,7 @@ import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { bakery, bakeryHref, bakeryWaLink, nextBakeryReference } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { products } from '@/data/products'
 import type { OrderRegion } from '@/data/regions'
 import { useSeo } from '@/hooks/useSeo'
@@ -207,7 +208,7 @@ export default function Checkout() {
         : `Delivery to: ${form.address.trim()}`
 
     const message = [
-      `Hello ${bakery.name}, I would like to place an order.`,
+      `Hello ${businessDisplayName(bakery)}, I would like to place an order.`,
       `Reference: ${reference}`,
       '',
       `Name: ${form.name.trim()}`,
@@ -260,7 +261,7 @@ export default function Checkout() {
           <ol className="flex items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>

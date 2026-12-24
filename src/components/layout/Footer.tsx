@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import {
   addressLines,
+  businessDisplayName,
+  businessDisplayTagline,
   businessFromPath,
   businesses,
   formatPhone,
@@ -36,6 +38,7 @@ export function Footer() {
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
   const lines = business ? addressLines(business) : []
+  const isBusinessHome = Boolean(business) && pathname === '/'
 
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -63,10 +66,27 @@ export function Footer() {
                   You are viewing
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-white">
-                  {business.name}
+                  {site === 'group' ? business.name : businessDisplayName(business)}
                 </h2>
-                <p className="mt-1 text-sm text-white/55">{business.tagline}</p>
+                <p className="mt-1 text-sm text-white/55">
+                  {site === 'group' ? business.tagline : businessDisplayTagline(business)}
+                </p>
               </div>
+              {isBusinessHome ? (
+                <div className="max-w-sm">
+                  <p className="text-sm leading-relaxed text-white/70">
+                    You can find our address, phone, opening hours and email on our contact
+                    page.
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-wine-900 transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-wine-900"
+                  >
+                    Contact us
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              ) : (
               <div className="grid gap-2 text-sm text-white/70">
                 {business.city && (
                   <p className="flex items-center gap-2">
@@ -113,7 +133,7 @@ export function Footer() {
                   </p>
                 )}
               </div>
-            </div>
+              )}            </div>
           </div>
         )}
 

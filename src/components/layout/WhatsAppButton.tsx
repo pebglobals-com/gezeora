@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { bakery } from '@/data/bakery'
-import { businessFromPath, waHref } from '@/data/businesses'
+import { businessFromPath, businessShortDisplayName, waHref } from '@/data/businesses'
 import { riceBusiness } from '@/data/rice'
 import { getSite } from '@/lib/site'
 
@@ -12,7 +12,7 @@ export function WhatsAppButton() {
     (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
   const href = business ? waHref(business) : null
   if (!business || !href) return null
-  const label = `Chat with ${business.shortName} on WhatsApp`
+  const label = `Chat with ${site === 'group' ? business.shortName : businessShortDisplayName(business)} on WhatsApp`
 
   return (
     <a

@@ -21,15 +21,15 @@ export const SITE_META: Record<SiteId, SiteMeta> = {
     ogImage: '/images/og/gezeora-home.jpg',
   },
   bakery: {
-    title: 'Gezeora Commercial Enterprise Bakery Warri — Fresh bread in Warri',
+    title: 'Gezeora Commercial Enterprise Bakery — Fresh bread baked every day',
     description:
-      'Big Dad, D-Boss, Gezeora Whole Wheat, 12 Hours Rich Tea Bread and Rich Dad breads from Gezeora Commercial Enterprise Bakery Warri. Choose your size and order on WhatsApp.',
+      'Big Dad, D-Boss, Gezeora Whole Wheat, 12 Hours Rich Tea Bread and Rich Dad breads from Gezeora Commercial Enterprise Bakery. Choose your size and order on WhatsApp.',
     ogImage: '/images/og/gezeora-home.jpg',
   },
   rice: {
-    title: 'Gezeora Commercial Enterprise Rice Sales Depot Warri — Rice wholesale in Warri',
+    title: 'Gezeora Commercial Enterprise Rice Sales Depot — Rice wholesale across Nigeria',
     description:
-      'Rice wholesale enquiries in Warri. Request the current range, quantities and prices from Gezeora Commercial Enterprise Rice Sales Depot Warri.',
+      'Rice wholesale enquiries across Nigeria. Request the current range, quantities and prices from Gezeora Commercial Enterprise Rice Sales Depot.',
     ogImage: '/images/og/gezeora-home.jpg',
   },
 }

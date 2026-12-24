@@ -32,22 +32,22 @@ function photo(key: string, alt: string, focalPoint: string): HeroGalleryPhoto {
 export const riceHeroPhotos: HeroGalleryPhoto[] = [
   photo(
     'rice-depot-warri/warehouse/warehouse-towering-aisle',
-    'Towering stacks of Pride of Africa and KWIK rice bags lining an aisle in the Gezeora rice depot warehouse in Warri',
+    'Towering stacks of Pride of Africa and KWIK rice bags lining an aisle in the Gezeora rice depot warehouse',
     '50% 50%',
   ),
   photo(
     'rice-depot-warri/warehouse/warehouse-maya-stockpile',
-    'Wall of green and yellow Mango parboiled rice bags stacked floor to ceiling in the Gezeora rice depot warehouse in Warri',
+    'Wall of green and yellow Mango parboiled rice bags stacked floor to ceiling in the Gezeora rice depot warehouse',
     '50% 50%',
   ),
   photo(
     'rice-depot-warri/warehouse/warehouse-organized-stacks',
-    'Stacks of Savannah Premium blue and white rice bags beside green and yellow Mango bags in the Gezeora rice depot warehouse in Warri',
+    'Stacks of Savannah Premium blue and white rice bags beside green and yellow Mango bags in the Gezeora rice depot warehouse',
     '50% 50%',
   ),
   photo(
     'rice-depot-warri/warehouse/warehouse-four-panels',
-    'Four-panel view of Savannah Premium, Golden Harvest, Mango and FaL Gold rice bag stacks in the Gezeora rice depot warehouse in Warri',
+    'Four-panel view of Savannah Premium, Golden Harvest, Mango and FaL Gold rice bag stacks in the Gezeora rice depot warehouse',
     '50% 50%',
   ),
 ]

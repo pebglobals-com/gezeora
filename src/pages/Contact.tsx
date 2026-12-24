@@ -1,33 +1,17 @@
-import { useState } from 'react'
 import { BusinessContactCard } from '@/components/business/BusinessContactCard'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { PageHero } from '@/components/ui/PageHero'
 import { ButtonAnchor } from '@/components/ui/Button'
-import { businesses, type BusinessCity } from '@/data/businesses'
+import { businesses } from '@/data/businesses'
 import { group } from '@/data/group'
 import { siteUrl } from '@/lib/site'
 import { useSeo } from '@/hooks/useSeo'
 
-type Filter = 'All' | BusinessCity
-const filters: Filter[] = ['All', 'Warri']
-
-function groupTitle(filter: Filter) {
-  if (filter === 'All') return 'All businesses'
-  return `${filter} businesses`
-}
-
 export default function Contact() {
-  const [filter, setFilter] = useState<Filter>('All')
-
   useSeo({
     title: `Contact us · ${group.name}`,
     description: `Find contact details for each ${group.name} business across Nigeria, or send a general enquiry.`,
   })
-
-  const visible = filter === 'All'
-    ? businesses.filter((business) => business.city)
-    : businesses.filter((business) => business.city === filter)
-  const unlocated = filter === 'All' ? businesses.filter((business) => !business.city) : []
 
   return (
     <>
@@ -40,60 +24,14 @@ export default function Contact() {
 
       <section className="section-y bg-white">
         <div className="container-x">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
-              Business directory
-            </h2>
-            <div
-              role="group"
-              aria-label="Filter businesses by city"
-              className="inline-flex flex-wrap gap-2 rounded-full bg-mist p-1"
-            >
-              {filters.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setFilter(option)}
-                  aria-pressed={filter === option}
-                  className={`min-h-10 rounded-full px-4 text-sm font-semibold transition-colors ${
-                    filter === option
-                      ? 'bg-white text-ink shadow-soft'
-                      : 'text-ink/55 hover:text-ink'
-                  }`}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
+          <h2 className="text-center font-display text-2xl font-semibold tracking-tight text-ink">
+            Business directory
+          </h2>
+          <div className="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-2">
+            {businesses.map((business) => (
+              <BusinessContactCard key={business.slug} business={business} />
+            ))}
           </div>
-
-          <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-ink/45">
-            {groupTitle(filter)}
-          </h3>
-          {visible.length > 0 ? (
-            <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {visible.map((business, index) => (
-                <BusinessContactCard key={business.slug} business={business} index={index} />
-              ))}
-            </div>
-          ) : (
-            <p className="mt-4 rounded-2xl border border-dashed border-ink/15 bg-mist/40 p-8 text-center text-sm text-ink/60">
-              No businesses are listed for this city yet.
-            </p>
-          )}
-
-          {unlocated.length > 0 && (
-            <div className="mt-12">
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink/45">
-                Location to be announced
-              </h3>
-              <div className="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {unlocated.map((business, index) => (
-                  <BusinessContactCard key={business.slug} business={business} index={index} />
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 

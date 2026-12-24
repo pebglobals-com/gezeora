@@ -1,13 +1,15 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { RatingStars } from '@/components/ui/RatingStars'
-import { bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
 import { site } from '@/data/site'
 import { viewportOnce } from '@/lib/motion'
 
 export function RatingBlock() {
-  const wa = bakeryWaLink('I would like to share feedback about my order.')
+  const waMessage = `Hello ${businessDisplayName(bakery)}, I would like to share feedback about my order.`
   return (
     <section className="section-y bg-ivory">
       <div className="container-x">
@@ -55,17 +57,14 @@ export function RatingBlock() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              {wa && (
-                <ButtonAnchor
-                  href={wa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="wine"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  Share your feedback
-                </ButtonAnchor>
-              )}
+              <WhatsAppRegionButton
+                business={bakery}
+                message={waMessage}
+                className={buttonStyles('wine', 'md')}
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Share your feedback
+              </WhatsAppRegionButton>
               <ButtonLink to={bakeryHref('/contact')} variant="ivory">
                 Visit the bakery
                 <ArrowRight className="size-4" aria-hidden />

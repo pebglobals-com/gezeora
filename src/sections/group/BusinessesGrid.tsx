@@ -10,7 +10,7 @@ function businessSite(business: Business): SiteId {
 
 function displayTitle(business: Business): string {
   return business.slug === 'big-dad-bakery-warri'
-    ? 'Gezeora Commercial Enterprise (Bakery And Confectionaries)'
+    ? 'Gezeora Commercial Enterprise (Bakery And Confectioneries)'
     : 'Gezeora Commercial Enterprise (Rice Depot)'
 }
 

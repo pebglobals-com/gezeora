@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { SmartImage } from '@/components/ui/SmartImage'
-import type { Business } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName, type Business } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { riceBrands } from '@/data/rice-gallery'
 import { confirmedRiceProducts } from '@/data/rice-products'
@@ -12,8 +12,8 @@ import { useRiceQuoteStore } from '@/store/quote'
 
 export function RiceProducts({ business }: { business: Business }) {
   useSeo({
-    title: `Our rice range · ${business.name}`,
-    description: `Rice brands stocked at ${business.name}, with confirmed products listed when available. Request the current range and prices.`,
+    title: `Our rice range · ${businessDisplayName(business)}`,
+    description: `Rice brands stocked at ${businessDisplayName(business)}, with confirmed products listed when available. Request the current range and prices.`,
   })
 
   const add = useRiceQuoteStore((state) => state.add)
@@ -26,8 +26,8 @@ export function RiceProducts({ business }: { business: Business }) {
         omitHomeCrumb
         eyebrow="Our rice range"
         title="Brands we supply."
-        description="The rice brands stocked at our Warri depot. Bag sizes and prices are confirmed on request."
-        crumbs={[{ label: business.shortName, to: riceHref(business) }]}
+        description="The rice brands stocked at our depot. Bag sizes and prices are confirmed on request."
+        crumbs={[{ label: businessShortDisplayName(business), to: riceHref(business) }]}
       />
 
       <section className="section-y bg-white">
@@ -52,12 +52,12 @@ export function RiceProducts({ business }: { business: Business }) {
                   </h2>
                   <p className="mt-1 text-sm text-charcoal/55">Price on request</p>
                   <ButtonLink
-                    to={riceHref(business, '/request-quote')}
+                    to={riceHref(business, '/order')}
                     variant="wine"
                     size="sm"
                     className="mt-4 w-full"
                   >
-                    Request a quote
+                    Place Your Order
                     <ArrowRight className="size-4" aria-hidden />
                   </ButtonLink>
                 </div>
@@ -77,8 +77,8 @@ export function RiceProducts({ business }: { business: Business }) {
                 Bag sizes, rice types and prices are confirmed on request. Send us your
                 requirements and our team will reply with the current range and pricing.
               </p>
-              <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" size="lg" className="mt-8">
-                Request a quote
+              <ButtonLink to={riceHref(business, '/order')} variant="wine" size="lg" className="mt-8">
+                Place Your Order
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
@@ -121,10 +121,10 @@ export function RiceProducts({ business }: { business: Business }) {
                     {lines.length} product{lines.length === 1 ? '' : 's'} in your quote basket.
                   </p>
                   <Link
-                    to={riceHref(business, '/request-quote')}
+                    to={riceHref(business, '/cart')}
                     className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white"
                   >
-                    Continue to quote
+                    View cart
                     <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </div>

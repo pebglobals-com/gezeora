@@ -8,11 +8,17 @@ import {
   BUSINESS_HEADER_H,
   BUSINESS_HEADER_H_NARROW,
 } from '@/components/layout/BusinessLayout'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { waHref, type Business } from '@/data/businesses'
+import {
+  businessDisplayDescription,
+  businessDisplayName,
+  businessShortDisplayName,
+  type Business,
+} from '@/data/businesses'
 import { riceHeroPhotos } from '@/data/rice-hero-photos'
 import type { GalleryImage } from '@/data/gallery'
 import { riceHref } from '@/data/rice'
@@ -45,21 +51,16 @@ const steps = [
 
 export function RiceLanding({ business }: { business: Business }) {
   useSeo({
-    title: `${business.name} — Rice wholesale in Warri`,
-    description: `Rice wholesale enquiries in Warri. Request the current range, quantities and prices from ${business.name}.`,
+    title: `${businessDisplayName(business)} — Rice wholesale across Nigeria`,
+    description: `Rice wholesale enquiries across Nigeria. Request the current range, quantities and prices from ${businessDisplayName(business)}.`,
   })
 
   const [lightbox, setLightbox] = useState<{ items: GalleryImage[]; index: number } | null>(null)
-  const whatsappHref = waHref(
-    business,
-    `Hello ${business.shortName}, I would like to request a quote.`,
-  )
-
   return (
     <>
       <HeroGallery
         photos={riceHeroPhotos}
-        eyebrow="Rice wholesale · Warri"
+        eyebrow="Rice wholesale"
         headline={
           <>
             Rice wholesale,
@@ -67,31 +68,30 @@ export function RiceLanding({ business }: { business: Business }) {
             <span className="text-gold-light">handled with care.</span>
           </>
         }
-        text={business.description}
+        text={businessDisplayDescription(business)}
         actions={
           <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
             <ButtonLink
-              to={riceHref(business, '/request-quote')}
+              to={riceHref(business, '/order')}
               variant="ivory"
               size="lg"
               className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
             >
-              Request a quote
+              Place Your Order
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            {whatsappHref && (
-              <ButtonAnchor
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outlineLight"
-                size="lg"
-                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Chat on WhatsApp
-              </ButtonAnchor>
-            )}
+            <WhatsAppRegionButton
+              business={business}
+              message={`Hello ${businessShortDisplayName(business)}, I would like to place an order.`}
+              className={buttonStyles(
+                'outlineLight',
+                'lg',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light',
+              )}
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Chat on WhatsApp
+            </WhatsAppRegionButton>
           </div>
         }
         sizes="(min-width: 1180px) 75vw, 100vw"
@@ -124,7 +124,7 @@ export function RiceLanding({ business }: { business: Business }) {
       <section className="bg-cream py-14 sm:py-20">
         <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            ['Warri based', 'Serving customers in Warri'],
+            ['Nationwide service', 'Serving customers across Nigeria'],
             ['Quote first', 'Range and prices confirmed with you'],
             ['Respect and Quality', 'The culture behind our work'],
           ].map(([title, body]) => (
@@ -180,8 +180,8 @@ export function RiceLanding({ business }: { business: Business }) {
                   Product details are published here once they are confirmed. Until then, our team
                   can send you the current range, pack sizes and prices directly.
                 </p>
-                  <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" className="mt-6">
-                  Request the current range
+                  <ButtonLink to={riceHref(business, '/order')} variant="wine" className="mt-6">
+                  Place Your Order
                   <ArrowRight className="size-4" aria-hidden />
                 </ButtonLink>
               </div>
@@ -212,7 +212,7 @@ export function RiceLanding({ business }: { business: Business }) {
           <SectionHeading tone="heritage"
             eyebrow="Our warehouse"
             title="Inside the rice depot."
-            description="A look at the rice stacks held at our Warri depot, from single-brand stock to mixed warehouse aisles."
+            description="A look at the rice stacks held at our depot, from single-brand stock to mixed warehouse aisles."
           />
           <div className="mt-10">
             <CircularGallery
@@ -254,7 +254,7 @@ export function RiceLanding({ business }: { business: Business }) {
             })}
           </div>
           <div className="mt-10 text-center">
-            <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" size="lg">
+            <ButtonLink to={riceHref(business, '/order')} variant="wine" size="lg">
               Start an enquiry
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -267,7 +267,7 @@ export function RiceLanding({ business }: { business: Business }) {
           <div>
             <p className="eyebrow-gold-light">Get in touch</p>
             <h2 className="mt-4 max-w-2xl text-[clamp(2rem,3.8vw,3rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
-              Need a quote for rice in Warri?
+              Need a quote for rice?
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-white/60">
               Use the quote form to tell us what you need, or see this business&apos;s contact page
@@ -275,8 +275,8 @@ export function RiceLanding({ business }: { business: Business }) {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to={riceHref(business, '/request-quote')} variant="ivory" size="lg">
-              Request a quote
+            <ButtonLink to={riceHref(business, '/order')} variant="ivory" size="lg">
+              Place Your Order
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
             <ButtonLink to={riceHref(business, '/contact')} variant="outlineLight" size="lg">

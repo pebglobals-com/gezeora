@@ -17,8 +17,6 @@ interface CartState {
   clear: () => void
 }
 
-const MAX_QUANTITY = 99
-
 function matches(line: CartLine, productId: string, size?: BreadSizeOption) {
   return line.productId === productId && line.size?.id === size?.id
 }
@@ -35,7 +33,7 @@ function createBakeryCartStore() {
               return {
                 lines: state.lines.map((line) =>
                   matches(line, productId, size)
-                    ? { ...line, quantity: Math.min(MAX_QUANTITY, line.quantity + quantity) }
+                    ? { ...line, quantity: line.quantity + quantity }
                     : line,
                 ),
               }
@@ -45,7 +43,7 @@ function createBakeryCartStore() {
                 ...state.lines,
                 {
                   productId,
-                  quantity: Math.min(MAX_QUANTITY, Math.max(1, quantity)),
+                  quantity: Math.max(1, quantity),
                   ...(size ? { size } : {}),
                 },
               ],
@@ -62,7 +60,7 @@ function createBakeryCartStore() {
                 ? state.lines.filter((line) => !matches(line, productId, size))
                 : state.lines.map((line) =>
                     matches(line, productId, size)
-                      ? { ...line, quantity: Math.min(MAX_QUANTITY, quantity) }
+                      ? { ...line, quantity }
                       : line,
                   ),
           })),

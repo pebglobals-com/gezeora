@@ -9,16 +9,17 @@ interface RegionDialogProps {
   open: boolean
   onClose: () => void
   onConfirm: (region: OrderRegion) => void
+  initialSelectedId?: string | null
 }
 
-export function RegionDialog({ open, onClose, onConfirm }: RegionDialogProps) {
+export function RegionDialog({ open, onClose, onConfirm, initialSelectedId }: RegionDialogProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   useFocusTrap(open, panelRef, onClose)
 
   useEffect(() => {
-    if (open) setSelectedId(null)
-  }, [open])
+    if (open) setSelectedId(initialSelectedId ?? null)
+  }, [open, initialSelectedId])
 
   const selected = ORDER_REGIONS.find((region) => region.id === selectedId) ?? null
 

@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, MessageCircle, Phone } from 'lucide-react'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
-import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { formatPhone, telHref } from '@/data/businesses'
+import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { viewportOnce } from '@/lib/motion'
 
 export function FinalCTA() {
-  const orderHref = bakeryWaLink('I would like to place an order.')
-  const phoneHref = telHref(bakery)
-  const phone = formatPhone(bakery.contact.phone)
+  const orderMessage = `Hello ${businessDisplayName(bakery)}, I would like to place an order.`
   return (
     <section className="section-y bg-ivory">
       <div className="container-x">
@@ -30,7 +29,7 @@ export function FinalCTA() {
           />
 
           <div className="relative mx-auto max-w-2xl">
-            <p className="eyebrow-gold-light">Fresh from Warri</p>
+            <p className="eyebrow-gold-light">Fresh bread, baked every day</p>
             <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
               Fresh bread is a message away.
             </h2>
@@ -43,28 +42,15 @@ export function FinalCTA() {
                 Browse products
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
-              {orderHref && (
-                <ButtonAnchor
-                  href={orderHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="outlineLight"
-                  size="lg"
-                >
-                  <MessageCircle className="size-4" aria-hidden />
-                  Order on WhatsApp
-                </ButtonAnchor>
-              )}
-            </div>
-            {phoneHref && phone && (
-              <a
-                href={phoneHref}
-                className="mt-6 inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+              <WhatsAppRegionButton
+                business={bakery}
+                message={orderMessage}
+                className={buttonStyles('outlineLight', 'lg')}
               >
-                <Phone className="size-4" aria-hidden />
-                {phone}
-              </a>
-            )}
+                <MessageCircle className="size-4" aria-hidden />
+                Order on WhatsApp
+              </WhatsAppRegionButton>
+            </div>
           </div>
         </motion.div>
       </div>

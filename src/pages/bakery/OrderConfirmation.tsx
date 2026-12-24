@@ -1,23 +1,25 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, MessageCircle, Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
-import { bakery, bakeryHref, bakeryWaLink, lastBakeryReference } from '@/data/bakery'
+import { bakery, bakeryHref, lastBakeryReference } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { formatPhone, telHref } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
 
 export default function OrderConfirmation() {
   useSeo({
-    title: `Order reference · ${bakery.name}`,
-    description: `Your ${bakery.name} order reference and next steps.`,
+    title: `Order reference · ${businessDisplayName(bakery)}`,
+    description: `Your ${businessDisplayName(bakery)} order reference and next steps.`,
   })
 
   const location = useLocation()
   const state = location.state as { reference?: string; paid?: boolean; card?: boolean } | null
   const reference = state?.reference ?? lastBakeryReference()
-  const wa = bakeryWaLink('I am sending my order now.')
+  const waMessage = `Hello ${businessDisplayName(bakery)}, I am sending my order now.`
   const phoneHref = telHref(bakery)
   const phone = formatPhone(bakery.contact.phone)
   const paid = state?.paid === true
@@ -29,7 +31,7 @@ export default function OrderConfirmation() {
         <Breadcrumbs
           omitHome
           items={[
-            { label: bakery.shortName, to: bakeryHref() },
+            { label: businessShortDisplayName(bakery), to: bakeryHref() },
             { label: 'Order confirmation' },
           ]}
         />
@@ -75,18 +77,14 @@ export default function OrderConfirmation() {
           )}
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            {wa && (
-              <ButtonAnchor
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="wine"
-                size="lg"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-                Open WhatsApp
-              </ButtonAnchor>
-            )}
+            <WhatsAppRegionButton
+              business={bakery}
+              message={waMessage}
+              className={buttonStyles('wine', 'lg')}
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Open WhatsApp
+            </WhatsAppRegionButton>
             <ButtonLink to={bakeryHref('/shop')} variant="ivory" size="lg">
               Continue shopping
               <ArrowRight className="size-4" aria-hidden />

@@ -5,16 +5,17 @@ import {
   Clock,
   MapPin,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
 } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Badge } from '@/components/ui/Badge'
-import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { Button, ButtonLink } from '@/components/ui/Button'
+import { QuantityStepper } from '@/components/ui/QuantityStepper'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { brands, products, type BreadSizeOption } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { priceLabel } from '@/lib/format'
@@ -26,15 +27,17 @@ export default function ProductDetail() {
   const product = products.find((item) => item.slug === slug)
 
   useSeo({
-    title: product ? `${product.name} · ${bakery.name}` : `Product not found · ${bakery.name}`,
+    title: product ? `${product.name} · ${businessDisplayName(bakery)}` : `Product not found · ${businessDisplayName(bakery)}`,
     description: product
-      ? `${product.name} from ${bakery.name} in Warri. Choose a size and confirm pricing on WhatsApp.`
-      : `Product not found at ${bakery.name}.`,
+      ? `${product.name} from ${businessDisplayName(bakery)}. Choose a size and confirm pricing on WhatsApp.`
+      : `Product not found at ${businessDisplayName(bakery)}.`,
   })
 
   const [quantity, setQuantity] = useState(1)
   const [size, setSize] = useState<BreadSizeOption | undefined>()
   const add = useBakeryCartStore((state) => state.add)
+  const lines = useBakeryCartStore((state) => state.lines)
+  const navigate = useNavigate()
   const showToast = useUIStore((state) => state.showToast)
 
   useEffect(() => {
@@ -91,12 +94,21 @@ export default function ProductDetail() {
     })
   }
 
-  const waHref = size
-    ? bakeryWaLink(
-        `I would like to order:\n- ${product.name} (${size.label}) x${quantity}\n\nPlease confirm availability and pricing.`,
-      )
-    : null
-  const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
+  const askMessage = `Hello ${businessDisplayName(bakery)}, I would like to ask about ${product.name}.`
+
+  const handleCheckout = () => {
+    if (!size) {
+      showToast({ title: 'Choose a size', description: 'Select a bread size before adding.' })
+      return
+    }
+    const inCart = lines.some(
+      (line) => line.productId === product.id && line.size?.id === size.id,
+    )
+    if (!inCart) {
+      add(product.id, quantity, size)
+    }
+    navigate(bakeryHref('/checkout'))
+  }
 
   return (
     <section className="bg-ivory">
@@ -105,7 +117,7 @@ export default function ProductDetail() {
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -185,16 +197,13 @@ export default function ProductDetail() {
                   {product.packSize ?? 'Per pack'}
                 </p>
               ) : (
-                askHref && (
-                  <a
-                    href={askHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
-                  >
-                    Ask on WhatsApp
-                  </a>
-                )
+                <WhatsAppRegionButton
+                  business={bakery}
+                  message={askMessage}
+                  className="mt-2 inline-flex min-h-10 cursor-pointer items-center rounded-full bg-accent px-4 text-xs font-semibold text-white transition-colors hover:brightness-110"
+                >
+                  Ask on WhatsApp
+                </WhatsAppRegionButton>
               )}
             </div>
 
@@ -238,61 +247,42 @@ export default function ProductDetail() {
             </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="inline-flex h-14 shrink-0 items-center rounded-full border border-charcoal/15 bg-white">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                  disabled={quantity <= 1}
-                  aria-label="Decrease quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-                >
-                  <Minus className="size-4" aria-hidden />
-                </button>
-                <span aria-live="polite" className="w-10 text-center text-base font-semibold text-charcoal">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((value) => Math.min(99, value + 1))}
-                  disabled={quantity >= 99}
-                  aria-label="Increase quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-                >
-                  <Plus className="size-4" aria-hidden />
-                </button>
-              </div>
+              <QuantityStepper
+                size="lg"
+                value={quantity}
+                onChange={setQuantity}
+                label={product.name}
+              />
               <Button variant="wine" size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
-                {!size ? 'Select a size' : product.price > 0 ? 'Add to cart' : 'Add as enquiry'}
+                {!size ? 'Select a size' : 'Add to Cart'}
               </Button>
             </div>
 
-            {waHref ? (
-              <ButtonAnchor
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ivory"
-                size="lg"
-                className="mt-3 w-full"
-              >
-                <MessageCircle className="size-4" aria-hidden />
-              Order this on WhatsApp
-            </ButtonAnchor>
-            ) : (
+            <Button
+              variant="ivory"
+              size="lg"
+              onClick={handleCheckout}
+              disabled={!size}
+              className="mt-3 w-full"
+            >
+              <ArrowRight className="size-4" aria-hidden />
+              Checkout
+            </Button>
+            {!size && (
               <p className="mt-3 text-center text-xs text-charcoal/45">
-                Select a size to order this on WhatsApp.
+                Select a size to continue to checkout.
               </p>
             )}
 
             <ul className="mt-7 space-y-3 border-t border-charcoal/10 pt-6 text-sm text-charcoal/60">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                Pick up at our bakery in Warri
+                Pick up at our bakery
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                Open Monday to Sunday, 8AM–6PM
+                Warri: Open Monday to Sunday, 8AM–6PM
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
@@ -306,7 +296,7 @@ export default function ProductDetail() {
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="eyebrow-gold">More from {bakery.shortName}</p>
+                <p className="eyebrow-gold">More from {businessShortDisplayName(bakery)}</p>
                 <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-charcoal">
                   You may also like
                 </h2>

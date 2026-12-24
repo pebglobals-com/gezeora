@@ -1,4 +1,4 @@
-import { getBusiness, waHref } from '@/data/businesses'
+import { businessDisplayName, getBusiness, waHref } from '@/data/businesses'
 import { getSite, siteUrl } from '@/lib/site'
 
 export const BAKERY_SLUG = 'big-dad-bakery-warri'
@@ -21,8 +21,8 @@ export function bakeryHref(path = ''): string {
 
 export function bakeryWaLink(message?: string): string | null {
   if (!message) return waHref(bakery)
-  let text = message.replace(/^Hello Gezeora,?/i, `Hello ${bakery.name},`)
-  if (!text.startsWith('Hello')) text = `Hello ${bakery.name},\n\n${text}`
+  let text = message.replace(/^Hello Gezeora,?/i, `Hello ${businessDisplayName(bakery)},`)
+  if (!text.startsWith('Hello')) text = `Hello ${businessDisplayName(bakery)},\n\n${text}`
   return waHref(bakery, text)
 }
 

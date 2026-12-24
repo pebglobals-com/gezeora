@@ -70,7 +70,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   const businessSlug = validText(body.business, 80)
   if (businessSlug !== null && businessSlug !== RICE_BUSINESS_SLUG) {
-    return fail('This endpoint only accepts Rice Depot Warri quote requests.')
+    return fail('This endpoint only accepts Rice Depot quote requests.')
   }
 
   const customerName = validText(body.contactName ?? body.customerName, 120)
@@ -96,6 +96,9 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
 
   const requirements = validText(body.requirements, 2000)
   const notes = validText(body.notes, 1000)
+  const region = validText(body.region, 80)
+  const storedNotes =
+    [notes, region ? `Region: ${region}` : null].filter(Boolean).join('\n') || null
   const lines = parseLines(body.lines)
   if (lines === null) return fail('Quote items are invalid.')
   if (lines.length === 0 && !requirements) {
@@ -163,7 +166,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
           fulfilment,
           fulfilment === 'delivery' ? deliveryLocation : null,
           requirements,
-          notes,
+          storedNotes,
           totalKobo,
           createdAt,
           createdAt,
@@ -209,7 +212,14 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   if (riceRecipients.length === 0) {
     console.warn('RICE_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
   }
-  const recipients = riceRecipients.length > 0 ? riceRecipients : groupRecipients
+  const phRecipients =
+    region === 'Port Harcourt' ? parseRecipients(env.RICE_PH_NOTIFY_TO) : []
+  const recipients =
+    phRecipients.length > 0
+      ? phRecipients
+      : riceRecipients.length > 0
+        ? riceRecipients
+        : groupRecipients
 
   let notified = false
   const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)
@@ -233,6 +243,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
             `Phone: ${customerPhone}`,
             customerEmail ? `Email: ${customerEmail}` : null,
             `Fulfilment: ${fulfilment}`,
+            region ? `Region: ${region}` : null,
             fulfilment === 'delivery' && deliveryLocation
               ? `Delivery location: ${deliveryLocation}`
               : null,

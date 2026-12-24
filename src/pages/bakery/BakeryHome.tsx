@@ -13,13 +13,14 @@ import { VideoAd } from '@/sections/home/VideoAd'
 import { VisitUs } from '@/sections/home/VisitUs'
 import { WholesaleBanner } from '@/sections/home/WholesaleBanner'
 import { bakery } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 
 export default function BakeryHome() {
   useSeo({
-    title: `${bakery.name} — Fresh bread in Warri`,
+    title: `${businessDisplayName(bakery)} — Fresh bread baked every day`,
     description:
-      'Big Dad, D-Boss, Gezeora Whole Wheat, 12 Hours Rich Tea Bread and Rich Dad breads from Gezeora Commercial Enterprise Bakery Warri. Choose your size and order on WhatsApp.',
+      'Big Dad, D-Boss, Gezeora Whole Wheat, 12 Hours Rich Tea Bread and Rich Dad breads from Gezeora Commercial Enterprise Bakery. Choose your size and order on WhatsApp.',
   })
 
   return (

@@ -1,4 +1,5 @@
 import type { Business } from '@/data/businesses'
+import { riceBrandId, riceBrands } from '@/data/rice-gallery'
 import { riceProducts } from '@/data/rice-products'
 import { nextRiceReference } from '@/data/rice'
 import type { QuoteLine } from '@/store/quote'
@@ -12,6 +13,7 @@ export interface RiceQuotePayload {
   deliveryLocation: string
   requirements: string
   notes: string
+  region?: string
   lines: QuoteLine[]
   cfTurnstile?: string
   company_website?: string
@@ -36,6 +38,9 @@ export interface BakeryOrderPayload {
   reference?: string
   slot: string
   wholesale: boolean
+  fulfilment?: string
+  region?: string
+  date?: string
   notes: string
   items: OrderItemPayload[]
   paid?: boolean
@@ -80,7 +85,9 @@ export function riceQuoteMessage(
 ): string {
   const productLines = payload.lines.flatMap((line) => {
     const product = riceProducts.find((item) => item.id === line.productId)
-    return product ? [`- ${product.name} x${line.quantity}`] : []
+    if (product) return [`- ${product.name} x${line.quantity}`]
+    const brand = riceBrands.find((item) => riceBrandId(item.image) === line.productId)
+    return brand ? [`- ${brand.caption} x${line.quantity}`] : []
   })
 
   return [

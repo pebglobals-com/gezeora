@@ -4,9 +4,11 @@ export interface OrderRegion {
 }
 
 /**
- * Regions an order/quote can be sent to. Only Warri is live for now;
- * add further regions here as they are built into the sites. The
- * WhatsApp number used on submit currently comes from each business's
- * own contact details (the Warri number for that business).
+ * Regions an order/quote can be sent to. IDs match the branch region
+ * slugs derived in businesses.ts (`branchRegionSlug`), so the selected
+ * region resolves to that branch's WhatsApp number for the business.
  */
-export const ORDER_REGIONS: OrderRegion[] = [{ id: 'warri', label: 'Warri' }]
+export const ORDER_REGIONS: OrderRegion[] = [
+  { id: 'warri', label: 'Warri' },
+  { id: 'port-harcourt', label: 'Port Harcourt' },
+]

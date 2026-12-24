@@ -14,10 +14,24 @@ import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { bakery, bakeryHref, bakeryWaLink, nextBakeryReference } from '@/data/bakery'
+import {
+  businessDisplayName,
+  businessShortDisplayName,
+  regionsForBusiness,
+  waHrefFor,
+} from '@/data/businesses'
 import { products } from '@/data/products'
 import type { OrderRegion } from '@/data/regions'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
+import {
+  ORDER_WINDOWS,
+  WINDOW_END_MINUTES,
+  addDaysISO,
+  formatLongDate,
+  lagosNowMinutes,
+  lagosTodayISO,
+} from '@/lib/order-date'
 import { submitBakeryOrder } from '@/lib/orders'
 import { cardPaymentsEnabled, initializeCardPayment, verifyPayment } from '@/lib/payments'
 import { useBakeryCartStore } from '@/store/cart'
@@ -29,27 +43,24 @@ interface CheckoutForm {
   email: string
   method: 'pickup' | 'delivery'
   address: string
-  day: 'today' | 'tomorrow'
+  date: string
   window: 'morning' | 'afternoon' | 'late'
   wholesale: boolean
   notes: string
 }
 
-type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address', string>>
+type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address' | 'date', string>>
 
-const windows: Record<CheckoutForm['window'], string> = {
-  morning: '8:00 AM – 12:00 PM',
-  afternoon: '12:00 PM – 4:00 PM',
-  late: '4:00 PM – 6:00 PM',
-}
+const windows = ORDER_WINDOWS
+const windowEndMinutes = WINDOW_END_MINUTES
 
 const fieldClass =
   'mt-1.5 w-full rounded-xl border border-charcoal/15 bg-cream/40 px-4 text-sm text-charcoal placeholder:text-charcoal/30 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50'
 
 export default function Checkout() {
   useSeo({
-    title: `Checkout · ${bakery.name}`,
-    description: `Confirm your ${bakery.name} order details and send them on WhatsApp.`,
+    title: `Checkout · ${businessDisplayName(bakery)}`,
+    description: `Confirm your ${businessDisplayName(bakery)} order details and send them on WhatsApp.`,
   })
   const navigate = useNavigate()
   const lines = useBakeryCartStore((state) => state.lines)
@@ -61,7 +72,7 @@ export default function Checkout() {
     email: '',
     method: 'pickup',
     address: '',
-    day: 'today',
+    date: '',
     window: 'morning',
     wholesale: false,
     notes: '',
@@ -72,6 +83,7 @@ export default function Checkout() {
   const [formError, setFormError] = useState('')
   const [payByCard, setPayByCard] = useState(false)
   const [showRegionDialog, setShowRegionDialog] = useState(false)
+  const [selectedRegion, setSelectedRegion] = useState<OrderRegion | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
   const [website, setWebsite] = useState('')
   const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
@@ -144,12 +156,23 @@ export default function Checkout() {
     if (payByCard && !form.email.trim()) {
       nextErrors.email = 'Email is required for card payment.'
     }
+    if (!form.date) {
+      nextErrors.date = 'Please choose a preferred date.'
+    } else if (form.date < lagosTodayISO()) {
+      nextErrors.date = 'Please choose a date from today onwards.'
+    } else if (
+      form.date === lagosTodayISO() &&
+      lagosNowMinutes() >= windowEndMinutes[form.window]
+    ) {
+      nextErrors.date = 'That time window has already ended. Please choose a later window or date.'
+    }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
+    if (!selectedRegion) return
     setShowRegionDialog(true)
   }
 
-  const proceedWithRegion = (regionLabel: string) => {
+  const proceedWithRegion = (region: OrderRegion) => {
     setShowRegionDialog(false)
 
     if (payByCard) {
@@ -172,9 +195,13 @@ export default function Checkout() {
               email: form.email.trim(),
               business: bakery.slug,
               reference,
-              slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+slot: `${formatLongDate(form.date)}, ${windows[form.window]}`,
+              date: form.date,
               wholesale: form.wholesale,
-              notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
+              region: region.label,
+              fulfilment:
+                form.method === 'pickup' ? 'Pickup at the bakery' : 'Delivery enquiry',
+              notes: form.notes.trim(),
               items: orderItems,
               paid: true,
               paymentReference: paidReference,
@@ -207,15 +234,15 @@ export default function Checkout() {
         : `Delivery to: ${form.address.trim()}`
 
     const message = [
-      `Hello ${bakery.name}, I would like to place an order.`,
+      `Hello ${businessDisplayName(bakery)}, I would like to place an order.`,
       `Reference: ${reference}`,
       '',
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
       form.email.trim() ? `Email: ${form.email.trim()}` : null,
       `Fulfilment: ${fulfilment}`,
-      `Region: ${regionLabel}`,
-      `Slot: ${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+      `Region: ${region.label}`,
+      `Slot: ${formatLongDate(form.date)}, ${windows[form.window]}`,
       `Order type: ${form.wholesale ? 'Wholesale / bulk enquiry' : 'Regular order'}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : null,
       '',
@@ -227,7 +254,12 @@ export default function Checkout() {
       .filter((line): line is string => line !== null)
       .join('\n')
 
-    const href = bakeryWaLink(message)
+    const regionBranch = regionsForBusiness(bakery).find(
+      (entry) => entry.slug === region.id,
+    )?.branch
+    const href = regionBranch
+      ? waHrefFor(regionBranch.whatsapp, message)
+      : bakeryWaLink(message)
     setWaHref(href)
     setSubmitted(true)
     if (href) window.open(href, '_blank', 'noopener,noreferrer')
@@ -237,9 +269,12 @@ export default function Checkout() {
       email: form.email.trim(),
       business: bakery.slug,
       reference,
-      slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+slot: `${formatLongDate(form.date)}, ${windows[form.window]}`,
+      date: form.date,
       wholesale: form.wholesale,
-      notes: [form.notes.trim(), `Region: ${regionLabel}`].filter(Boolean).join('\n'),
+      region: region.label,
+      fulfilment: form.method === 'pickup' ? 'Pickup at the bakery' : 'Delivery enquiry',
+      notes: form.notes.trim(),
       items: orderItems,
       paid: false,
       cfTurnstile: turnstileToken,
@@ -250,8 +285,17 @@ export default function Checkout() {
   }
 
   const handleRegionConfirm = (region: OrderRegion) => {
-    proceedWithRegion(region.label)
+    setSelectedRegion(region)
+    proceedWithRegion(region)
   }
+
+  const selectedBranch = selectedRegion
+    ? regionsForBusiness(bakery).find((entry) => entry.slug === selectedRegion.id)?.branch
+    : undefined
+
+  const todayISO = lagosTodayISO()
+  const minDateISO =
+    lagosNowMinutes() >= windowEndMinutes.late ? addDaysISO(todayISO, 1) : todayISO
 
   return (
     <section className="bg-ivory">
@@ -260,7 +304,7 @@ export default function Checkout() {
           <ol className="flex items-center gap-2">
             <li>
               <Link to={bakeryHref()} className="transition-colors hover:text-charcoal">
-                {bakery.shortName}
+                {businessShortDisplayName(bakery)}
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -431,7 +475,10 @@ export default function Checkout() {
                       name="method"
                       value="pickup"
                       checked={form.method === 'pickup'}
-                      onChange={() => update('method', 'pickup')}
+                      onChange={() => {
+                        update('method', 'pickup')
+                        setSelectedRegion(null)
+                      }}
                       className="mt-1 accent-accent"
                     />
                     <span>
@@ -439,9 +486,11 @@ export default function Checkout() {
                         <Store className="size-4 text-accent" aria-hidden />
                         Pickup at the bakery
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
-                        23 Gbiaye Street, off Marine Gate, Warri.
-                      </span>
+                      {selectedBranch && (
+                        <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
+                          {selectedBranch.address}
+                        </span>
+                      )}
                     </span>
                   </label>
 
@@ -458,7 +507,10 @@ export default function Checkout() {
                       name="method"
                       value="delivery"
                       checked={form.method === 'delivery'}
-                      onChange={() => update('method', 'delivery')}
+                      onChange={() => {
+                        update('method', 'delivery')
+                        setSelectedRegion(null)
+                      }}
                       className="mt-1 accent-accent"
                     />
                     <span>
@@ -472,22 +524,64 @@ export default function Checkout() {
                     </span>
                   </label>
                 </div>
+
+                <div className="mt-4">
+                  <label htmlFor="checkout-region" className="text-sm font-medium text-charcoal">
+                    Region
+                  </label>
+                  <select
+                    id="checkout-region"
+                    value={selectedRegion?.id ?? ''}
+                    onChange={(event) => {
+                      const found = regionsForBusiness(bakery).find(
+                        (entry) => entry.slug === event.target.value,
+                      )
+                      setSelectedRegion(
+                        found ? { id: found.slug, label: found.branch.city } : null,
+                      )
+                    }}
+                    className={cn(fieldClass, 'mt-1.5 h-12')}
+                  >
+                    <option value="" disabled>
+                      Select a region
+                    </option>
+                    {regionsForBusiness(bakery).map(({ branch, slug }) => (
+                      <option key={slug} value={slug}>
+                        {branch.city}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </fieldset>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="slot-day" className="text-sm font-medium text-charcoal">
-                    When should we prepare it?
+                  <label htmlFor="slot-date" className="text-sm font-medium text-charcoal">
+                    Choose your preferred date
                   </label>
-                  <select
-                    id="slot-day"
-                    value={form.day}
-                    onChange={(event) => update('day', event.target.value as CheckoutForm['day'])}
-                    className={cn(fieldClass, 'h-12')}
-                  >
-                    <option value="today">Same day</option>
-                    <option value="tomorrow">Next day</option>
-                  </select>
+                  <input
+                    id="slot-date"
+                    type="date"
+                    required
+                    min={minDateISO}
+                    value={form.date}
+                    aria-invalid={Boolean(errors.date)}
+                    aria-describedby={errors.date ? 'slot-date-error' : undefined}
+                    onChange={(event) => update('date', event.target.value)}
+                    onClick={(event) => {
+                      try {
+                        event.currentTarget.showPicker()
+                      } catch {
+                        // Older browsers open the calendar natively on focus.
+                      }
+                    }}
+                    className={cn(fieldClass, 'h-12 cursor-pointer', errors.date && 'border-flame/60')}
+                  />
+                  {errors.date && (
+                    <p id="slot-date-error" className="mt-1 text-xs text-flame">
+                      {errors.date}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="slot-window" className="text-sm font-medium text-charcoal">
@@ -500,7 +594,15 @@ export default function Checkout() {
                     className={cn(fieldClass, 'h-12')}
                   >
                     {Object.entries(windows).map(([value, label]) => (
-                      <option key={value} value={value}>
+                      <option
+                        key={value}
+                        value={value}
+                        disabled={
+                          form.date === todayISO &&
+                          lagosNowMinutes() >=
+                            windowEndMinutes[value as CheckoutForm['window']]
+                        }
+                      >
                         {label}
                       </option>
                     ))}
@@ -602,7 +704,13 @@ export default function Checkout() {
                   {formError}
                 </p>
               )}
-              <Button type="submit" variant="wine" size="lg" className="mt-6 w-full">
+              <Button
+                type="submit"
+                variant="wine"
+                size="lg"
+                disabled={!selectedRegion}
+                className="mt-6 w-full"
+              >
                 Continue
                 <ArrowRight className="size-4" aria-hidden />
               </Button>
@@ -648,6 +756,14 @@ export default function Checkout() {
                 {hasOnRequest ? 'On request' : formatNaira(knownSubtotal)}
               </span>
             </div>
+            <div className="mt-3 flex items-center justify-between text-sm">
+              <span className="text-charcoal/55">Preferred date</span>
+              <span className="text-right font-semibold text-charcoal">
+                {form.date
+                  ? `${formatLongDate(form.date)}, ${windows[form.window]}`
+                  : 'Not chosen yet'}
+              </span>
+            </div>
 
             <p className="mt-4 rounded-2xl bg-cream/60 px-4 py-3 text-xs leading-relaxed text-charcoal/55">
               Prices are confirmed on WhatsApp before your order is prepared.
@@ -659,6 +775,7 @@ export default function Checkout() {
           open={showRegionDialog}
           onClose={() => setShowRegionDialog(false)}
           onConfirm={handleRegionConfirm}
+          initialSelectedId={selectedRegion?.id ?? null}
         />
     </section>
   )

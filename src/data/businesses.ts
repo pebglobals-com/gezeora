@@ -73,6 +73,34 @@ const bakeryWarriBranch: BusinessBranch = {
   email: 'warribakery@gezeora.com',
 }
 
+const portHarcourtAddress =
+  'Wogwu Road, Opposite Wazobia FM, off East West Road, Ozuoba, Port Harcourt, Rivers State'
+const portHarcourtNumber = '09022220225'
+
+const bakeryPortHarcourtBranch: BusinessBranch = {
+  label: 'Port Harcourt Bakery',
+  city: 'Port Harcourt',
+  region: 'Rivers State',
+  postalCode: null,
+  address: portHarcourtAddress,
+  phone: portHarcourtNumber,
+  whatsapp: portHarcourtNumber,
+  hours: null,
+  email: 'phbakery@gezeora.com',
+}
+
+const ricePortHarcourtBranch: BusinessBranch = {
+  label: 'Port Harcourt Rice Depot',
+  city: 'Port Harcourt',
+  region: 'Rivers State',
+  postalCode: null,
+  address: portHarcourtAddress,
+  phone: portHarcourtNumber,
+  whatsapp: portHarcourtNumber,
+  hours: null,
+  email: 'ricedepotph@gezeora.com',
+}
+
 const riceDepotWarriBranch: BusinessBranch = {
   label: 'Warri Rice Depot',
   city: 'Warri',
@@ -111,7 +139,7 @@ export const businesses: Business[] = [
     accent: { primary: '#E5260F', secondary: '#FF9500', soft: '#FFF3ED' },
     icon: 'bread',
     contact: primaryContact(bakeryWarriBranch),
-    branches: [bakeryWarriBranch],
+    branches: [bakeryWarriBranch, bakeryPortHarcourtBranch],
     services: [
       'Bread and baked products',
       'Online ordering',
@@ -145,7 +173,7 @@ export const businesses: Business[] = [
     accent: { primary: '#B96A00', secondary: '#FF9500', soft: '#FFF6E6' },
     icon: 'rice',
     contact: primaryContact(riceDepotWarriBranch),
-    branches: [riceDepotWarriBranch],
+    branches: [riceDepotWarriBranch, ricePortHarcourtBranch],
     services: [
       'Rice sales',
       'Quote and order enquiries',
@@ -166,6 +194,54 @@ export const businessCities: BusinessCity[] = ['Warri']
 
 export function getBusiness(slug: string | undefined): Business | undefined {
   return businesses.find((business) => business.slug === slug)
+}
+
+/** Region-less display name for the business subdomains (group pages keep `name`). */
+export function businessDisplayName(business: Business): string {
+  return business.name.replace(/ Warri$/, '')
+}
+
+/** Region-less short name for subdomain navigation, breadcrumbs and WhatsApp labels. */
+export function businessShortDisplayName(business: Business): string {
+  return business.shortName.replace(/ Warri$/, '')
+}
+
+export function businessDisplayTagline(business: Business): string {
+  return business.slug === 'big-dad-bakery-warri'
+    ? 'Fresh bread, baked every day.'
+    : business.tagline
+}
+
+export function businessDisplayDescription(business: Business): string {
+  if (business.slug === 'big-dad-bakery-warri') {
+    return business.description.replace('Our Warri bakery produces', 'Our bakery produces')
+  }
+  if (business.slug === 'rice-wholesale-warri') {
+    return business.description.replace(
+      'Rice sales in Warri with',
+      'Rice sales across Nigeria with',
+    )
+  }
+  return business.description
+}
+
+/** URL slug for a branch's region, derived from its city (e.g. /contact/warri). */
+export function branchRegionSlug(branch: BusinessBranch): string {
+  return branch.city
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+/**
+ * Live contact regions for a business: one entry per branch in its
+ * `branches` list. Adding a branch entry automatically adds its
+ * region card, region page, sitemap entry and structured-data address.
+ */
+export function regionsForBusiness(
+  business: Business,
+): { branch: BusinessBranch; slug: string }[] {
+  return business.branches.map((branch) => ({ branch, slug: branchRegionSlug(branch) }))
 }
 
 export function businessHref(business: Business): string {

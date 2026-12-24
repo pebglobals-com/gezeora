@@ -6,7 +6,7 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { businessHref, businesses, type BusinessPillar } from '@/data/businesses'
 import { group } from '@/data/group'
 import { sectionVisuals } from '@/data/section-visuals'
-import { easeOut, viewportOnce } from '@/lib/motion'
+import { easeOut } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const pillars: { id: BusinessPillar; title: string; body: string }[] = [
@@ -41,19 +41,19 @@ export function WhatWeDo({ tone = 'mist' }: { tone?: 'white' | 'mist' }) {
             return (
               <motion.article
                 key={pillar.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
-                viewport={viewportOnce}
                 transition={{ duration: 0.6, ease: easeOut, delay: index * 0.08 }}
                 className="flex h-full flex-col rounded-3xl border border-wine/10 bg-white p-7 shadow-soft transition-shadow hover:shadow-lifted motion-reduce:transform-none motion-reduce:transition-none"
               >
-                <SmartImage
-                  imageKey={visual.imageKey}
-                  alt={visual.alt}
-                  sizes={visual.sizes}
-                  className="size-16 rounded-2xl object-cover"
-                />
+              <SmartImage
+                imageKey={visual.imageKey}
+                alt={visual.alt}
+                priority
+                sizes={visual.sizes}
+                className="size-16 rounded-2xl object-cover"
+              />
                 <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-charcoal">
                   {pillar.title}
                 </h3>

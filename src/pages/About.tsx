@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Network } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
@@ -55,10 +56,7 @@ function TreeCard({ business }: { business: Business }) {
 
   return (
     <div className="relative">
-      <span
-        aria-hidden
-        className="mx-auto hidden h-6 w-px origin-top bg-accent/30 lg:block"
-      />
+      <span aria-hidden className="mx-auto hidden h-6 w-px bg-accent/30 sm:block" />
       <Link to={businessHref(business)} className={`${className} hover:-translate-y-1 hover:shadow-card motion-reduce:transition-none`}>
         {content}
       </Link>
@@ -68,7 +66,10 @@ function TreeCard({ business }: { business: Business }) {
 
 function FamilyTree() {
   return (
-    <div className="mt-14 rounded-[2rem] border border-ink/5 bg-gradient-to-b from-white to-mist p-6 sm:p-10">
+    <div
+      className="mt-14 rounded-[2rem] border border-ink/5 bg-gradient-to-b from-white to-mist p-6 sm:p-10"
+      style={{ '--tree-cols': businesses.length } as CSSProperties}
+    >
       <div className="mx-auto max-w-lg rounded-2xl border border-accent/15 bg-white p-6 text-center shadow-card">
         <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent/10 text-accent">
           <Network className="size-6" aria-hidden />
@@ -86,28 +87,37 @@ function FamilyTree() {
         whileInView={{ scaleY: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.1 }}
-        className="mx-auto mt-2 h-10 w-px origin-top bg-accent/35"
+        className="mx-auto h-10 w-px origin-top bg-accent/35"
       />
-      <motion.div
-        aria-hidden
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.3 }}
-        className="mx-auto hidden h-px w-[86%] origin-center bg-accent/30 lg:block"
-      />
-      <motion.div
-        aria-hidden
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="mx-auto hidden h-6 w-px origin-top bg-accent/30 lg:block"
-      />
+      {/* Horizontal bus joining the parent drop-line to each card stub.
+          Inset by half a card so it spans exactly first-to-last card centres. */}
+      <div aria-hidden className="relative hidden h-0 sm:block">
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.3 }}
+          className="absolute top-0 block h-px origin-center bg-accent/30"
+          style={{
+            left: 'calc(50% / var(--tree-cols))',
+            right: 'calc(50% / var(--tree-cols))',
+          }}
+        />
+      </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="relative flex flex-wrap justify-center gap-4">
+        {/* Mobile centre rail behind the stacked cards */}
+        <span
+          aria-hidden
+          className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-accent/25 sm:hidden"
+        />
         {businesses.map((business) => (
-          <TreeCard key={business.slug} business={business} />
+          <div
+            key={business.slug}
+            className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(100%/var(--tree-cols)-1rem)]"
+          >
+            <TreeCard business={business} />
+          </div>
         ))}
       </div>
     </div>
@@ -152,7 +162,7 @@ export default function About() {
             </h2>
             <p className="mt-5 leading-relaxed text-ink/60">{group.description}</p>
           </Reveal>
-          <Reveal delay={0.1}>
+          <div>
             <div className="grid grid-cols-2 gap-3">
               {[
                 'hero/bread-brand-collection-banner',
@@ -169,13 +179,14 @@ export default function About() {
                   <SmartImage
                     imageKey={key}
                     alt="Gezeora bakery products and production"
+                    priority
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className={index === 0 ? 'aspect-[21/9] w-full object-cover' : 'aspect-square w-full object-cover'}
                   />
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

@@ -64,7 +64,11 @@ export function Loader() {
               />
             </div>
             <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.3em] text-ink/40">
-              Baked fresh in Warri
+              {site === 'bakery'
+                ? 'Baked fresh every day'
+                : site === 'rice'
+                  ? 'Rice wholesale across Nigeria'
+                  : 'Baked fresh in Warri'}
             </p>
           </div>
         </motion.div>

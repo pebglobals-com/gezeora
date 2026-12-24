@@ -1,9 +1,11 @@
 import { ArrowRight, Clock3, MessageCircle } from 'lucide-react'
 import { HeroGallery } from '@/components/hero/HeroGallery'
-import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink, buttonStyles } from '@/components/ui/Button'
 import { RatingStars } from '@/components/ui/RatingStars'
-import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
 import { bakeryHeroPhotos } from '@/data/bakery-hero-photos'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import {
   BAKERY_HEADER_H,
   BAKERY_HEADER_H_NARROW,
@@ -11,11 +13,11 @@ import {
 
 export function Hero() {
   const rating = bakery.rating
-  const orderHref = bakeryWaLink('I would like to place an order.')
+  const orderMessage = `Hello ${businessDisplayName(bakery)}, I would like to place an order.`
   return (
     <HeroGallery
       photos={bakeryHeroPhotos}
-      eyebrow="Warri, Delta State · Gezeora Bakery"
+      eyebrow="Gezeora Bakery"
       headline={
         <>
           Good bread.
@@ -23,7 +25,7 @@ export function Hero() {
           <span className="text-gold-light">Honest standards.</span>
         </>
       }
-      text="From Big Dad and D-Boss loaves to 12 Hours Rich Tea Bread, Whole Wheat and the Rich Dad range, we bake favourites for homes and retailers across Warri."
+      text="From Big Dad and D-Boss loaves to 12 Hours Rich Tea Bread, Whole Wheat and the Rich Dad range, we bake favourites for homes and retailers across Nigeria."
       actions={
         <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
           <ButtonLink
@@ -35,19 +37,18 @@ export function Hero() {
             Explore the range
             <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
-          {orderHref && (
-            <ButtonAnchor
-              href={orderHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outlineLight"
-              size="lg"
-              className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
-            >
-              <MessageCircle className="size-4" aria-hidden />
-              Order on WhatsApp
-            </ButtonAnchor>
-          )}
+          <WhatsAppRegionButton
+            business={bakery}
+            message={orderMessage}
+            className={buttonStyles(
+              'outlineLight',
+              'lg',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light',
+            )}
+          >
+            <MessageCircle className="size-4" aria-hidden />
+            Order on WhatsApp
+          </WhatsAppRegionButton>
         </div>
       }
       details={

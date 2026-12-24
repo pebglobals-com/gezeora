@@ -38,7 +38,9 @@ wrangler pages secret put RESEND_API_KEY --project-name=gezeora
 wrangler pages secret put EMAIL_FROM --project-name=gezeora
 wrangler pages secret put GROUP_NOTIFY_TO --project-name=gezeora
 wrangler pages secret put BAKERY_NOTIFY_TO --project-name=gezeora
+wrangler pages secret put BAKERY_PH_NOTIFY_TO --project-name=gezeora
 wrangler pages secret put RICE_NOTIFY_TO --project-name=gezeora
+wrangler pages secret put RICE_PH_NOTIFY_TO --project-name=gezeora
 wrangler pages secret put PAYSTACK_SECRET_KEY --project-name=gezeora
 wrangler pages secret put ADMIN_TOKEN --project-name=gezeora
 wrangler pages secret put RICE_ADMIN_TOKEN --project-name=gezeora
@@ -50,6 +52,7 @@ Notification recipients and sender:
 - `GROUP_NOTIFY_TO` — `info@gezeora.com`. Also the fallback for every unset recipient variable.
 - `BAKERY_NOTIFY_TO` — `warribakery@gezeora.com` for bakery orders and bakery enquiries.
 - `RICE_NOTIFY_TO` — `ricedepotwarri@gezeora.com` for rice quotes and rice enquiries.
+- `BAKERY_PH_NOTIFY_TO` / `RICE_PH_NOTIFY_TO` — Port Harcourt inboxes (`phbakery@gezeora.com` / `ricedepotph@gezeora.com`) for orders/quotes whose selected region is Port Harcourt. When unset, those notifications fall back to `BAKERY_NOTIFY_TO` / `RICE_NOTIFY_TO` (then the group inbox), so nothing is lost. Contact-form enquiries carry no region and always use the business inbox above.
 - All three accept comma-separated addresses. `NOTIFICATION_EMAIL` is still read as a legacy fallback for the group inbox.
 - Each submission is saved before any email is attempted, and a failed send never fails the request. Customer replies go to the customer's email when supplied (`reply_to`).
 

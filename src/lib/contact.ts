@@ -1,4 +1,5 @@
-import { getBusiness, waHref } from '@/data/businesses'
+import { businessDisplayName, getBusiness, waHref } from '@/data/businesses'
+import { getSite } from '@/lib/site'
 
 export interface ContactPayload {
   name: string
@@ -23,7 +24,7 @@ function whatsappResult(payload: ContactPayload): ContactResult {
   const business = getBusiness(payload.businessSlug)
   if (!business) return { status: 'error' }
   const lines = [
-    `Hello ${business.name}, I have an enquiry.`,
+    `Hello ${getSite() === 'group' ? business.name : businessDisplayName(business)}, I have an enquiry.`,
     `Name: ${payload.name}`,
     `Phone: ${payload.phone}`,
     payload.email ? `Email: ${payload.email}` : null,

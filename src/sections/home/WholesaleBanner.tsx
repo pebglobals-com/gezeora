@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Phone } from 'lucide-react'
-import { ButtonAnchor } from '@/components/ui/Button'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { buttonStyles } from '@/components/ui/Button'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { bakery, bakeryWaLink } from '@/data/bakery'
-import { formatPhone, telHref } from '@/data/businesses'
+import { bakery } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
 import { viewportOnce } from '@/lib/motion'
 
 const points = [
@@ -13,9 +14,7 @@ const points = [
 ]
 
 export function WholesaleBanner() {
-  const quoteHref = bakeryWaLink('I would like a wholesale quote.')
-  const phoneHref = telHref(bakery)
-  const phone = formatPhone(bakery.contact.phone)
+  const quoteMessage = `Hello ${businessDisplayName(bakery)}, I would like a wholesale quote.`
   return (
     <section className="section-y bg-ivory">
       <div className="container-x">
@@ -47,24 +46,14 @@ export function WholesaleBanner() {
                 breads.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                {quoteHref && (
-                  <ButtonAnchor
-                    href={quoteHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="ivory"
-                    size="lg"
-                  >
-                    Request a quote
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </ButtonAnchor>
-                )}
-                {phoneHref && phone && (
-                  <ButtonAnchor href={phoneHref} variant="outlineLight" size="lg">
-                    <Phone className="size-4" aria-hidden />
-                    Call {phone}
-                  </ButtonAnchor>
-                )}
+                <WhatsAppRegionButton
+                  business={bakery}
+                  message={quoteMessage}
+                  className={buttonStyles('ivory', 'lg')}
+                >
+                  Request a quote
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </WhatsAppRegionButton>
               </div>
             </div>
 

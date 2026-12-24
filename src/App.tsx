@@ -24,6 +24,7 @@ const RiceAdmin = lazy(() => import('@/pages/admin/RiceAdmin'))
 const BakeryHome = lazy(() => import('@/pages/bakery/BakeryHome'))
 const BakeryGallery = lazy(() => import('@/pages/bakery/Gallery'))
 const BakeryContact = lazy(() => import('@/pages/bakery/BakeryContact'))
+const BakeryRegionContact = lazy(() => import('@/pages/bakery/BakeryRegionContact'))
 const OrderConfirmation = lazy(() => import('@/pages/bakery/OrderConfirmation'))
 const Shop = lazy(() => import('@/pages/Shop'))
 const ProductDetail = lazy(() => import('@/pages/ProductDetail'))
@@ -36,11 +37,22 @@ const RiceLanding = lazy(() =>
 const RiceProducts = lazy(() =>
   import('@/pages/rice/RiceProducts').then((module) => ({ default: module.RiceProducts })),
 )
-const RequestQuote = lazy(() =>
-  import('@/pages/rice/RequestQuote').then((module) => ({ default: module.RequestQuote })),
+const RiceOrder = lazy(() =>
+  import('@/pages/rice/RiceOrder').then((module) => ({ default: module.RiceOrder })),
+)
+const RiceCart = lazy(() =>
+  import('@/pages/rice/RiceCart').then((module) => ({ default: module.RiceCart })),
+)
+const RiceCheckout = lazy(() =>
+  import('@/pages/rice/RiceCheckout').then((module) => ({ default: module.RiceCheckout })),
 )
 const RiceContactPage = lazy(() =>
   import('@/pages/rice/RiceContact').then((module) => ({ default: module.RiceContact })),
+)
+const RiceRegionContactPage = lazy(() =>
+  import('@/pages/rice/RiceRegionContact').then((module) => ({
+    default: module.RiceRegionContact,
+  })),
 )
 
 const BusinessLanding = lazy(() =>
@@ -139,6 +151,7 @@ export default function App() {
                 <Route path="order-confirmation" element={<OrderConfirmation />} />
                 <Route path="gallery" element={<BakeryGallery />} />
                 <Route path="contact" element={<BakeryContact />} />
+                <Route path="contact/:region" element={<BakeryRegionContact />} />
                 <Route
                   path="businesses/big-dad-bakery-warri/*"
                   element={<LegacyPrefixRedirect site="bakery" />}
@@ -165,11 +178,15 @@ export default function App() {
               <Route element={<BusinessLayout business={riceBusiness} />}>
                 <Route index element={<RiceLanding business={riceBusiness} />} />
                 <Route path="products" element={<RiceProducts business={riceBusiness} />} />
-                <Route
-                  path="request-quote"
-                  element={<RequestQuote business={riceBusiness} />}
-                />
+                <Route path="order" element={<RiceOrder business={riceBusiness} />} />
+                <Route path="cart" element={<RiceCart business={riceBusiness} />} />
+                <Route path="checkout" element={<RiceCheckout business={riceBusiness} />} />
+                <Route path="request-quote" element={<Navigate to="/order" replace />} />
                 <Route path="contact" element={<RiceContactPage business={riceBusiness} />} />
+                <Route
+                  path="contact/:region"
+                  element={<RiceRegionContactPage business={riceBusiness} />}
+                />
                 <Route
                   path="businesses/rice-wholesale-warri/*"
                   element={<LegacyPrefixRedirect site="rice" />}

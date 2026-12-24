@@ -5,7 +5,9 @@ export interface Env {
   EMAIL_FROM?: string
   GROUP_NOTIFY_TO?: string
   BAKERY_NOTIFY_TO?: string
+  BAKERY_PH_NOTIFY_TO?: string
   RICE_NOTIFY_TO?: string
+  RICE_PH_NOTIFY_TO?: string
   NOTIFICATION_EMAIL?: string
   PAYSTACK_SECRET_KEY?: string
   ADMIN_TOKEN?: string

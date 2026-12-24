@@ -101,6 +101,7 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   )
   const customerPhone = validPhone(body.phone)
   const customerEmail = validEmail(body.email)
+  const region = validText(body.region, 80)
   if (!customerName || !customerPhone) return fail('Name and phone number are required.')
 
   let prefix = 'GEZ'
@@ -110,6 +111,16 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   let orderItems: ItemLine[] = []
 
   if (type === 'bakery-order') {
+    const orderDate = validText(body.date, 20)
+    const lagosToday = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date())
+    if (!orderDate || !/^\d{4}-\d{2}-\d{2}$/.test(orderDate) || orderDate < lagosToday) {
+      return fail('A valid preferred date from today onwards is required.')
+    }
     const items = parseItems(body.items)
     if (!items) return fail('Order items are invalid.')
     orderItems = items
@@ -140,6 +151,8 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
       `Phone: ${customerPhone}`,
       customerEmail ? `Email: ${customerEmail}` : null,
       `Slot: ${validText(body.slot, 120) ?? 'Not provided'}`,
+      `Region: ${validText(body.region, 80) ?? 'Not provided'}`,
+      `Fulfilment: ${validText(body.fulfilment, 80) ?? 'Not provided'}`,
       `Wholesale: ${body.wholesale === true ? 'Yes' : 'No'}`,
       `Payment: ${
         confirmedPaid
@@ -219,7 +232,14 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   if (bakeryRecipients.length === 0) {
     console.warn('BAKERY_NOTIFY_TO is not set; falling back to GROUP_NOTIFY_TO.')
   }
-  const recipients = bakeryRecipients.length > 0 ? bakeryRecipients : groupRecipients
+  const phRecipients =
+    region === 'Port Harcourt' ? parseRecipients(env.BAKERY_PH_NOTIFY_TO) : []
+  const recipients =
+    phRecipients.length > 0
+      ? phRecipients
+      : bakeryRecipients.length > 0
+        ? bakeryRecipients
+        : groupRecipients
 
   let notified = false
   const provider = getEmailProvider(env.RESEND_API_KEY, env.EMAIL_FROM)

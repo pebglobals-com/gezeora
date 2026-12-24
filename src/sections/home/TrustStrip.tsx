@@ -45,7 +45,7 @@ export function TrustStrip() {
         </div>
       </div>
       <p className="sr-only">
-        Bromate free, saccharine free, hygienic production, open 7 days, based in Warri.
+        Bromate free, saccharine free, hygienic production, open 7 days, serving customers nationwide.
       </p>
     </section>
   )

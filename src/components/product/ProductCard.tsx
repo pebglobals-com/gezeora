@@ -2,13 +2,15 @@ import { Link } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { bakeryHref, bakeryWaLink } from '@/data/bakery'
+import { bakery, bakeryHref } from '@/data/bakery'
+import { businessDisplayName } from '@/data/businesses'
+import { WhatsAppRegionButton } from '@/components/whatsapp/WhatsAppRegionButton'
 import { brands, type Product } from '@/data/products'
 import { priceLabel } from '@/lib/format'
 
 export function ProductCard({ product }: { product: Product }) {
   const brand = brands.find((item) => item.name === product.brand)
-  const askHref = bakeryWaLink(`I would like to ask about ${product.name}.`)
+  const askMessage = `Hello ${businessDisplayName(bakery)}, I would like to ask about ${product.name}.`
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-charcoal/10 bg-white shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lifted motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -79,16 +81,13 @@ export function ProductCard({ product }: { product: Product }) {
             {product.price > 0 ? (
               <p className="mt-0.5 text-[11px] text-charcoal/40">{product.packSize ?? 'Per pack'}</p>
             ) : (
-              askHref && (
-                <a
-                  href={askHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-0.5 inline-block text-[11px] font-semibold text-accent hover:underline"
-                >
-                  Ask on WhatsApp
-                </a>
-              )
+              <WhatsAppRegionButton
+                business={bakery}
+                message={askMessage}
+                className="mt-0.5 cursor-pointer text-[11px] font-semibold text-accent hover:underline"
+              >
+                Ask on WhatsApp
+              </WhatsAppRegionButton>
             )}
           </div>
           <Link

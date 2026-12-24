@@ -3,11 +3,17 @@ import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import {
   addressLines,
+  addressLinesFor,
+  businessDisplayName,
+  businessDisplayTagline,
   businessFromPath,
   businesses,
   formatPhone,
+  regionsForBusiness,
   telHref,
+  telHrefFor,
   waHref,
+  waHrefFor,
 } from '@/data/businesses'
 import { bakery } from '@/data/bakery'
 import { group } from '@/data/group'
@@ -32,6 +38,7 @@ export function Footer() {
     (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
   const isBakery = business?.slug === 'big-dad-bakery-warri'
   const isMaster = isBakery || business?.slug === 'rice-wholesale-warri'
+  const isBusinessHome = Boolean(business) && pathname === '/'
   const phoneHref = business ? telHref(business) : null
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
@@ -63,10 +70,27 @@ export function Footer() {
                   You are viewing
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-white">
-                  {business.name}
+                  {site === 'group' ? business.name : businessDisplayName(business)}
                 </h2>
-                <p className="mt-1 text-sm text-white/55">{business.tagline}</p>
+                <p className="mt-1 text-sm text-white/55">
+                  {site === 'group' ? business.tagline : businessDisplayTagline(business)}
+                </p>
               </div>
+              {isBusinessHome ? (
+                <div className="max-w-sm">
+                  <p className="text-sm leading-relaxed text-white/70">
+                    You can find our address, phone, opening hours and email on our contact
+                    page.
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-wine-900 transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light focus-visible:ring-offset-2 focus-visible:ring-offset-wine-900"
+                  >
+                    Contact us
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+              ) : site === 'group' ? (
               <div className="grid gap-2 text-sm text-white/70">
                 {business.city && (
                   <p className="flex items-center gap-2">
@@ -113,7 +137,66 @@ export function Footer() {
                   </p>
                 )}
               </div>
-            </div>
+              ) : (
+              <div className="grid gap-6 sm:grid-cols-2">
+                {regionsForBusiness(business).map(({ branch }) => {
+                  const branchPhoneHref = telHrefFor(branch.phone)
+                  const branchPhone = formatPhone(branch.phone)
+                  const branchWa = waHrefFor(branch.whatsapp)
+                  const branchLines = addressLinesFor(branch.address)
+                  return (
+                    <div key={branch.label} className="grid content-start gap-2 text-sm text-white/70">
+                      <h3
+                        className={cn(
+                          'text-xs font-bold uppercase tracking-[0.18em]',
+                          isMaster ? 'text-gold-light' : 'text-accent-2',
+                        )}
+                      >
+                        {branch.city}
+                      </h3>
+                      {branchLines.length > 0 && (
+                        <p className="flex items-start gap-2">
+                          <MapPin className="mt-0.5 size-4 shrink-0 text-accent-2" aria-hidden />
+                          {branchLines.join(', ')}
+                        </p>
+                      )}
+                      {branchPhoneHref && branchPhone && (
+                        <a href={branchPhoneHref} className="flex items-center gap-2 hover:text-white">
+                          <Phone className="size-4 text-accent-2" aria-hidden />
+                          {branchPhone}
+                        </a>
+                      )}
+                      {branch.email && (
+                        <a
+                          href={`mailto:${branch.email}`}
+                          className="flex items-center gap-2 hover:text-white"
+                        >
+                          <Mail className="size-4 text-accent-2" aria-hidden />
+                          {branch.email}
+                        </a>
+                      )}
+                      {branchWa && (
+                        <a
+                          href={branchWa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 hover:text-white"
+                        >
+                          <ArrowUpRight className="size-4 text-accent-2" aria-hidden />
+                          Chat on WhatsApp
+                        </a>
+                      )}
+                      {branch.hours && (
+                        <p className="flex items-center gap-2">
+                          <Clock3 className="size-4 text-accent-2" aria-hidden />
+                          {branch.hours}
+                        </p>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+              )}            </div>
           </div>
         )}
 
@@ -183,7 +266,10 @@ export function Footer() {
                   item.slug === 'big-dad-bakery-warri' ? 'bakery' : 'rice',
                   '/',
                 )
-                const label = item.shortName
+                const label =
+                  item.slug === 'big-dad-bakery-warri'
+                    ? 'Bakery and Confectioneries'
+                    : 'Rice Depot'
                 return (
                   <li key={item.slug}>
                     {href.startsWith('http') ? (

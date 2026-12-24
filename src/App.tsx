@@ -37,8 +37,14 @@ const RiceLanding = lazy(() =>
 const RiceProducts = lazy(() =>
   import('@/pages/rice/RiceProducts').then((module) => ({ default: module.RiceProducts })),
 )
-const RequestQuote = lazy(() =>
-  import('@/pages/rice/RequestQuote').then((module) => ({ default: module.RequestQuote })),
+const RiceOrder = lazy(() =>
+  import('@/pages/rice/RiceOrder').then((module) => ({ default: module.RiceOrder })),
+)
+const RiceCart = lazy(() =>
+  import('@/pages/rice/RiceCart').then((module) => ({ default: module.RiceCart })),
+)
+const RiceCheckout = lazy(() =>
+  import('@/pages/rice/RiceCheckout').then((module) => ({ default: module.RiceCheckout })),
 )
 const RiceContactPage = lazy(() =>
   import('@/pages/rice/RiceContact').then((module) => ({ default: module.RiceContact })),
@@ -172,10 +178,10 @@ export default function App() {
               <Route element={<BusinessLayout business={riceBusiness} />}>
                 <Route index element={<RiceLanding business={riceBusiness} />} />
                 <Route path="products" element={<RiceProducts business={riceBusiness} />} />
-                <Route
-                  path="request-quote"
-                  element={<RequestQuote business={riceBusiness} />}
-                />
+                <Route path="order" element={<RiceOrder business={riceBusiness} />} />
+                <Route path="cart" element={<RiceCart business={riceBusiness} />} />
+                <Route path="checkout" element={<RiceCheckout business={riceBusiness} />} />
+                <Route path="request-quote" element={<Navigate to="/order" replace />} />
                 <Route path="contact" element={<RiceContactPage business={riceBusiness} />} />
                 <Route
                   path="contact/:region"

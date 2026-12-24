@@ -72,17 +72,17 @@ export function RiceLanding({ business }: { business: Business }) {
         actions={
           <div className="flex flex-col gap-3 sm:flex-row min-[1180px]:flex-wrap">
             <ButtonLink
-              to={riceHref(business, '/request-quote')}
+              to={riceHref(business, '/order')}
               variant="ivory"
               size="lg"
               className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
             >
-              Request a quote
+              Place Your Order
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
             <WhatsAppRegionButton
               business={business}
-              message={`Hello ${businessShortDisplayName(business)}, I would like to request a quote.`}
+              message={`Hello ${businessShortDisplayName(business)}, I would like to place an order.`}
               className={buttonStyles(
                 'outlineLight',
                 'lg',
@@ -180,8 +180,8 @@ export function RiceLanding({ business }: { business: Business }) {
                   Product details are published here once they are confirmed. Until then, our team
                   can send you the current range, pack sizes and prices directly.
                 </p>
-                  <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" className="mt-6">
-                  Request the current range
+                  <ButtonLink to={riceHref(business, '/order')} variant="wine" className="mt-6">
+                  Place Your Order
                   <ArrowRight className="size-4" aria-hidden />
                 </ButtonLink>
               </div>
@@ -254,7 +254,7 @@ export function RiceLanding({ business }: { business: Business }) {
             })}
           </div>
           <div className="mt-10 text-center">
-            <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" size="lg">
+            <ButtonLink to={riceHref(business, '/order')} variant="wine" size="lg">
               Start an enquiry
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -275,8 +275,8 @@ export function RiceLanding({ business }: { business: Business }) {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to={riceHref(business, '/request-quote')} variant="ivory" size="lg">
-              Request a quote
+            <ButtonLink to={riceHref(business, '/order')} variant="ivory" size="lg">
+              Place Your Order
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
             <ButtonLink to={riceHref(business, '/contact')} variant="outlineLight" size="lg">

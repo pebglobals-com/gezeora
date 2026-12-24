@@ -1,5 +1,10 @@
 import type { GalleryImage } from '@/data/gallery'
 
+/** Stable cart/API product id for a rice brand photo (matches the seeded rice_products ids). */
+export function riceBrandId(image: string): string {
+  return image.split('/').pop() ?? image
+}
+
 function brandAlt(name: string) {
   return `${name} rice bag stocked at the Gezeora Commercial Enterprise Rice Depot`
 }

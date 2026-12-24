@@ -9,7 +9,7 @@ export interface QuoteLine {
 
 interface QuoteState {
   lines: QuoteLine[]
-  add: (productId: string) => void
+  add: (productId: string, quantity?: number) => void
   setQuantity: (productId: string, quantity: number) => void
   remove: (productId: string) => void
   clear: () => void
@@ -20,11 +20,15 @@ function createQuoteStore(slug: string) {
     persist(
       (set) => ({
         lines: [],
-        add: (productId) =>
+        add: (productId, quantity = 1) =>
           set((state) => ({
             lines: state.lines.some((line) => line.productId === productId)
-              ? state.lines
-              : [...state.lines, { productId, quantity: 1 }],
+              ? state.lines.map((line) =>
+                  line.productId === productId
+                    ? { ...line, quantity: line.quantity + Math.max(1, quantity) }
+                    : line,
+                )
+              : [...state.lines, { productId, quantity: Math.max(1, quantity) }],
           })),
         setQuantity: (productId, quantity) =>
           set((state) => ({

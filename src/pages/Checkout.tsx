@@ -24,6 +24,14 @@ import { products } from '@/data/products'
 import type { OrderRegion } from '@/data/regions'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
+import {
+  ORDER_WINDOWS,
+  WINDOW_END_MINUTES,
+  addDaysISO,
+  formatLongDate,
+  lagosNowMinutes,
+  lagosTodayISO,
+} from '@/lib/order-date'
 import { submitBakeryOrder } from '@/lib/orders'
 import { cardPaymentsEnabled, initializeCardPayment, verifyPayment } from '@/lib/payments'
 import { useBakeryCartStore } from '@/store/cart'
@@ -43,59 +51,8 @@ interface CheckoutForm {
 
 type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address' | 'date', string>>
 
-const windows: Record<CheckoutForm['window'], string> = {
-  morning: '8:00 AM – 12:00 PM',
-  afternoon: '12:00 PM – 4:00 PM',
-  late: '4:00 PM – 6:00 PM',
-}
-
-const windowEndMinutes: Record<CheckoutForm['window'], number> = {
-  morning: 12 * 60,
-  afternoon: 16 * 60,
-  late: 18 * 60,
-}
-
-/** Today's date (yyyy-mm-dd) in Africa/Lagos time. */
-function lagosTodayISO(): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Lagos',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date())
-}
-
-/** Minutes since midnight (Africa/Lagos) right now. */
-function lagosNowMinutes(): number {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Africa/Lagos',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(new Date())
-  const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0)
-  const minute = Number(parts.find((part) => part.type === 'minute')?.value ?? 0)
-  return hour * 60 + minute
-}
-
-function addDaysISO(iso: string, days: number): string {
-  const [year, month, day] = iso.split('-').map(Number)
-  const date = new Date(Date.UTC(year, month - 1, day + days))
-  return date.toISOString().slice(0, 10)
-}
-
-/** "2026-12-31" -> "Thu, 31 Dec 2026" */
-function formatLongDate(iso: string): string {
-  const [year, month, day] = iso.split('-').map(Number)
-  if (!year || !month || !day) return iso
-  return new Intl.DateTimeFormat('en-GB', {
-    weekday: 'short',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(year, month - 1, day)))
-}
+const windows = ORDER_WINDOWS
+const windowEndMinutes = WINDOW_END_MINUTES
 
 const fieldClass =
   'mt-1.5 w-full rounded-xl border border-charcoal/15 bg-cream/40 px-4 text-sm text-charcoal placeholder:text-charcoal/30 focus:border-accent/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50'

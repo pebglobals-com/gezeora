@@ -19,7 +19,7 @@ const RICE_PREFIX = '/businesses/rice-wholesale-warri'
 
 const GROUP_ONLY_ON_SUBHOST = new Set(['/about', '/values', '/privacy', '/terms'])
 const BAKERY_ONLY_PAGES = ['/shop', '/cart', '/checkout', '/gallery', '/order-confirmation']
-const RICE_ONLY_PAGES = ['/products', '/request-quote']
+const RICE_ONLY_PAGES = ['/products', '/order', '/cart', '/checkout', '/request-quote']
 
 function isBakeryOnlyApi(pathname: string): boolean {
   return (

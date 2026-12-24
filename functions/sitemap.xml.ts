@@ -19,7 +19,7 @@ const bakeryPaths = [
   ...products.map((product) => `/shop/${product.slug}`),
 ]
 
-const ricePaths = ['/', '/products', '/request-quote', '/contact', ...regionPaths('rice-wholesale-warri')]
+const ricePaths = ['/', '/products', '/order', '/cart', '/checkout', '/contact', ...regionPaths('rice-wholesale-warri')]
 
 function pathsFor(site: SiteId | null): string[] {
   if (site === 'bakery') return bakeryPaths

@@ -17,6 +17,7 @@ import {
 } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { useBakeryCartCount } from '@/store/cart'
+import { useRiceQuoteStore } from '@/store/quote'
 import { useJsonLd } from '@/hooks/useJsonLd'
 import { businessJsonLd } from '@/lib/jsonld'
 import { siteUrl } from '@/lib/site'
@@ -42,6 +43,9 @@ export const BAKERY_HEADER_H_NARROW = BUSINESS_HEADER_H_NARROW
 export function BusinessLayout({ business }: { business: Business }) {
   const { pathname } = useLocation()
   const cartCount = useBakeryCartCount()
+  const riceCartCount = useRiceQuoteStore((state) =>
+    state.lines.reduce((total, line) => total + line.quantity, 0),
+  )
   const regionSlug = pathname.startsWith('/contact/')
     ? pathname.split('/')[2]
     : undefined
@@ -57,6 +61,7 @@ export function BusinessLayout({ business }: { business: Business }) {
   const isBakery = business.slug === 'big-dad-bakery-warri'
   const isRice = business.slug === 'rice-wholesale-warri'
   const isMaster = isBakery || isRice
+  const activeCartCount = isBakery ? cartCount : riceCartCount
   const links = isBakery
     ? [
         { label: 'Home', to: bakeryHref() },
@@ -68,15 +73,15 @@ export function BusinessLayout({ business }: { business: Business }) {
       ? [
           { label: 'Home', to: riceHref(business) },
           { label: 'Our Rice Range', to: riceHref(business, '/products') },
-          { label: 'Request a Quote', to: riceHref(business, '/request-quote') },
+          { label: 'Place Your Order', to: riceHref(business, '/order') },
           { label: 'Contact', to: riceHref(business, '/contact') },
         ]
       : []
   const ctaHref =
     isBakery || isRice
       ? null
-      : waHref(business, `Hello ${businessDisplayName(business)}, I would like to request a quote.`)
-  const ctaLabel = isBakery ? 'Order Now' : 'Request a Quote'
+      : waHref(business, `Hello ${businessDisplayName(business)}, I would like to place an order.`)
+  const ctaLabel = isBakery ? 'Order Now' : 'Place Your Order'
 
   return (
     <div
@@ -174,25 +179,25 @@ export function BusinessLayout({ business }: { business: Business }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            {isBakery && (
+            {(isBakery || isRice) && (
               <Link
-                to={bakeryHref('/cart')}
-                aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+                to={isBakery ? bakeryHref('/cart') : riceHref(business, '/cart')}
+                aria-label={`Cart, ${activeCartCount} ${activeCartCount === 1 ? 'item' : 'items'}`}
                 className={
-                  isBakery
+                  isMaster
                     ? 'relative grid size-11 place-items-center rounded-full border border-gold/40 bg-white text-wine transition-colors hover:border-wine/40 hover:text-wine-800'
                     : 'relative grid size-11 place-items-center rounded-full border border-ink/10 bg-white text-ink/70 transition-colors hover:border-accent/30 hover:text-accent'
                 }
               >
                 <ShoppingBag className="size-5" aria-hidden />
-                {cartCount > 0 && (
+                {activeCartCount > 0 && (
                   <span
                     className={cn(
                       'absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none',
-                      isBakery ? 'bg-wine text-ivory' : 'bg-flame text-white',
+                      isMaster ? 'bg-wine text-ivory' : 'bg-flame text-white',
                     )}
                   >
-                    {cartCount}
+                    {activeCartCount}
                   </span>
                 )}
               </Link>
@@ -205,7 +210,7 @@ export function BusinessLayout({ business }: { business: Business }) {
               </ButtonLink>
             ) : isRice ? (
               <ButtonLink
-                to={riceHref(business, '/request-quote')}
+                to={riceHref(business, '/order')}
                 variant="wine"
                 size="sm"
                 className="hidden sm:inline-flex"

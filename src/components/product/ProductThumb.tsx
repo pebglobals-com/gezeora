@@ -1,10 +1,14 @@
 import { SmartImage } from '@/components/ui/SmartImage'
-import type { Product } from '@/data/products'
 import { brands } from '@/data/products'
 import { cn } from '@/lib/utils'
 
 interface ProductThumbProps {
-  product: Product
+  product: {
+    image?: string
+    name: string
+    brand?: string
+    alt?: string
+  }
   className?: string
   sizes?: string
 }
@@ -30,7 +34,7 @@ export function ProductThumb({ product, className, sizes = '96px' }: ProductThum
             className="font-display text-xl font-bold"
             style={{ color: brand?.accent ?? '#0A3FBF' }}
           >
-            {product.brand.charAt(0)}
+            {(product.brand ?? product.name).charAt(0)}
           </span>
         </div>
       )}

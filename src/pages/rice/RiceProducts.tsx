@@ -52,12 +52,12 @@ export function RiceProducts({ business }: { business: Business }) {
                   </h2>
                   <p className="mt-1 text-sm text-charcoal/55">Price on request</p>
                   <ButtonLink
-                    to={riceHref(business, '/request-quote')}
+                    to={riceHref(business, '/order')}
                     variant="wine"
                     size="sm"
                     className="mt-4 w-full"
                   >
-                    Request a quote
+                    Place Your Order
                     <ArrowRight className="size-4" aria-hidden />
                   </ButtonLink>
                 </div>
@@ -77,8 +77,8 @@ export function RiceProducts({ business }: { business: Business }) {
                 Bag sizes, rice types and prices are confirmed on request. Send us your
                 requirements and our team will reply with the current range and pricing.
               </p>
-              <ButtonLink to={riceHref(business, '/request-quote')} variant="wine" size="lg" className="mt-8">
-                Request a quote
+              <ButtonLink to={riceHref(business, '/order')} variant="wine" size="lg" className="mt-8">
+                Place Your Order
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
@@ -121,10 +121,10 @@ export function RiceProducts({ business }: { business: Business }) {
                     {lines.length} product{lines.length === 1 ? '' : 's'} in your quote basket.
                   </p>
                   <Link
-                    to={riceHref(business, '/request-quote')}
+                    to={riceHref(business, '/cart')}
                     className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white"
                   >
-                    Continue to quote
+                    View cart
                     <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </div>

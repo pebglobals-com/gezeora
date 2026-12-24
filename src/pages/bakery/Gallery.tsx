@@ -9,7 +9,7 @@ import { GalleryPreview } from '@/sections/home/GalleryPreview'
 
 export default function Gallery() {
   useSeo({
-    title: `Gallery · ${bakery.name}`,
+    title: `Gallery · ${businessDisplayName(bakery)}`,
     description: `Photos of bread, packaging and production equipment from ${businessDisplayName(bakery)}.`,
   })
 

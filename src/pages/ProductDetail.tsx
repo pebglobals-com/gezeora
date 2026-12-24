@@ -5,14 +5,13 @@ import {
   Clock,
   MapPin,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonAnchor, ButtonLink } from '@/components/ui/Button'
+import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
 import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
@@ -27,10 +26,10 @@ export default function ProductDetail() {
   const product = products.find((item) => item.slug === slug)
 
   useSeo({
-    title: product ? `${product.name} · ${bakery.name}` : `Product not found · ${bakery.name}`,
+    title: product ? `${product.name} · ${businessDisplayName(bakery)}` : `Product not found · ${businessDisplayName(bakery)}`,
     description: product
       ? `${product.name} from ${businessDisplayName(bakery)}. Choose a size and confirm pricing on WhatsApp.`
-      : `Product not found at ${bakery.name}.`,
+      : `Product not found at ${businessDisplayName(bakery)}.`,
   })
 
   const [quantity, setQuantity] = useState(1)
@@ -239,29 +238,12 @@ export default function ProductDetail() {
             </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="inline-flex h-14 shrink-0 items-center rounded-full border border-charcoal/15 bg-white">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                  disabled={quantity <= 1}
-                  aria-label="Decrease quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-                >
-                  <Minus className="size-4" aria-hidden />
-                </button>
-                <span aria-live="polite" className="w-10 text-center text-base font-semibold text-charcoal">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((value) => Math.min(99, value + 1))}
-                  disabled={quantity >= 99}
-                  aria-label="Increase quantity"
-                  className="grid h-14 w-12 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-                >
-                  <Plus className="size-4" aria-hidden />
-                </button>
-              </div>
+              <QuantityStepper
+                size="lg"
+                value={quantity}
+                onChange={setQuantity}
+                label={product.name}
+              />
               <Button variant="wine" size="lg" onClick={handleAdd} disabled={!size} className="flex-1">
                 <ShoppingBag className="size-4" aria-hidden />
                 {!size ? 'Select a size' : product.price > 0 ? 'Add to cart' : 'Add as enquiry'}

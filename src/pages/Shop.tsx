@@ -52,7 +52,7 @@ function FilterPill({
 
 export default function Shop() {
   useSeo({
-    title: `Shop · ${bakery.name}`,
+    title: `Shop · ${businessDisplayName(bakery)}`,
     description: `Browse breads from ${businessDisplayName(bakery)}. Choose your size, add items to your enquiry list and confirm pricing on WhatsApp.`,
   })
   const missingProductHref = bakeryWaLink(
@@ -143,7 +143,7 @@ export default function Shop() {
               Breads baked fresh every day.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-charcoal/60">
-              Browse the full {bakery.name} range. Choose a size, add what you need, then
+              Browse the full {businessDisplayName(bakery)} range. Choose a size, add what you need, then
               send your order to our team on WhatsApp — we will confirm availability and
               pricing.
             </p>

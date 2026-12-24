@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { businessShortDisplayName, type Business } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName, type Business } from '@/data/businesses'
 import { riceHref } from '@/data/rice'
 import { riceBrands } from '@/data/rice-gallery'
 import { confirmedRiceProducts } from '@/data/rice-products'
@@ -12,8 +12,8 @@ import { useRiceQuoteStore } from '@/store/quote'
 
 export function RiceProducts({ business }: { business: Business }) {
   useSeo({
-    title: `Our rice range · ${business.name}`,
-    description: `Rice brands stocked at ${business.name}, with confirmed products listed when available. Request the current range and prices.`,
+    title: `Our rice range · ${businessDisplayName(business)}`,
+    description: `Rice brands stocked at ${businessDisplayName(business)}, with confirmed products listed when available. Request the current range and prices.`,
   })
 
   const add = useRiceQuoteStore((state) => state.add)

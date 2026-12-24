@@ -15,6 +15,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import {
   businessDisplayDescription,
   businessDisplayName,
+  businessShortDisplayName,
   waHref,
   type Business,
 } from '@/data/businesses'
@@ -57,7 +58,7 @@ export function RiceLanding({ business }: { business: Business }) {
   const [lightbox, setLightbox] = useState<{ items: GalleryImage[]; index: number } | null>(null)
   const whatsappHref = waHref(
     business,
-    `Hello ${business.shortName}, I would like to request a quote.`,
+    `Hello ${businessShortDisplayName(business)}, I would like to request a quote.`,
   )
 
   return (

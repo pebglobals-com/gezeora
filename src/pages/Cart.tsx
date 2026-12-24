@@ -1,8 +1,6 @@
 import {
   ArrowRight,
   MessageCircle,
-  Minus,
-  Plus,
   ShoppingBag,
   Trash2,
 } from 'lucide-react'
@@ -10,9 +8,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ProductThumb } from '@/components/product/ProductThumb'
 import { RegionDialog } from '@/components/checkout/RegionDialog'
+import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { bakery, bakeryHref, bakeryWaLink } from '@/data/bakery'
-import { businessShortDisplayName } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { products } from '@/data/products'
 import { useSeo } from '@/hooks/useSeo'
 import { formatNaira, priceLabel } from '@/lib/format'
@@ -20,46 +19,10 @@ import { cartOrderMessage } from '@/lib/order'
 import type { OrderRegion } from '@/data/regions'
 import { useBakeryCartStore } from '@/store/cart'
 
-function QuantityStepper({
-  quantity,
-  label,
-  onChange,
-}: {
-  quantity: number
-  label: string
-  onChange: (quantity: number) => void
-}) {
-  return (
-    <div className="inline-flex items-center rounded-full border border-charcoal/15 bg-white">
-      <button
-        type="button"
-        onClick={() => onChange(quantity - 1)}
-        disabled={quantity <= 1}
-        aria-label={`Decrease quantity of ${label}`}
-        className="grid size-9 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-      >
-        <Minus className="size-3.5" aria-hidden />
-      </button>
-      <span aria-live="polite" className="w-8 text-center text-sm font-semibold text-charcoal">
-        {quantity}
-      </span>
-      <button
-        type="button"
-        onClick={() => onChange(quantity + 1)}
-        disabled={quantity >= 99}
-        aria-label={`Increase quantity of ${label}`}
-        className="grid size-9 place-items-center rounded-full text-charcoal/60 transition-colors hover:text-charcoal disabled:opacity-40 disabled:hover:text-charcoal/60"
-      >
-        <Plus className="size-3.5" aria-hidden />
-      </button>
-    </div>
-  )
-}
-
 export default function Cart() {
   useSeo({
-    title: `Cart · ${bakery.name}`,
-    description: `Review your ${bakery.name} enquiry list before checkout.`,
+    title: `Cart · ${businessDisplayName(bakery)}`,
+    description: `Review your ${businessDisplayName(bakery)} enquiry list before checkout.`,
   })
   const [showRegionDialog, setShowRegionDialog] = useState(false)
   const [pendingWaKind, setPendingWaKind] = useState<'empty' | 'cart' | null>(null)
@@ -228,7 +191,7 @@ export default function Cart() {
 
                     <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
                       <QuantityStepper
-                        quantity={line.quantity}
+                        value={line.quantity}
                         label={product.name}
                         onChange={(quantity) => setQuantity(product.id, quantity, line.size)}
                       />

@@ -49,8 +49,8 @@ const fieldClass =
 
 export default function Checkout() {
   useSeo({
-    title: `Checkout · ${bakery.name}`,
-    description: `Confirm your ${bakery.name} order details and send them on WhatsApp.`,
+    title: `Checkout · ${businessDisplayName(bakery)}`,
+    description: `Confirm your ${businessDisplayName(bakery)} order details and send them on WhatsApp.`,
   })
   const navigate = useNavigate()
   const lines = useBakeryCartStore((state) => state.lines)
@@ -73,6 +73,7 @@ export default function Checkout() {
   const [formError, setFormError] = useState('')
   const [payByCard, setPayByCard] = useState(false)
   const [showRegionDialog, setShowRegionDialog] = useState(false)
+  const [selectedRegionLabel, setSelectedRegionLabel] = useState<string | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined)
   const [website, setWebsite] = useState('')
   const onToken = useCallback((value: string | null) => setTurnstileToken(value ?? undefined), [])
@@ -251,6 +252,7 @@ export default function Checkout() {
   }
 
   const handleRegionConfirm = (region: OrderRegion) => {
+    setSelectedRegionLabel(region.label)
     proceedWithRegion(region.label)
   }
 
@@ -440,9 +442,11 @@ export default function Checkout() {
                         <Store className="size-4 text-accent" aria-hidden />
                         Pickup at the bakery
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
-                        23 Gbiaye Street, off Marine Gate, Warri.
-                      </span>
+                      {selectedRegionLabel && (
+                        <span className="mt-1 block text-xs leading-relaxed text-charcoal/50">
+                          23 Gbiaye Street, off Marine Gate, Warri.
+                        </span>
+                      )}
                     </span>
                   </label>
 

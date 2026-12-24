@@ -7,7 +7,7 @@ import { useSeo } from '@/hooks/useSeo'
 
 export function RequestQuote({ business }: { business: Business }) {
   useSeo({
-    title: `Request a quote · ${business.name}`,
+    title: `Request a quote · ${businessDisplayName(business)}`,
     description: `Tell ${businessDisplayName(business)} what rice you need and receive the current range, quantities and prices.`,
   })
 

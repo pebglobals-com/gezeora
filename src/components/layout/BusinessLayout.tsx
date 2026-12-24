@@ -75,7 +75,7 @@ export function BusinessLayout({ business }: { business: Business }) {
   const ctaHref =
     isBakery || isRice
       ? null
-      : waHref(business, `Hello ${business.name}, I would like to request a quote.`)
+      : waHref(business, `Hello ${businessDisplayName(business)}, I would like to request a quote.`)
   const ctaLabel = isBakery ? 'Order Now' : 'Request a Quote'
 
   return (

@@ -1,8 +1,9 @@
 import { useCallback, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Trash2 } from 'lucide-react'
 import { RegionDialog } from '@/components/checkout/RegionDialog'
 import { Button, ButtonAnchor } from '@/components/ui/Button'
+import { QuantityStepper } from '@/components/ui/QuantityStepper'
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget'
 import { waHrefFor, type Business } from '@/data/businesses'
 import type { OrderRegion } from '@/data/regions'
@@ -304,25 +305,12 @@ export function QuoteForm({ business }: { business: Business }) {
                         >
                           <span className="text-sm font-medium text-charcoal">{product.name}</span>
                           <span className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setQuantity(line.productId, line.quantity - 1)}
-                              aria-label={`Decrease quantity of ${product.name}`}
-                              className="grid size-8 place-items-center rounded-full border border-charcoal/15 text-charcoal/60"
-                            >
-                              <Minus className="size-3.5" aria-hidden />
-                            </button>
-                            <span aria-live="polite" className="w-8 text-center text-sm font-semibold">
-                              {line.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setQuantity(line.productId, line.quantity + 1)}
-                              aria-label={`Increase quantity of ${product.name}`}
-                              className="grid size-8 place-items-center rounded-full border border-charcoal/15 text-charcoal/60"
-                            >
-                              <Plus className="size-3.5" aria-hidden />
-                            </button>
+                            <QuantityStepper
+                              size="sm"
+                              value={line.quantity}
+                              onChange={(quantity) => setQuantity(line.productId, quantity)}
+                              label={product.name}
+                            />
                             <button
                               type="button"
                               onClick={() => remove(line.productId)}

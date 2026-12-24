@@ -4,15 +4,15 @@ import { Link, useLocation } from 'react-router-dom'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { bakery, bakeryHref, bakeryWaLink, lastBakeryReference } from '@/data/bakery'
-import { businessShortDisplayName } from '@/data/businesses'
+import { businessDisplayName, businessShortDisplayName } from '@/data/businesses'
 import { formatPhone, telHref } from '@/data/businesses'
 import { useSeo } from '@/hooks/useSeo'
 import { easeOut } from '@/lib/motion'
 
 export default function OrderConfirmation() {
   useSeo({
-    title: `Order reference · ${bakery.name}`,
-    description: `Your ${bakery.name} order reference and next steps.`,
+    title: `Order reference · ${businessDisplayName(bakery)}`,
+    description: `Your ${businessDisplayName(bakery)} order reference and next steps.`,
   })
 
   const location = useLocation()

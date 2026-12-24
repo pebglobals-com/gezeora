@@ -3,13 +3,17 @@ import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import {
   addressLines,
+  addressLinesFor,
   businessDisplayName,
   businessDisplayTagline,
   businessFromPath,
   businesses,
   formatPhone,
+  regionsForBusiness,
   telHref,
+  telHrefFor,
   waHref,
+  waHrefFor,
 } from '@/data/businesses'
 import { bakery } from '@/data/bakery'
 import { group } from '@/data/group'
@@ -34,11 +38,11 @@ export function Footer() {
     (site === 'bakery' ? bakery : site === 'rice' ? riceBusiness : undefined)
   const isBakery = business?.slug === 'big-dad-bakery-warri'
   const isMaster = isBakery || business?.slug === 'rice-wholesale-warri'
+  const isBusinessHome = Boolean(business) && pathname === '/'
   const phoneHref = business ? telHref(business) : null
   const phone = business ? formatPhone(business.contact.phone) : null
   const wa = business ? waHref(business) : null
   const lines = business ? addressLines(business) : []
-  const isBusinessHome = Boolean(business) && pathname === '/'
 
   const backToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -86,7 +90,7 @@ export function Footer() {
                     <ArrowUpRight className="size-4" aria-hidden />
                   </Link>
                 </div>
-              ) : (
+              ) : site === 'group' ? (
               <div className="grid gap-2 text-sm text-white/70">
                 {business.city && (
                   <p className="flex items-center gap-2">
@@ -132,6 +136,65 @@ export function Footer() {
                     {business.contact.hours}
                   </p>
                 )}
+              </div>
+              ) : (
+              <div className="grid gap-6 sm:grid-cols-2">
+                {regionsForBusiness(business).map(({ branch }) => {
+                  const branchPhoneHref = telHrefFor(branch.phone)
+                  const branchPhone = formatPhone(branch.phone)
+                  const branchWa = waHrefFor(branch.whatsapp)
+                  const branchLines = addressLinesFor(branch.address)
+                  return (
+                    <div key={branch.label} className="grid content-start gap-2 text-sm text-white/70">
+                      <h3
+                        className={cn(
+                          'text-xs font-bold uppercase tracking-[0.18em]',
+                          isMaster ? 'text-gold-light' : 'text-accent-2',
+                        )}
+                      >
+                        {branch.city}
+                      </h3>
+                      {branchLines.length > 0 && (
+                        <p className="flex items-start gap-2">
+                          <MapPin className="mt-0.5 size-4 shrink-0 text-accent-2" aria-hidden />
+                          {branchLines.join(', ')}
+                        </p>
+                      )}
+                      {branchPhoneHref && branchPhone && (
+                        <a href={branchPhoneHref} className="flex items-center gap-2 hover:text-white">
+                          <Phone className="size-4 text-accent-2" aria-hidden />
+                          {branchPhone}
+                        </a>
+                      )}
+                      {branch.email && (
+                        <a
+                          href={`mailto:${branch.email}`}
+                          className="flex items-center gap-2 hover:text-white"
+                        >
+                          <Mail className="size-4 text-accent-2" aria-hidden />
+                          {branch.email}
+                        </a>
+                      )}
+                      {branchWa && (
+                        <a
+                          href={branchWa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 hover:text-white"
+                        >
+                          <ArrowUpRight className="size-4 text-accent-2" aria-hidden />
+                          Chat on WhatsApp
+                        </a>
+                      )}
+                      {branch.hours && (
+                        <p className="flex items-center gap-2">
+                          <Clock3 className="size-4 text-accent-2" aria-hidden />
+                          {branch.hours}
+                        </p>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
               )}            </div>
           </div>

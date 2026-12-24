@@ -33,7 +33,7 @@ function createQuoteStore(slug: string) {
                 ? state.lines.filter((line) => line.productId !== productId)
                 : state.lines.map((line) =>
                     line.productId === productId
-                      ? { ...line, quantity: Math.min(999, quantity) }
+                      ? { ...line, quantity }
                       : line,
                   ),
           })),

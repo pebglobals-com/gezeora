@@ -110,6 +110,16 @@ export const onRequestPost = async ({ request, env }: Context): Promise<Response
   let orderItems: ItemLine[] = []
 
   if (type === 'bakery-order') {
+    const orderDate = validText(body.date, 20)
+    const lagosToday = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date())
+    if (!orderDate || !/^\d{4}-\d{2}-\d{2}$/.test(orderDate) || orderDate < lagosToday) {
+      return fail('A valid preferred date from today onwards is required.')
+    }
     const items = parseItems(body.items)
     if (!items) return fail('Order items are invalid.')
     orderItems = items

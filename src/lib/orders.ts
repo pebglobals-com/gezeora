@@ -39,6 +39,7 @@ export interface BakeryOrderPayload {
   wholesale: boolean
   fulfilment?: string
   region?: string
+  date?: string
   notes: string
   items: OrderItemPayload[]
   paid?: boolean

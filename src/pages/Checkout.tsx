@@ -35,18 +35,66 @@ interface CheckoutForm {
   email: string
   method: 'pickup' | 'delivery'
   address: string
-  day: 'today' | 'tomorrow'
+  date: string
   window: 'morning' | 'afternoon' | 'late'
   wholesale: boolean
   notes: string
 }
 
-type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address', string>>
+type FormErrors = Partial<Record<'name' | 'phone' | 'email' | 'address' | 'date', string>>
 
 const windows: Record<CheckoutForm['window'], string> = {
   morning: '8:00 AM – 12:00 PM',
   afternoon: '12:00 PM – 4:00 PM',
   late: '4:00 PM – 6:00 PM',
+}
+
+const windowEndMinutes: Record<CheckoutForm['window'], number> = {
+  morning: 12 * 60,
+  afternoon: 16 * 60,
+  late: 18 * 60,
+}
+
+/** Today's date (yyyy-mm-dd) in Africa/Lagos time. */
+function lagosTodayISO(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+/** Minutes since midnight (Africa/Lagos) right now. */
+function lagosNowMinutes(): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Lagos',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date())
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0)
+  const minute = Number(parts.find((part) => part.type === 'minute')?.value ?? 0)
+  return hour * 60 + minute
+}
+
+function addDaysISO(iso: string, days: number): string {
+  const [year, month, day] = iso.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day + days))
+  return date.toISOString().slice(0, 10)
+}
+
+/** "2026-12-31" -> "Thu, 31 Dec 2026" */
+function formatLongDate(iso: string): string {
+  const [year, month, day] = iso.split('-').map(Number)
+  if (!year || !month || !day) return iso
+  return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
 }
 
 const fieldClass =
@@ -67,7 +115,7 @@ export default function Checkout() {
     email: '',
     method: 'pickup',
     address: '',
-    day: 'today',
+    date: '',
     window: 'morning',
     wholesale: false,
     notes: '',
@@ -151,6 +199,16 @@ export default function Checkout() {
     if (payByCard && !form.email.trim()) {
       nextErrors.email = 'Email is required for card payment.'
     }
+    if (!form.date) {
+      nextErrors.date = 'Please choose a preferred date.'
+    } else if (form.date < lagosTodayISO()) {
+      nextErrors.date = 'Please choose a date from today onwards.'
+    } else if (
+      form.date === lagosTodayISO() &&
+      lagosNowMinutes() >= windowEndMinutes[form.window]
+    ) {
+      nextErrors.date = 'That time window has already ended. Please choose a later window or date.'
+    }
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
     if (!selectedRegion) return
@@ -180,7 +238,8 @@ export default function Checkout() {
               email: form.email.trim(),
               business: bakery.slug,
               reference,
-              slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+slot: `${formatLongDate(form.date)}, ${windows[form.window]}`,
+              date: form.date,
               wholesale: form.wholesale,
               region: region.label,
               fulfilment:
@@ -226,7 +285,7 @@ export default function Checkout() {
       form.email.trim() ? `Email: ${form.email.trim()}` : null,
       `Fulfilment: ${fulfilment}`,
       `Region: ${region.label}`,
-      `Slot: ${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+      `Slot: ${formatLongDate(form.date)}, ${windows[form.window]}`,
       `Order type: ${form.wholesale ? 'Wholesale / bulk enquiry' : 'Regular order'}`,
       form.notes.trim() ? `Notes: ${form.notes.trim()}` : null,
       '',
@@ -253,7 +312,8 @@ export default function Checkout() {
       email: form.email.trim(),
       business: bakery.slug,
       reference,
-      slot: `${form.day === 'today' ? 'Same day' : 'Next day'}, ${windows[form.window]}`,
+slot: `${formatLongDate(form.date)}, ${windows[form.window]}`,
+      date: form.date,
       wholesale: form.wholesale,
       region: region.label,
       fulfilment: form.method === 'pickup' ? 'Pickup at the bakery' : 'Delivery enquiry',
@@ -275,6 +335,10 @@ export default function Checkout() {
   const selectedBranch = selectedRegion
     ? regionsForBusiness(bakery).find((entry) => entry.slug === selectedRegion.id)?.branch
     : undefined
+
+  const todayISO = lagosTodayISO()
+  const minDateISO =
+    lagosNowMinutes() >= windowEndMinutes.late ? addDaysISO(todayISO, 1) : todayISO
 
   return (
     <section className="bg-ivory">
@@ -535,18 +599,32 @@ export default function Checkout() {
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="slot-day" className="text-sm font-medium text-charcoal">
-                    When should we prepare it?
+                  <label htmlFor="slot-date" className="text-sm font-medium text-charcoal">
+                    Choose your preferred date
                   </label>
-                  <select
-                    id="slot-day"
-                    value={form.day}
-                    onChange={(event) => update('day', event.target.value as CheckoutForm['day'])}
-                    className={cn(fieldClass, 'h-12')}
-                  >
-                    <option value="today">Same day</option>
-                    <option value="tomorrow">Next day</option>
-                  </select>
+                  <input
+                    id="slot-date"
+                    type="date"
+                    required
+                    min={minDateISO}
+                    value={form.date}
+                    aria-invalid={Boolean(errors.date)}
+                    aria-describedby={errors.date ? 'slot-date-error' : undefined}
+                    onChange={(event) => update('date', event.target.value)}
+                    onClick={(event) => {
+                      try {
+                        event.currentTarget.showPicker()
+                      } catch {
+                        // Older browsers open the calendar natively on focus.
+                      }
+                    }}
+                    className={cn(fieldClass, 'h-12 cursor-pointer', errors.date && 'border-flame/60')}
+                  />
+                  {errors.date && (
+                    <p id="slot-date-error" className="mt-1 text-xs text-flame">
+                      {errors.date}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="slot-window" className="text-sm font-medium text-charcoal">
@@ -559,7 +637,15 @@ export default function Checkout() {
                     className={cn(fieldClass, 'h-12')}
                   >
                     {Object.entries(windows).map(([value, label]) => (
-                      <option key={value} value={value}>
+                      <option
+                        key={value}
+                        value={value}
+                        disabled={
+                          form.date === todayISO &&
+                          lagosNowMinutes() >=
+                            windowEndMinutes[value as CheckoutForm['window']]
+                        }
+                      >
                         {label}
                       </option>
                     ))}
@@ -711,6 +797,14 @@ export default function Checkout() {
               <span className="text-charcoal/55">Subtotal ({count} items)</span>
               <span className="font-semibold text-charcoal">
                 {hasOnRequest ? 'On request' : formatNaira(knownSubtotal)}
+              </span>
+            </div>
+            <div className="mt-3 flex items-center justify-between text-sm">
+              <span className="text-charcoal/55">Preferred date</span>
+              <span className="text-right font-semibold text-charcoal">
+                {form.date
+                  ? `${formatLongDate(form.date)}, ${windows[form.window]}`
+                  : 'Not chosen yet'}
               </span>
             </div>
 
